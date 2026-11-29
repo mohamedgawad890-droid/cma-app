@@ -329,6 +329,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.get('submitted', false) == false
+        && !('cbq' in request.resource.data)
         && request.resource.data.examId is string
         && request.resource.data.attemptNumber is int
         && request.resource.data.attemptNumber >= 1
@@ -350,6 +351,7 @@ service cloud.firestore {
       allow update: if signedIn()
         && resource.data.userId == request.auth.uid
         && resource.data.submitted != true
+        && !('cbq' in request.resource.data)
         && (
              request.resource.data.submitted != true
              || (
@@ -362,6 +364,36 @@ service cloud.firestore {
                   && request.resource.data.answers.size() == request.resource.data.total
                   && request.resource.data.total * 10
                        >= get(/databases/$(database)/documents/exams/$(resource.data.examId)).data.get('questionIds', []).size() * 8
+                )
+           );
+      // Two-part exams: after Part 1 is locked, the owner may write ONLY the `cbq`
+      // field, only on a two-part exam, only with 50%+ on Part 1, never after
+      // Part 2 was submitted, and without moving its start time or deadline.
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.submitted == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cbq'])
+        && resource.data.score * 2 >= resource.data.total
+        && get(/databases/$(database)/documents/exams/$(resource.data.examId)).data.get('includeCbq', false) == true
+        && resource.data.get('cbq', {}).get('submitted', false) != true
+        && request.resource.data.cbq is map
+        && request.resource.data.cbq.startedAt is string
+        && request.resource.data.cbq.deadlineAt is string
+        && request.resource.data.cbq.aj is string
+        && request.resource.data.cbq.aj.size() < 20000
+        && (
+             !('cbq' in resource.data)
+             || (request.resource.data.cbq.startedAt == resource.data.cbq.startedAt
+                 && request.resource.data.cbq.deadlineAt == resource.data.cbq.deadlineAt)
+           )
+        && (
+             request.resource.data.cbq.get('submitted', false) != true
+             || (
+                  request.resource.data.cbq.total is number && request.resource.data.cbq.total > 0
+                  && request.resource.data.cbq.score is number && request.resource.data.cbq.score >= 0
+                  && request.resource.data.cbq.score <= request.resource.data.cbq.total
+                  && request.resource.data.cbq.percentage is number
+                  && request.resource.data.cbq.percentage >= 0 && request.resource.data.cbq.percentage <= 100
                 )
            );
       allow delete: if isInstructor();
