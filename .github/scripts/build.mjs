@@ -32,6 +32,12 @@ function joinDir(dir) {
 async function minify(code, loader, outFile) {
   try {
     const r = await esbuild.transform(code, { loader, minify: true, legalComments: 'none' });
+    // A CSS syntax error does not stop esbuild: the broken rules are just ignored by the
+    // browser (27 dark mode rules were lost to stray commas). Block the deploy instead.
+    if (loader === 'css' && r.warnings.length) {
+      throw new Error('CSS syntax problems:\n' + r.warnings.slice(0, 10)
+        .map(w => '  line ' + (w.location ? w.location.line : '?') + ': ' + w.text).join('\n'));
+    }
     fs.writeFileSync(path.join(OUT, outFile), r.code);
     console.log('  → ' + outFile + ' (' + Math.round(r.code.length / 1024) + ' KB)');
     return r.code;
