@@ -758,33 +758,33 @@ html[dir="rtl"] .case-insight{border-left:none;border-right:3px solid var(--bran
 [data-theme="dark"] .gs-empty,
 [data-theme="dark"] .case-question,
 [data-theme="dark"] #modal-box{background:var(--card) !important}
-[data-theme="dark"] .info-p{color:var(--muted) !important},
-[data-theme="dark"] .btn-outline{color:var(--ink) !important},
-[data-theme="dark"] .cbq-sec-tab:not(.active){color:var(--muted) !important},
-[data-theme="dark"] .case-text{color:var(--muted) !important},
-[data-theme="dark"] .exhibit-tbl td{color:var(--muted) !important},
-[data-theme="dark"] .calc-prefix{color:var(--muted) !important},
-[data-theme="dark"] .select-opt{color:var(--muted) !important},
-[data-theme="dark"] .blank-sentence{color:var(--muted) !important},
-[data-theme="dark"] .lp{color:var(--muted) !important},
-[data-theme="dark"] .blist li{color:var(--muted) !important},
-[data-theme="dark"] .slist li{color:var(--muted) !important},
-[data-theme="dark"] .tbl td{color:var(--muted) !important},
-[data-theme="dark"] .q-circle{color:var(--muted) !important},
-[data-theme="dark"] .action-content p{color:var(--muted) !important},
-[data-theme="dark"] .sub-nav-btn:not(.active){color:var(--muted) !important},
-[data-theme="dark"] .install-os-tab{color:var(--muted) !important},
-[data-theme="dark"] .install-step-text{color:var(--ink) !important},
-[data-theme="dark"] .flash-btn-skip{color:var(--muted) !important},
-[data-theme="dark"] .notes-item-body{color:var(--ink) !important},
-[data-theme="dark"] .lesson-nav-btn{color:var(--muted) !important},
-[data-theme="dark"] .gs-empty-body{color:var(--muted) !important},
-[data-theme="dark"] .def-body{color:var(--ink) !important},
-[data-theme="dark"] .case-section-lbl{color:var(--muted) !important},
-[data-theme="dark"] .case-question{color:var(--ink) !important},
-[data-theme="dark"] #modal-title{color:var(--ink) !important},
-[data-theme="dark"] #modal-body{color:var(--muted) !important},
-[data-theme="dark"] #modal-list{color:var(--muted) !important},
+[data-theme="dark"] .info-p{color:var(--muted) !important}
+[data-theme="dark"] .btn-outline{color:var(--ink) !important}
+[data-theme="dark"] .cbq-sec-tab:not(.active){color:var(--muted) !important}
+[data-theme="dark"] .case-text{color:var(--muted) !important}
+[data-theme="dark"] .exhibit-tbl td{color:var(--muted) !important}
+[data-theme="dark"] .calc-prefix{color:var(--muted) !important}
+[data-theme="dark"] .select-opt{color:var(--muted) !important}
+[data-theme="dark"] .blank-sentence{color:var(--muted) !important}
+[data-theme="dark"] .lp{color:var(--muted) !important}
+[data-theme="dark"] .blist li{color:var(--muted) !important}
+[data-theme="dark"] .slist li{color:var(--muted) !important}
+[data-theme="dark"] .tbl td{color:var(--muted) !important}
+[data-theme="dark"] .q-circle{color:var(--muted) !important}
+[data-theme="dark"] .action-content p{color:var(--muted) !important}
+[data-theme="dark"] .sub-nav-btn:not(.active){color:var(--muted) !important}
+[data-theme="dark"] .install-os-tab{color:var(--muted) !important}
+[data-theme="dark"] .install-step-text{color:var(--ink) !important}
+[data-theme="dark"] .flash-btn-skip{color:var(--muted) !important}
+[data-theme="dark"] .notes-item-body{color:var(--ink) !important}
+[data-theme="dark"] .lesson-nav-btn{color:var(--muted) !important}
+[data-theme="dark"] .gs-empty-body{color:var(--muted) !important}
+[data-theme="dark"] .def-body{color:var(--ink) !important}
+[data-theme="dark"] .case-section-lbl{color:var(--muted) !important}
+[data-theme="dark"] .case-question{color:var(--ink) !important}
+[data-theme="dark"] #modal-title{color:var(--ink) !important}
+[data-theme="dark"] #modal-body{color:var(--muted) !important}
+[data-theme="dark"] #modal-list{color:var(--muted) !important}
 [data-theme="dark"] .q-data{color:var(--ink) !important}
 [data-theme="dark"] [style*="background:#fff"],[data-theme="dark"] [style*="background: #fff"],[data-theme="dark"] [style*="background:#FFF"],[data-theme="dark"] [style*="background:white"],[data-theme="dark"] [style*="background-color:#fff"]{background:var(--card) !important}
 [data-theme="dark"] [style*="color:#333"],[data-theme="dark"] [style*="color:#222"],[data-theme="dark"] [style*="color:#1a1a1a"],[data-theme="dark"] [style*="color:#444"]{color:var(--ink) !important}
@@ -1045,3 +1045,61 @@ html[dir="rtl"] .case-insight{border-left:none;border-right:3px solid var(--bran
 .gsch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
 .gsch-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gsch-actions .sub-nav-btn{margin:0}
+
+/* ═══ Dark mode readability fix (dark only — light mode is untouched) ═══════ */
+/* Lesson blocks that had fixed light backgrounds */
+[data-theme="dark"] .def-block{background:var(--surface-3)}
+[data-theme="dark"] .case-block{background:var(--surface-3);border-color:var(--border-3)}
+[data-theme="dark"] .case-lbl{color:var(--warn-strong)}
+[data-theme="dark"] .case-question{background:var(--card)}
+[data-theme="dark"] .ex-block{background:var(--ok-tint);border-color:var(--border-3)}
+[data-theme="dark"] .tip-txt{color:var(--ink)}
+/* Section colours that are fixed dark hex values in the section list */
+[data-theme="dark"] [style^="color:#1A5A9E"],[data-theme="dark"] [style*=";color:#1A5A9E"],[data-theme="dark"] [style*="; color:#1A5A9E"]{color:#8FC3F0 !important}
+[data-theme="dark"] [style^="color:#4A7A1A"],[data-theme="dark"] [style*=";color:#4A7A1A"],[data-theme="dark"] [style*="; color:#4A7A1A"]{color:#9ACD66 !important}
+[data-theme="dark"] [style^="color:#6A2E8F"],[data-theme="dark"] [style*=";color:#6A2E8F"],[data-theme="dark"] [style*="; color:#6A2E8F"]{color:#C79BE0 !important}
+[data-theme="dark"] [style^="color:#4A1F70"],[data-theme="dark"] [style*=";color:#4A1F70"],[data-theme="dark"] [style*="; color:#4A1F70"]{color:#D2B0E8 !important}
+[data-theme="dark"] [style^="color:#0A6E6E"],[data-theme="dark"] [style*=";color:#0A6E6E"],[data-theme="dark"] [style*="; color:#0A6E6E"]{color:#4FC4C4 !important}
+[data-theme="dark"] [style^="color:#075252"],[data-theme="dark"] [style*=";color:#075252"],[data-theme="dark"] [style*="; color:#075252"]{color:#7FD9D9 !important}
+[data-theme="dark"] [style^="background:#F3E8FF"],[data-theme="dark"] [style*=";background:#F3E8FF"],[data-theme="dark"] [style*="; background:#F3E8FF"]{background:var(--accent-purple-tint) !important}
+[data-theme="dark"] [style^="background:#E0F7F7"],[data-theme="dark"] [style*=";background:#E0F7F7"],[data-theme="dark"] [style*="; background:#E0F7F7"]{background:#103232 !important}
+/* Question data tables: the box stayed light while its text turned light */
+[data-theme="dark"] .q-data{background:var(--surface-3)}
+/* White text on filled cards and buttons: use deeper fills in dark mode */
+[data-theme="dark"] .profile-hero,
+[data-theme="dark"] .install-banner,
+[data-theme="dark"] [style*="linear-gradient(135deg,var(--brand)"],
+[data-theme="dark"] [style*="linear-gradient(160deg,var(--brand)"]{background:linear-gradient(135deg,#0F3A61,#1F5C94) !important}
+[data-theme="dark"] [style*="linear-gradient(135deg,var(--ok-strong-2)"]{background:linear-gradient(135deg,#2C5016,#3F6B1E) !important}
+[data-theme="dark"] [style*="linear-gradient(135deg,#c9a227"]{background:linear-gradient(135deg,#6F560C,#584408) !important}
+[data-theme="dark"] [style*="linear-gradient(135deg,#c9a227"] button{color:#F6D97A !important}
+[data-theme="dark"] .part-header[style*="var(--brand)"]{background:#1F5C94 !important}
+[data-theme="dark"] .part-header[style*="var(--ok-strong)"]{background:#3F6B1E !important}
+[data-theme="dark"] .action-num,
+[data-theme="dark"] .q-num,
+[data-theme="dark"] .mg-step-n,
+[data-theme="dark"] .cbq-btn-primary,
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .window-card [style*="background:var(--brand"]{background:#2A6CA8;color:#fff}
+[data-theme="dark"] .btn[style*="background:var(--brand"]{background:#2A6CA8 !important}
+[data-theme="dark"] .btn[style*="background:var(--ok"]{background:#3F6B1E !important}
+[data-theme="dark"] .btn[style*="background:var(--warn"]{background:#8A5A0B !important}
+[data-theme="dark"] .btn[style*="background:var(--err"]{background:#A83B3A !important}
+[data-theme="dark"] .btn[style*="background:var(--accent-purple"]{background:#74479A !important}
+/* Flashcard type labels and Formula Bank category headers */
+[data-theme="dark"] .flash-type-badge{background:var(--brand-tint) !important}
+[data-theme="dark"] [style*="border-radius:50%;background:var(--brand-2);color:#fff"]{background:#2A6CA8 !important}
+/* Small labels, answer circles, filled buttons, pop-up lists and notices */
+[data-theme="dark"] [style*=";color:#6C3483"],[data-theme="dark"] [style*=";color:#534AB7"],[data-theme="dark"] [style^="color:#534AB7"]{color:#C3B5F0 !important}
+[data-theme="dark"] .q-circle[style*="background:#c0dd97"]{background:#2F4A1C !important}
+[data-theme="dark"] .q-circle[style*="background:#f7c1c1"]{background:#5A2526 !important}
+[data-theme="dark"] button[style*="background:var(--ok);color:#fff"]{background:#3F6B1E !important}
+[data-theme="dark"] button[style*="background:var(--brand-2);color:#fff"],
+[data-theme="dark"] button[style*="background:var(--brand);color:#fff"]{background:#2A6CA8 !important}
+[data-theme="dark"] .gs-chip:not(.active){background:var(--surface-3);border-color:var(--border-4);color:var(--brand-3)}
+[data-theme="dark"] .gs-chip-count{opacity:1}
+[data-theme="dark"] #modal-list{background:var(--surface-4) !important}
+[data-theme="dark"] #modal-list span{color:var(--ink) !important}
+[data-theme="dark"] .toast-item{color:var(--ink) !important}
+[data-theme="dark"] [style*="background:#EEEDFE"]{background:var(--accent-purple-tint) !important}
+[data-theme="dark"] [style*="color:#3C3489"]{color:#C3B5F0 !important}
