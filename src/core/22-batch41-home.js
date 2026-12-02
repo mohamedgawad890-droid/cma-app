@@ -36,7 +36,7 @@ function homePickExamWindow(v){
     }
     var st = loadStudent();
     if(!st || !st.name){ homeSetExamDate(); return; }          // not registered yet → registration form
-    saveStudent(Object.assign({}, st, { examdate: _normalizeExamWindow(v) || v }));
+    saveStudent({ examdate: _normalizeExamWindow(v) || v });
     try{ localStorage.removeItem(B41_NODATE_KEY); }catch(_){}
     try{ track('home_examdate_pick', { window: v }); }catch(_){}
     STATE.homePickExam = false;

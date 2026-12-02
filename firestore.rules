@@ -95,9 +95,12 @@ service cloud.firestore {
       allow create: if isOwner(userId)
         && (!('groupCode' in request.resource.data) || request.resource.data.groupCode == '');
 
+      // A student may leave a group only on purpose: the write must carry a
+      // fresh server timestamp, so an old copy saved by a device can't remove them.
       allow update: if (isOwner(userId)
-            && (request.resource.data.groupCode == resource.data.groupCode
-                || request.resource.data.groupCode == ''))
+            && (request.resource.data.get('groupCode', '') == resource.data.get('groupCode', '')
+                || (request.resource.data.get('groupCode', '') == ''
+                    && request.resource.data.get('leftGroupAt', null) == request.time)))
           || (isInstructor()
               && request.resource.data.diff(resource.data).affectedKeys()
                    .hasOnly(['groupCode','pendingGroupCode']));

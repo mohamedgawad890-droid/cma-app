@@ -249,9 +249,41 @@ function render(){
   }
 }
 function loadStudent(){try{const d=localStorage.getItem('cma-student-v1');return d?JSON.parse(d):null;}catch{return null;}}
-function saveStudent(d){
-  try{localStorage.setItem('cma-student-v1',JSON.stringify(d));}catch{}
-  if(STATE.user){db.collection('students').doc(STATE.user.uid).set(d).catch(()=>{});}
+// Saves ONLY the fields passed in (merge), so an old copy on this device can
+// never overwrite newer data on the server. Group membership is never sent
+// unless the caller asks for it:
+//   opts.pendingGroupCode : a new join request ('' clears the pending marker)
+//   opts.leaveGroup       : the student explicitly chose to leave the group
+function saveStudent(patch,opts){
+  opts=opts||{};
+  const fields=Object.assign({},patch);
+  delete fields.groupCode;delete fields.pendingGroupCode;delete fields.leftGroupAt;
+  const group={};
+  if(typeof opts.pendingGroupCode==='string')group.pendingGroupCode=opts.pendingGroupCode;
+  if(opts.leaveGroup){group.groupCode='';group.pendingGroupCode='';}
+  try{localStorage.setItem('cma-student-v1',JSON.stringify(Object.assign({},loadStudent()||{},fields,group)));}catch{}
+  if(!STATE.user)return Promise.resolve();
+  const cloud=Object.assign({},fields,group);
+  // The Firestore rules accept a self-removal only with this server timestamp.
+  if(opts.leaveGroup)cloud.leftGroupAt=firebase.firestore.FieldValue.serverTimestamp();
+  return db.collection('students').doc(STATE.user.uid).set(cloud,{merge:true}).catch(e=>{
+    console.warn('[saveStudent] online save failed',e);
+    if(opts.leaveGroup)showToast('Could not leave the group. Check your connection and try again.','error',6000);
+  });
+}
+// Fresh copy of the student record from the server (null if unreachable).
+async function refreshStudentFromServer(){
+  if(!STATE.user)return null;
+  try{
+    const snap=await db.collection('students').doc(STATE.user.uid).get({source:'server'});
+    const data=snap.exists?snap.data():{};
+    if(snap.exists){
+      const before=((loadStudent()||{}).groupCode||'');
+      try{localStorage.setItem('cma-student-v1',JSON.stringify(Object.assign({},loadStudent()||{},data,{groupCode:data.groupCode||'',pendingGroupCode:data.pendingGroupCode||''})));}catch{}
+      if(before!==(data.groupCode||'')){STATE.studentExams=[];STATE.studentExamResults={};STATE.studentExamsLoaded=false;}
+    }
+    return data;
+  }catch(e){console.warn('[refreshStudentFromServer]',e);return null;}
 }
 function loadFeedback(){try{const d=localStorage.getItem('cma-feedback-v1');return d?JSON.parse(d):{rating:0,comments:'',improvements:''};}catch{return{rating:0,comments:'',improvements:''};}}
 
@@ -403,7 +435,7 @@ function renderRegister(){
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">👥 Group Code <span style="font-size:11px;color:#aaa;font-weight:400">· if you're in a class</span></div><div class="card" style="margin-bottom:14px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your instructor's group code</label><input id="f-groupcode" type="text" value="${fval('groupCode')}" placeholder="" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\x2D]/g,'')" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:'Courier New',monospace;letter-spacing:.5px;outline:none;color:var(--ink);background:var(--surface);text-transform:uppercase">${(st&&st.pendingGroupCode&&st.pendingGroupCode!==(st.groupCode||''))?`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn-strong);font-size:12px;font-weight:600">⏳ Pending instructor approval for ${esc(st.pendingGroupCode)}</div>`:''}<div style="font-size:11px;color:#888;margin-top:6px;line-height:1.5">Enter the code your instructor gave you to unlock your group's <b>Question of the Day</b>. Leave blank if you're studying on your own.</div></div><div class="info-title" style="font-size:14px;margin-bottom:10px">📊 CMA Study Profile <span style="font-size:11px;color:#aaa;font-weight:400">· optional</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">👥 Group Code <span style="font-size:11px;color:#aaa;font-weight:400">· if you're in a class</span></div><div class="card" style="margin-bottom:14px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your instructor's group code</label><input id="f-groupcode" type="text" value="${fval('groupCode')}" data-shown="${fval('groupCode')}" placeholder="" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\x2D]/g,'')" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:'Courier New',monospace;letter-spacing:.5px;outline:none;color:var(--ink);background:var(--surface);text-transform:uppercase">${(st&&st.pendingGroupCode&&st.pendingGroupCode!==(st.groupCode||''))?`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn-strong);font-size:12px;font-weight:600">⏳ Pending instructor approval for ${esc(st.pendingGroupCode)}</div>`:''}<div style="font-size:11px;color:#888;margin-top:6px;line-height:1.5">Enter the code your instructor gave you to unlock your group's <b>Question of the Day</b>. Leave blank if you're studying on your own.</div></div><div class="info-title" style="font-size:14px;margin-bottom:10px">📊 CMA Study Profile <span style="font-size:11px;color:#aaa;font-weight:400">· optional</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="margin-bottom:12px">
         <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your current accounting/finance level</label>
@@ -575,6 +607,9 @@ async function submitProfile(){
   // Batch 7: normalize exam date to valid CMA testing window
   const examdate=_normalizeExamWindow(get('f-examdate'));
   const groupCode=(get('f-groupcode')||'').toUpperCase();
+  // What the form showed before the student typed: only a real edit of this
+  // field may change group membership.
+  const shownCode=(document.getElementById('f-groupcode')?.getAttribute('data-shown')||'').toUpperCase();
   // Batch 6: new profile fields
   const city=get('f-city');
   const timezone=get('f-timezone');
@@ -594,16 +629,17 @@ async function submitProfile(){
   // approval). Any NEW code or a SWITCH to a different code goes through
   // instructor approval via a `group-requests` doc + `pendingGroupCode`.
   // Empty code = leaving / self-study — allowed directly, no approval needed.
+  // Read the server record first, so decisions are not based on an old copy.
+  const _server=await refreshStudentFromServer();
   const _priorStudent=loadStudent();
   const currentGroupCode=(_priorStudent&&_priorStudent.groupCode||'').toUpperCase();
   const currentPending=(_priorStudent&&_priorStudent.pendingGroupCode||'').toUpperCase();
-  let groupCodeToSave=currentGroupCode;
-  let pendingGroupCodeToSave=_priorStudent&&_priorStudent.pendingGroupCode||'';
+  const codeEdited=groupCode!==shownCode;
+  const saveOpts={};
   let justRequestedCode='';
-  if(groupCode){
+  if(codeEdited&&groupCode){
     if(groupCode===currentGroupCode){
-      groupCodeToSave=groupCode;   // unchanged / grandfathered — no approval needed
-      pendingGroupCodeToSave='';
+      saveOpts.pendingGroupCode='';   // already approved — no new request needed
     }else{
       try{
         const snap=await db.collection('groups').where('code','==',groupCode).limit(1).get();
@@ -628,18 +664,25 @@ async function submitProfile(){
             requestedAt:new Date().toISOString(),resolvedAt:null,resolvedBy:null
           });
         }
-        pendingGroupCodeToSave=groupCode;
+        saveOpts.pendingGroupCode=groupCode;
         justRequestedCode=groupCode;
-        // groupCodeToSave stays at currentGroupCode — real membership only
-        // changes on instructor approval.
+        // Real membership only changes on instructor approval.
       }catch(err){
         // Network / permission failure — don't block the rest of the save.
         console.warn('[submitProfile] group code validation skipped (network error):', err);
       }
     }
-  }else{
-    groupCodeToSave='';
-    pendingGroupCodeToSave='';
+  }else if(codeEdited){
+    // The student cleared a code that was shown: an explicit request to leave.
+    if(!_server){
+      showModal({icon:'📶',title:'Connection Needed',body:'Leaving a group needs an internet connection. Nothing was saved. Please try again when you are online.',type:'warning',confirmText:'OK'});
+      return;
+    }
+    if(currentGroupCode||currentPending){
+      const leave=await showModal({icon:'🚪',title:'Leave group '+(currentGroupCode||currentPending)+'?',body:'You will lose access to its exams and content. Rejoining needs your instructor\'s approval.',type:'danger',confirmText:'Leave Group',cancelText:'Cancel'});
+      if(!leave)return;
+      saveOpts.leaveGroup=true;
+    }
   }
   let photoUrl=existingPhoto;
   if(pendingB64&&pendingB64.startsWith('data:')){
@@ -651,7 +694,8 @@ async function submitProfile(){
     }catch(err){photoUrl=pendingB64;}
     window._pendingPhoto=null;
   }
-  saveStudent({name,mobile,email,country,city,university,faculty,gradyear,title,company,experience,level,goal,examdate,groupCode:groupCodeToSave,pendingGroupCode:pendingGroupCodeToSave,timezone,preferredLang,attemptType,photo:photoUrl,registeredAt:loadStudent()?.registeredAt||new Date().toISOString()});
+  saveStudent({name,mobile,email,country,city,university,faculty,gradyear,title,company,experience,level,goal,examdate,timezone,preferredLang,attemptType,photo:photoUrl,registeredAt:loadStudent()?.registeredAt||new Date().toISOString()},saveOpts);
+  if(saveOpts.leaveGroup){STATE.studentExams=[];STATE.studentExamResults={};STATE.studentExamsLoaded=false;}
   STATE.showProfileWarning=false;
   try{STATE.qotdState={dateKey:'',question:null,selected:null,answered:false,taughtUnitCount:0};ensureQotd();}catch(e){}
 

@@ -370,7 +370,7 @@ async function maybeSendDigest(){
   const ok=await postDigest(payload);
   if(ok){
     const next={...(st.notifPrefs||{}),lastDigestSent:weekStart};
-    saveStudent({...st,notifPrefs:next});
+    saveStudent({notifPrefs:next});
   }
 }
 function buildDigestPayload(st){
@@ -419,7 +419,7 @@ function getNotifPrefs(){const st=loadStudent();return (st&&st.notifPrefs)||{};}
 function setNotifPrefs(patch){
   const st=loadStudent();if(!st)return;
   const next={...(st.notifPrefs||{}),...patch};
-  saveStudent({...st,notifPrefs:next});
+  saveStudent({notifPrefs:next});
 }
 
 // Pick a variant that wasn't shown on the last 2 days.
