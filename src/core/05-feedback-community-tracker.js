@@ -755,7 +755,7 @@ function renderQuizModeSelect(){
             <div style="font-size:12px;color:var(--text-soft)">${sec.lessons.length} lessons · ${sec.weight}% of exam</div>
           </div>
         </div>
-        <button onclick="startQuizMode(${sec.id})" class="btn" style="background:${sec.bg};color:${sec.strong};font-size:13px">Start Quiz (up to 50 MCQs)</button>
+        <button onclick="startQuizMode(${sec.id})" class="btn sec-quiz-btn" style="background:${sec.bg};color:${sec.strong};font-size:13px">Start Quiz (up to 50 MCQs)</button>
       </div>`;
     }).join('')}
     <div style="height:20px"></div>

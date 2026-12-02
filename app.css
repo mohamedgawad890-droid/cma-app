@@ -1159,3 +1159,6 @@ span.answered-count{font-size:inherit}
 .exam-clock span{font-size:12px;color:var(--text-soft);line-height:1.2}
 .exam-clock b{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
 .exam-tool{min-height:40px;padding:8px 12px;border:1px solid var(--border-4);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+
+/* Section quiz buttons: white label on the tinted fill in dark mode */
+[data-theme="dark"] .sec-quiz-btn{color:#fff !important}
