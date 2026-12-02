@@ -442,7 +442,7 @@ function mockUpdateNav(){
     const ans=mcqA[i]!==undefined,flag=mcqFlagged.includes(i),cur=i===mcqCurr;
     const bg=cur?'var(--brand)':flag?'var(--warn)':ans?'var(--brand-2)':'var(--bg)';
     const col=cur||ans?'#fff':flag?'#fff':'#555';
-    return`<button onclick="mockGoToQ(${i})" style="width:32px;height:32px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:${bg};color:${col};font-family:inherit">${i+1}</button>`;
+    return`<button onclick="mockGoToQ(${i})" style="height:44px;border-radius:12px;border:none;cursor:pointer;font-size:14px;font-weight:600;background:${bg};color:${col};font-family:inherit">${i+1}</button>`;
   }).join('');
   const answered=Object.keys(mcqA).length;
   const prog=document.getElementById('mock-prog');
@@ -465,7 +465,7 @@ function renderMockMCQContent(){
       <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
         <span>Question Navigator</span><span id="mock-prog" style="font-size:12px;color:var(--text-soft)"></span>
       </div>
-      <div id="mock-nav-grid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px"></div>
+      <div id="mock-nav-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:46vh;overflow-y:auto;padding:2px"></div>
       <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-soft)">
         <span>🟦 Answered</span><span>🟧 Flagged</span><span>⬜ Unanswered</span><span style="background:var(--brand);color:#fff;padding:1px 6px;border-radius:3px">Current</span>
       </div>
@@ -489,7 +489,7 @@ function renderMockMCQContent(){
   </div>
   <div style="padding:12px 16px;border-top:.5px solid var(--border);background:#fff;flex-shrink:0;display:flex;gap:10px;align-items:center">
     <button onclick="mockGoToQ(${Math.max(0,mcqCurr-1)})" ${mcqCurr===0?'disabled':''} style="padding:10px 16px;border-radius:12px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-family:inherit;opacity:${mcqCurr===0?'.4':'1'}">← Prev</button>
-    <button onclick="mockNavToggle()" style="flex:1;padding:10px;border-radius:12px;border:.5px solid var(--border-3);background:var(--surface-3);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit"># ${mcqCurr+1}/${mcqQ.length}</button>
+    <button onclick="mockNavToggle()" style="flex:1;padding:10px;border-radius:12px;border:.5px solid var(--border-3);background:var(--surface-3);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;color:var(--ink);line-height:1.25">All questions<br><span class="answered-count" style="margin:0">${Object.keys(mcqA).length} of ${mcqQ.length} answered</span></button>
     ${mcqCurr<mcqQ.length-1?`<button onclick="mockGoToQ(${mcqCurr+1})" style="padding:10px 16px;border-radius:12px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">Next →</button>`
     :`<button onclick="mockConfirmSubmitMCQ()" style="padding:10px 16px;border-radius:12px;border:none;background:var(--ok);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600">Submit ✓</button>`}
   </div>`;

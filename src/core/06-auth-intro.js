@@ -192,14 +192,9 @@ function renderLogin(){
 // your first lesson" for new users, "Continue" (next not-done lesson) afterwards.
 function renderStartLearningCard(){
   if(!STATE.user||isInstructor())return '';
-  let next=null,anyDone=false;
-  for(const sec of S){
-    for(const l of sec.lessons){
-      if(lessonDone(l.id)){anyDone=true;continue;}
-      if(!next)next={sec,l};
-    }
-  }
-  if(!next)return '';
+  const t=continueTarget();
+  if(!t)return '';
+  const next={sec:t.sec,l:t.lesson},anyDone=t.started;
   const title=anyDone?'Continue where you left off':'Start your first lesson';
   return `<div onclick="try{track('start_card_click',{first:${anyDone?0:1},lesson_id:'${esc(next.l.id)}'})}catch(e){};STATE.tab='study';studyGo(${next.sec.id},'${esc(next.l.id)}')"
     style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;color:#fff">

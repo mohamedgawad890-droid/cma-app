@@ -721,7 +721,7 @@ function renderQuizMode(){
   return`<div class="bh"><button class="bh-back" onclick="STATE.tab='quiz-mode-select';render()">‹</button>
     <div style="flex:1">
       <div style="font-size:12px;font-weight:500;color:var(--brand-2)">${esc(quizBreadcrumb(q.sectionId,q.lessonId,q.topic,q.concept)||(q.secEmoji+' '+q.lessonTitle))}</div>
-      <div style="font-size:14px;font-weight:500">Question ${qm.idx+1} of ${qm.questions.length}</div>
+      <div style="font-size:14px;font-weight:500">Question ${qm.idx+1} of ${qm.questions.length} · <span class="answered-count">${qm.answers.filter(Boolean).length} answered</span></div>
     </div>
     ${qmTimerBadge}
   </div>
@@ -736,12 +736,14 @@ function renderQuizMode(){
 
 // ── Quiz Mode Selection Screen ─────────────────────────────────────────────
 function renderQuizModeSelect(){
+  const rec=recommendedPracticeHTML();
   return`${renderSubNav(SUB_PRACTICE,'quiz-mode-select')}<div class="sh"><h2>Quiz Mode</h2><p>Practice MCQs by section or mixed exam</p></div>
   <div class="scroll-area pad" style="padding-top:14px">
+    ${rec}
     <div class="card" style="margin-bottom:14px">
       <div style="font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px">🎯 Full CMA Mix</div>
       <div style="font-size:12px;color:var(--text-soft);margin-bottom:12px">100 random questions from ALL sections — exam simulation</div>
-      <button onclick="startQuizMode(null)" class="btn" style="background:var(--brand);color:#fff;font-size:14px">Start Full CMA Quiz (100 MCQs)</button>
+      <button onclick="startQuizMode(null)" class="btn ${rec?'btn-soft':''}" style="${rec?'':'background:var(--brand);color:#fff;'}font-size:14px">Start Full CMA Quiz (100 MCQs)</button>
     </div>
     <div style="font-size:12px;font-weight:500;color:var(--text-soft);letter-spacing:.5px;margin-bottom:10px">BY SECTION</div>
     ${S.map(sec=>{
@@ -753,7 +755,7 @@ function renderQuizModeSelect(){
             <div style="font-size:12px;color:var(--text-soft)">${sec.lessons.length} lessons · ${sec.weight}% of exam</div>
           </div>
         </div>
-        <button onclick="startQuizMode(${sec.id})" class="btn" style="background:${sec.bar};color:#fff;font-size:13px">Start Quiz (up to 50 MCQs)</button>
+        <button onclick="startQuizMode(${sec.id})" class="btn" style="background:${sec.bg};color:${sec.strong};font-size:13px">Start Quiz (up to 50 MCQs)</button>
       </div>`;
     }).join('')}
     <div style="height:20px"></div>

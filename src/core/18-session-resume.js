@@ -652,7 +652,9 @@ function readinessCardHTML(){
   if (!rd.attempted) {
     return '<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px">'
       + '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px">🎯 Exam readiness</div>'
-      + '<div style="font-size:12px;color:var(--muted);line-height:1.5">Finish a unit quiz to see how ready you are for each section.</div></div>';
+      + '<div style="font-size:12px;color:var(--muted);line-height:1.5">Finish a unit quiz to see how ready you are for each section.</div>'
+      + (nextUnitQuiz() ? '<button class="btn next-btn" onclick="doLessonQuiz(\'' + nextUnitQuiz().lesson.id + '\')" style="margin-top:10px">Take a unit quiz</button>' : '')
+      + '</div>';
   }
   const label = rd.overall >= 75 ? 'Exam-ready range' : rd.overall >= 50 ? 'Getting there' : 'Keep building';
   const rows = rd.secs.map(function(x){

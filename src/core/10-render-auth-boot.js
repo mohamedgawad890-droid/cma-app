@@ -67,6 +67,7 @@ function syncScreenSpace(){
   }).observe(content,{childList:true});
   content.addEventListener('scroll',e=>{
     const el=e.target;
+    if(el.id==='q-dotstrip')return;   // the question-number box has its own scroll
     if(el!==content&&!(el.classList&&el.classList.contains('scroll-area'))&&el.parentElement!==content)return;
     // Two thresholds and a minimum page length stop the header flickering on short screens.
     if(el.scrollTop>100&&el.scrollHeight-el.clientHeight>240)app.classList.add('scrolled');

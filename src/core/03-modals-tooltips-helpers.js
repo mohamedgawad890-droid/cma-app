@@ -1474,10 +1474,10 @@ function dotStripHTML(questions, curIdx, answers, jumpFn){
     if(a){ if(a.correct){bg='var(--ok-tint)';bd='.5px solid var(--ok)';col='var(--ok-strong)';}
            else {bg='var(--err-tint)';bd='.5px solid var(--err)';col='var(--err-2)';} }
     var ring=(i===curIdx)?'box-shadow:0 0 0 2px var(--brand);':'';
-    return '<button onclick="'+jumpFn+'('+i+')"'+(i===curIdx?' data-cur="1"':'')+' title="Question '+(i+1)+'" style="'+ring+'width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:'+bd+';background:'+bg+';color:'+col+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:0">'+(i+1)+'</button>';
+    return '<button onclick="'+jumpFn+'('+i+')"'+(i===curIdx?' data-cur="1"':'')+' title="Question '+(i+1)+'" style="'+ring+'width:40px;height:40px;flex:0 0 auto;border-radius:12px;border:'+bd+';background:'+bg+';color:'+col+';font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;padding:0">'+(i+1)+'</button>';
   }).join('');
   // Batch 31: id lets render() keep this box's scroll position across re-renders.
-  return '<div id="q-dotstrip" style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;max-height:76px;overflow-y:auto;background:var(--surface-3);border-bottom:1px solid var(--border);flex-shrink:0">'+dots+'</div>';
+  return '<div id="q-dotstrip" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;max-height:99px;overflow-y:auto;background:var(--surface-3);border-bottom:1px solid var(--border);flex-shrink:0">'+dots+'</div>';
 }
 
 // ─── PER-QUESTION LIVE TIMER ──────────────────────────────────────────────────

@@ -6,9 +6,9 @@
 function fmtTime(ms){if(!ms||ms<0)ms=0;const s=Math.floor(ms/1000);const m=Math.floor(s/60);return m>0?`${m}m ${s%60<10?'0':''}${s%60}s`:`${s}s`;}
 function timerColor(ms){if(ms<60000)return{bg:'var(--ok-tint)',color:'var(--ok-strong)',dot:'🟢'};if(ms<120000)return{bg:'var(--warn-tint)',color:'var(--warn-strong)',dot:'🟡'};return{bg:'var(--err-tint)',color:'var(--err-strong)',dot:'🔴'};}
 function timerBadgeHTML(elapsed,answered){
-  if(!answered){return`<span id="q-timer" style="display:inline-flex;align-items:center;gap:5px;background:var(--bg);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:#555">⏱ <span id="q-timer-val">0s</span></span>`;}
+  if(!answered){return`<span id="q-timer" class="q-timer" style="display:inline-flex;align-items:center;gap:5px;background:var(--bg);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:#555">⏱ <span id="q-timer-val">0s</span></span>`;}
   const tc=timerColor(elapsed);
-  return`<span style="display:inline-flex;align-items:center;gap:5px;background:${tc.bg};border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:${tc.color}">${tc.dot} ${fmtTime(elapsed)}</span>`;
+  return`<span class="q-timer" style="display:inline-flex;align-items:center;gap:5px;background:${tc.bg};border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:${tc.color}">${tc.dot} ${fmtTime(elapsed)}</span>`;
 }
 function totalTimeHTML(startTime,endTime,questionTimes){
   if(!startTime||!endTime)return'';
@@ -63,7 +63,7 @@ function renderQuizSession(){
   const headerTitle=qs.isRetry?'Wrong Answer Retry':lessonTitle;
   const headerSub=qs.isRetry?`Question ${qs.idx+1} of ${qs.questions.length} · Mixed sections`:`Question ${qs.idx+1} of ${qs.questions.length}`;
   const _crumb=quizBreadcrumb(qs.isRetry?q._secId:qs.sId, qs.isRetry?q._lessonId:qs.lessonId, q.topic, q.concept);
-  return`<div class="bh"><button class="bh-back" onclick="quizPause()" title="Pause (your answers are saved)">‹</button><div style="flex:1"><div style="font-size:12px;font-weight:500;color:${sec.text}">${esc(_crumb||headerTitle)}</div><div style="font-size:14px;font-weight:500">${headerSub}</div></div>${timerBadge}</div>
+  return`<div class="bh"><button class="bh-back" onclick="quizPause()" title="Pause (your answers are saved)">‹</button><div style="flex:1"><div style="font-size:12px;font-weight:500;color:${sec.text}">${esc(_crumb||headerTitle)}</div><div style="font-size:14px;font-weight:500">${headerSub}</div><div class="answered-count">${qs.answers.filter(Boolean).length} of ${qs.questions.length} answered</div></div>${timerBadge}</div>
   <div style="height:5px;background:var(--surface-4);flex-shrink:0"><div style="height:100%;width:${barW}%;background:${qs.isRetry?'var(--err)':sec.bar};transition:width .4s;border-radius:0 3px 3px 0"></div></div>
   ${quizDots}<div class="scroll-area pad" style="padding-top:16px"><div class="card" id="qs-question-card"><p style="font-size:15px;font-weight:500;line-height:1.55;margin-bottom:18px">${stemHTML(q.q)}</p>${dataTableHTML(q)}${askHTML(q)}${opts}${explanation}</div><div style="margin-top:12px" id="qs-next-wrap">${navRow}</div><div style="height:20px"></div></div>`;
 }
@@ -436,14 +436,19 @@ function renderProgress(){
   const streak=loadStreak();
   const today=new Date().toDateString();
   const todayMin=st.todayDate===today?st.todayMinutes:0;
-  const statRow=`
+  const idle=!(st.totalMinutes||0)&&!todayMin&&!(streak.count||0);
+  const goOn=continueTarget();
+  const statRow=idle?`
+    <div class="card next-card" style="margin-bottom:12px"><div class="next-kicker">YOUR NEXT STEP</div>
+      <div class="next-title">Open a lesson to start tracking</div><div class="next-text">Study time and your streak appear here as you learn.</div>
+      <button class="btn next-btn" onclick="${goOn?`openLesson(${goOn.sec.id},'${goOn.lesson.id}')`:"navTo('quiz-mode-select')"}">${goOn?'Start studying':'Go to Practice'}</button></div>`:`
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
       <div style="background:var(--brand-tint);border-radius:12px;padding:12px 8px;text-align:center">
         <div style="font-size:18px;font-weight:500;color:var(--brand)">${fmtStudyTime(st.totalMinutes||0)}</div>
         <div style="font-size:12px;color:var(--brand-2);margin-top:3px">⏱ Total Study</div>
       </div>
       <div style="background:var(--ok-tint);border-radius:12px;padding:12px 8px;text-align:center">
-        <div style="font-size:18px;font-weight:500;color:var(--ok-strong)">${fmtStudyTime(todayMin)}</div>
+        <div style="font-size:18px;font-weight:500;color:var(--ok-strong)">${todayMin?fmtStudyTime(todayMin):(goOn?`<button class="stat-link" onclick="openLesson(${goOn.sec.id},'${goOn.lesson.id}')">Study now ›</button>`:'Not yet')}</div>
         <div style="font-size:12px;color:var(--ok-strong-2);margin-top:3px">📅 Today</div>
       </div>
       <div style="background:var(--warn-tint);border-radius:12px;padding:12px 8px;text-align:center">
@@ -461,7 +466,8 @@ function renderProgress(){
     const qPct=qTotal>0?Math.round(qCorrect/qTotal*100):null;
     const qCol=qPct===null?'#aaa':qPct>=70?'var(--ok)':qPct>=50?'var(--warn)':'var(--err)';
     const qBg=qPct===null?'var(--surface-3)':qPct>=70?'var(--ok-tint)':qPct>=50?'var(--warn-tint)':'var(--err-tint)';
-    const qLabel=qPct===null?'No quizzes yet':`Quiz: ${qPct}% (${qCorrect}/${qTotal})`;
+    const qLabel=qPct===null?'':`Quiz: ${qPct}% (${qCorrect}/${qTotal})`;
+    const first=qPct===null?nextUnitQuiz(sec.id):null;
     return`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:${i<S.length-1?'.5px solid var(--bg)':'none'}">
       <div style="width:30px;height:30px;border-radius:8px;background:${sec.bg};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${sec.emoji}</div>
       <div style="flex:1;min-width:0">
@@ -472,7 +478,7 @@ function renderProgress(){
         <div style="height:4px;background:var(--bg);border-radius:2px;overflow:hidden;margin-bottom:5px">
           <div style="height:100%;width:${lp}%;background:${sec.bar};border-radius:2px;transition:width .5s"></div>
         </div>
-        <span style="font-size:12px;font-weight:500;padding:2px 7px;border-radius:8px;background:${qBg};color:${qCol}">${qLabel}</span>
+        ${first?`<button class="quiz-start" onclick="doLessonQuiz('${first.lesson.id}')" style="background:${sec.bg};color:${sec.strong}">Take first quiz ›</button>`:`<span style="font-size:12px;font-weight:500;padding:2px 7px;border-radius:8px;background:${qBg};color:${qCol}">${qLabel||'No quiz available'}</span>`}
       </div>
     </div>`;}).join('');
   const resetHTML=STATE.showReset?`<div style="background:var(--err-tint);border:1px solid var(--err);border-radius:12px;padding:14px 16px;margin-top:16px"><div style="font-size:13px;color:var(--err-strong);margin-bottom:12px;font-weight:500">This will delete all your progress. Are you sure?</div><div style="display:flex;gap:8px"><button class="btn btn-outline" onclick="STATE.showReset=false;render()" style="border-color:var(--err-2);color:var(--err-2)">Cancel</button><button class="btn btn-danger" onclick="resetAll()">Yes, Reset</button></div></div>`:`<button class="btn btn-outline" onclick="STATE.showReset=true;render()" style="margin-top:16px;color:var(--text-soft)">Reset All Progress</button>`;

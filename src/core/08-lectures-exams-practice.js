@@ -1229,12 +1229,12 @@ function renderExamRunner(){
      +'<div style="font-size:14px;font-weight:600">Questions ('+answeredCount+'/'+total+')</div>'
      +'<button onclick="examNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-soft)">\u00D7</button>'
      +'</div>'
-     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px">'
+     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px">'
      +sess.questions.map((_,i)=>{
         const ans=sess.answers[i]!==undefined;
         const cur=i===sess.currentIdx;
         const flag=!!(sess.flagged&&sess.flagged[i]);   // Batch 11: mark-for-review overlay
-        return '<button onclick="examGoTo('+i+')" style="position:relative;padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':(flag?'1.5px solid #D2691E':'.5px solid var(--border-4)'))+';background:'+(ans?'var(--ok-tint)':'#fff')+';color:'+(ans?'var(--ok-strong)':'#666')+';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+(flag?'<span style="position:absolute;top:-5px;right:-4px;font-size:12px">\u{1F6A9}</span>':'')+(i+1)+'</button>';
+        return '<button onclick="examGoTo('+i+')" style="position:relative;min-height:48px;padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':(flag?'1.5px solid #D2691E':'.5px solid var(--border-4)'))+';background:'+(ans?'var(--ok-tint)':'#fff')+';color:'+(ans?'var(--ok-strong)':'#666')+';font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">'+(flag?'<span style="position:absolute;top:-5px;right:-4px;font-size:12px">\u{1F6A9}</span>':'')+(i+1)+'</button>';
       }).join('')
      +'</div>'
      +'<button onclick="examNavToggle();submitExam(false)" style="margin-top:14px;width:100%;padding:12px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Submit Exam</button>'
@@ -1251,14 +1251,19 @@ function renderExamRunner(){
   const barW=Math.round((sess.currentIdx+1)/total*100);
 
   return '<div id="exam-runner" style="display:flex;flex-direction:column;height:100%">'
-    +'<div style="background:#fff;border-bottom:.5px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0">'
+    +'<div style="background:#fff;border-bottom:.5px solid var(--border);padding:10px 14px;flex-shrink:0">'
+    +'<div style="display:flex;align-items:center;gap:10px">'
     +'<div style="flex:1;min-width:0">'
-    +'<div style="font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.4px">'+esc(sess.exam.title)+'</div>'
-    +'<div style="font-size:13px;font-weight:600;color:var(--ink)">Question '+(sess.currentIdx+1)+' of '+total+' \u00B7 <span style="color:var(--ok-strong-2)">'+answeredCount+' answered</span></div>'
+    +'<div class="ellipsis" style="font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.4px">'+esc(sess.exam.title)+'</div>'
+    +'<div style="font-size:14px;font-weight:600;color:var(--ink)">Question '+(sess.currentIdx+1)+' of '+total+'</div>'
     +'</div>'
-    +'<button onclick="examToggleFlag('+sess.currentIdx+')" title="Mark for review" style="padding:6px 10px;border-radius:8px;border:.5px solid '+(isFlagged?'#D2691E':'var(--border-4)')+';background:'+(isFlagged?'#FDF0E6':'var(--surface)')+';font-size:14px;cursor:pointer;font-family:inherit">'+(isFlagged?'\u{1F6A9}':'\u{1F3F3}\uFE0F')+'</button>'
-    +'<button onclick="examNavToggle()" style="padding:6px 10px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u2630 Nav</button>'
-    +'<div style="background:var(--surface);border:.5px solid var(--border-4);border-radius:8px;padding:6px 10px;font-family:\'Courier New\',monospace;font-size:14px;font-weight:700;color:'+timerColor+'" id="exam-timer">'+timerText+'</div>'
+    +'<div class="exam-clock"><span>Time left</span><b id="exam-timer" style="color:'+timerColor+'">'+timerText+'</b></div>'
+    +'</div>'
+    +'<div style="display:flex;align-items:center;gap:8px;margin-top:8px">'
+    +'<div class="answered-count" style="flex:1;margin:0">'+answeredCount+' of '+total+' answered</div>'
+    +'<button class="exam-tool" onclick="examToggleFlag('+sess.currentIdx+')" title="Mark for review" style="border-color:'+(isFlagged?'#D2691E':'var(--border-4)')+';background:'+(isFlagged?'#FDF0E6':'var(--surface)')+';color:'+(isFlagged?'#8a430f':'var(--ink)')+'">'+(isFlagged?'\u{1F6A9} Flagged':'\u{1F3F3}\uFE0F Flag')+'</button>'
+    +'<button class="exam-tool" onclick="examNavToggle()">\u2630 All questions</button>'
+    +'</div>'
     +'</div>'
     +'<div style="height:4px;background:var(--surface-4);flex-shrink:0"><div style="height:100%;width:'+barW+'%;background:var(--brand);transition:width .3s"></div></div>'
     +'<div class="scroll-area pad" style="padding-top:16px">'

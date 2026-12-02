@@ -357,6 +357,17 @@ function lessonActionsHTML(sec,lesson){
   </div>`;
 }
 
+function sectionListHTML(sec){
+  const quizzes=sec.lessons.filter(l=>STATE.progress.lessonScores?.[l.id]).length;
+  return `<div style="margin-top:10px;border-top:.5px solid ${sec.text}20;padding-top:10px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+      <div style="font-size:12px;font-weight:500;color:${sec.text}">${quizzes} of ${sec.lessons.length} quizzes done</div>
+      <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">⬇️ Section PDF</button>
+    </div>
+    ${sec.lessons.map((l,i)=>lessonRowHTML(sec,l,i)).join('')}
+  </div>`;
+}
+
 // toggleSection(secId) — accordion expand/collapse with surgical DOM update.
 // Only touches the #sec-lessons-{id} div — zero full rebuilds.
 function toggleSection(secId){
@@ -378,14 +389,7 @@ function toggleSection(secId){
     // Expand — inject lesson list HTML
     const sec = S.find(s=>s.id===secId);
     if(!sec){render();return;}
-    const html = sec.lessons.map((l,i)=>lessonRowHTML(sec,l,i)).join('');
-    listEl.innerHTML = `<div style="margin-top:10px;border-top:.5px solid ${sec.text}20;padding-top:10px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <div style="font-size:12px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
-        <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:12px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
-      </div>
-      ${html}
-    </div>`;
+    listEl.innerHTML = sectionListHTML(sec);
     listEl.style.display = 'block';
     if(iconEl) iconEl.style.transform = 'rotate(90deg)';
   }
@@ -456,13 +460,15 @@ function renderStudy(){
       }
     }
     const lessonIdx=sec.lessons.findIndex(l=>l.id===STATE.lessonId);const done=lessonDone(lesson.id);
+    rememberLesson(lesson.id);setTimeout(updateReadBar,60);
     const hasVideo=lesson.blocks&&lesson.blocks.some(b=>b.t==='video');
     const videoPlaceholder=''; // no "coming soon" box: the video area appears only when a video exists
     return`<div class="bh"><button class="bh-back" onclick="studyGo(STATE.sectId,null)">‹</button>
       <div style="min-width:0;flex:1"><div style="font-size:12px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
       <div class="clamp2" style="font-size:15px;font-weight:500;margin-top:1px">${lessonIdx+1}. ${esc(lesson.title)}</div></div>
       <button class="no-print" onclick="downloadLessonPDF()" title="Download this lesson as PDF" style="flex-shrink:0;width:36px;height:36px;border-radius:12px;border:.5px solid var(--border-4);background:var(--surface-3);color:${sec.text};font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">⬇️</button></div>
-    <div class="scroll-area pad"><div class="card" id="lesson-print-area" style="margin-top:14px;padding:4px 16px 16px">
+    <div class="read-bar no-print"><div id="read-bar-fill" style="background:${sec.bar}"></div></div>
+    <div class="scroll-area pad">${termSwitchHTML()}<div class="card" id="lesson-print-area" style="margin-top:8px;padding:4px 16px 16px">
       <div class="print-only" style="display:none">
         <div style="font-size:12px;color:var(--text-soft);margin-bottom:2px">CMA Prep — Mohamed Abdelgawad</div>
         <div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${sec.emoji} ${esc(sec.title)} · Lesson ${lessonIdx+1} of ${sec.lessons.length}</div>
@@ -485,57 +491,35 @@ function renderStudy(){
   const sectCards=S.map(sec=>{
     const lessonsDone=sec.lessons.filter(l=>lessonDone(l.id)).length;
     const sp=Math.round(lessonsDone/sec.lessons.length*100);
-    const secQuizDone=sec.lessons.filter(l=>progress.lessonScores?.[l.id]).length;
     const isOpen=STATE.sectId===sec.id;
-    const lessonList=isOpen?`
-      <div style="margin-top:10px;border-top:.5px solid ${sec.text}20;padding-top:10px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:12px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
-          <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:12px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
-        </div>
-        ${sec.lessons.map((l,i)=>lessonRowHTML(sec,l,i)).join('')}
-
-      </div>`:'' ;
-    return`<div id="sec-card-${sec.id}" class="card" style="cursor:pointer;border-color:${isOpen?sec.text+'60':'var(--border)'};border-width:${isOpen?'1px':'.5px'}" onclick="toggleSection(${sec.id})">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="sect-icon" style="background:${sec.bg}">${sec.emoji}</div>
+    return`<div id="sec-card-${sec.id}" class="card sec-card" style="border-color:${isOpen?sec.text+'60':'var(--border)'}" onclick="toggleSection(${sec.id})">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="sect-icon sec-tile" style="background:${sec.bg};color:${sec.strong}">${sec.emoji}</div>
         <div style="flex:1;min-width:0">
-          <div class="clamp2" style="font-size:14px;font-weight:500;color:var(--ink)">${esc(sec.title)}</div>
-          <div style="font-size:12px;color:var(--text-soft);margin-top:2px">${sec.weight}% of exam · ${lessonsDone}/${sec.lessons.length} lessons · ${secQuizDone}/${sec.lessons.length} quizzes done</div>
+          <div class="clamp2 sec-title">${esc(sec.title)}</div>
+          <div class="sec-meta">${sec.weight}% of exam · ${lessonsDone} of ${sec.lessons.length} lessons</div>
+          <div class="sec-bar-row"><div class="sec-bar"><div style="width:${sp}%;background:${sec.bar}"></div></div><span style="color:${sec.strong}">${sp}%</span></div>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
-          <span class="badge" style="background:${sec.bg};color:${sec.strong}">${sp}%</span>
-          <span id="sec-icon-${sec.id}" style="font-size:16px;color:var(--text-soft);transition:transform .2s;transform:rotate(${isOpen?'90deg':'0deg'})">›</span>
-        </div>
+        <span id="sec-icon-${sec.id}" class="sec-chevron" style="transform:rotate(${isOpen?'90deg':'0deg'})">›</span>
       </div>
-      <div style="height:4px;background:var(--bg);border-radius:2px;margin-top:10px;overflow:hidden">
-        <div style="height:100%;width:${sp}%;background:${sec.bar};border-radius:2px"></div>
-      </div>
-      <div id="sec-lessons-${sec.id}" onclick="event.stopPropagation()" style="cursor:default;${isOpen?'':'display:none'}">${lessonList}</div>
+      <div id="sec-lessons-${sec.id}" onclick="event.stopPropagation()" style="cursor:default;${isOpen?'':'display:none'}">${isOpen?sectionListHTML(sec):''}</div>
     </div>`;
   }).join('');
 
+  const st=loadStudent();
+  const daysLeft=st&&st.examdate?examDaysLeft(st):null;
   return`<div style="padding:0 16px;overflow-y:auto;flex:1">
-    <div style="padding:16px 0 4px">
-      <div style="background:linear-gradient(135deg,var(--brand),var(--brand-3));border-radius:16px;padding:16px 18px;margin-bottom:14px">
-        <h1 style="font-size:20px;font-weight:500;color:#fff;margin-bottom:2px">CMA Part 1</h1>
-        <p style="font-size:12px;color:rgba(255,255,255,.75);margin-bottom:12px">Financial Planning, Performance & Analytics</p>
-        ${(()=>{const st=loadStudent();if(st&&st.examdate){const diff=examDaysLeft(st);return diff>0?`<div style="background:rgba(255,255,255,.15);border-radius:8px;padding:7px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="font-size:14px;color:#fff">📅</span><span style="font-size:12px;color:#fff;font-weight:500">${diff} days until your exam window opens — keep going!</span></div>`:'';}return '';})()}
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
-          <span style="color:rgba(255,255,255,.85)">Overall Progress</span><span style="color:#fff;font-weight:500">${pct}%</span>
-        </div>
-        <div style="height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden">
-          <div style="height:100%;width:${pct}%;background:#fff;border-radius:3px;transition:width .5s"></div>
-        </div>
-        <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:6px">${doneCount} of ${TOTAL_LESSONS} lessons completed</div>
-      </div>
+    <div class="study-hero">
+      <div class="study-hero-row"><h1>CMA Part 1</h1><span>${pct}%</span></div>
+      <div class="study-hero-bar"><div style="width:${pct}%"></div></div>
+      <div class="study-hero-meta"><span>${doneCount} of ${TOTAL_LESSONS} lessons</span>${daysLeft>0?`<span>📅 ${daysLeft} days to exam window</span>`:''}</div>
     </div>
-
-    ${typeof renderGroupInterestBanner==='function'?renderGroupInterestBanner():''}
+    ${continueCardHTML()}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
       <div style="font-size:12px;font-weight:500;color:var(--text-soft);letter-spacing:.5px">ALL SECTIONS</div>
     </div>
     ${sectCards}
+    ${typeof renderGroupInterestBanner==='function'?renderGroupInterestBanner():''}
     <div style="height:20px"></div>
   </div>`;
 }
