@@ -487,8 +487,8 @@ function renderDashLectures(){
       ?`<button onclick="openAttendanceList('${l.id}')" style="padding:7px 12px;border-radius:8px;border:.5px solid var(--brand)30;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u{1F465} ${cached.length} checked in</button>`
       :`<button onclick="openAttendanceList('${l.id}')" style="padding:7px 12px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u{1F465} View check-ins</button>`;
     const action=live
-      ?`<button onclick="closeLecture('${l.id}')" style="padding:7px 14px;border-radius:8px;border:none;background:var(--err);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u25A0 Close check-in</button>`
-      :`<button onclick="openLecture('${l.id}')" style="padding:7px 14px;border-radius:8px;border:none;background:var(--ok-2);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u25B6 Open check-in</button>`;
+      ?`<button class="dash-checkout" onclick="closeLecture('${l.id}')" style="padding:7px 14px;border-radius:8px;border:none;background:var(--err);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit"><svg class="fa-i" viewBox="0 0 384 512" width="1em" height="1em" aria-hidden="true"><path d="M0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg> Close check-in</button>`
+      :`<button class="dash-checkin" onclick="openLecture('${l.id}')" style="padding:7px 14px;border-radius:8px;border:none;background:var(--ok-2);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit"><svg class="fa-i" viewBox="0 0 384 512" width="1em" height="1em" aria-hidden="true"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg> Open check-in</button>`;
     return `<div style="background:var(--card);border:.5px solid ${live?'#C0392B40':'var(--border)'};border-radius:12px;padding:13px 14px;margin-bottom:10px">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px">
         <div style="min-width:0"><div style="font-size:14px;font-weight:600;color:var(--ink);line-height:1.3">${esc(l.title)}</div>
@@ -581,7 +581,7 @@ function renderDashExamPreview(){
     const optsHTML=opts.map((o,j)=>{
       const isCorrect=j===correctIdx;
       return `<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin-bottom:5px;border-radius:8px;background:${isCorrect?'var(--ok-tint-2)':'var(--surface)'};border:1px solid ${isCorrect?'var(--ok-2)':'var(--border)'}">
-        <div style="width:22px;height:22px;border-radius:50%;background:${isCorrect?'var(--ok-2)':'var(--card)'};color:${isCorrect?'#fff':'var(--muted)'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:1px solid ${isCorrect?'var(--ok-2)':'var(--border-4)'}">${letters[j]||(j+1)}</div>
+        <div class="${isCorrect?'opt-ok':''}" style="width:22px;height:22px;border-radius:50%;background:${isCorrect?'var(--ok-2)':'var(--card)'};color:${isCorrect?'#fff':'var(--muted)'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:1px solid ${isCorrect?'var(--ok-2)':'var(--border-4)'}">${letters[j]||(j+1)}</div>
         <div style="font-size:13px;color:var(--ink);line-height:1.5;flex:1">${esc(o||'')}${isCorrect?' <span style="color:var(--ok-2);font-weight:600;font-size:12px">✓ correct</span>':''}</div>
       </div>`;
     }).join('');

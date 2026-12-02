@@ -1162,3 +1162,7 @@ span.answered-count{font-size:inherit}
 
 /* Section quiz buttons: white label on the tinted fill in dark mode */
 [data-theme="dark"] .sec-quiz-btn{color:#fff !important}
+
+/* Instructor dashboard: darker fills so white text stays readable in dark mode */
+[data-theme="dark"] .dash-checkin,[data-theme="dark"] .opt-ok{background:#1f7a48 !important}
+[data-theme="dark"] .dash-checkout{background:#b23a39 !important}
