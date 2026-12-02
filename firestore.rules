@@ -352,6 +352,11 @@ service cloud.firestore {
         && resource.data.userId == request.auth.uid
         && resource.data.submitted != true
         && !('cbq' in request.resource.data)
+        // Exam resume safety: an existing attempt can never be restarted or
+        // re-timed. A "new start" written over it changes startedAt (and drops
+        // the saved draft), so it is rejected here, even from an old app version.
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['startedAt','deadlineAt','attemptNumber','examId'])
         && (
              request.resource.data.submitted != true
              || (
