@@ -630,49 +630,69 @@ function _examDraftHook(){
 }
 
 // ── Load student's group exams (lazy, cached in STATE) ────────────────
-// Batch 20: an exam can now have MULTIPLE exam-results docs for the same
-// student (one per attempt, doc id `${examId}_${uid}_a${attemptNumber}`),
-// so this fetches every attempt doc for the student on each exam (compound
-// equality query — examId==X AND userId==Y — needs no manual Firestore
-// index) and derives a summary: attemptsUsed, the latest submitted attempt
-// (for the Home strip score), and any in-progress attempt to resume.
-async function loadStudentExams(){
-  if(STATE.studentExamsLoaded)return;
+// Exam resume safety: exams are marked "loaded" only after every attempt has
+// arrived from the SERVER. A failed or partial load shows a Retry card instead
+// of Start/Resume buttons, so a saved attempt can never look like "not started".
+const EXAM_FETCH_TIMEOUT_MS=15000;
+let _studentExamsPromise=null;
+function _examWithTimeout(p){
+  let t;
+  return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error('timeout')),EXAM_FETCH_TIMEOUT_MS);})])
+    .finally(()=>clearTimeout(t));
+}
+// Every attempt doc of this student for one exam, read from the server only
+// (never the cache). Throws when the server cannot be reached.
+async function _examFetchAttempts(examId){
+  const snap=await _examWithTimeout(db.collection('exam-results')
+    .where('examId','==',examId).where('userId','==',STATE.user.uid).get({source:'server'}));
+  return snap.docs.map(d=>({_docId:d.id,...d.data()}))
+    .sort((a,b)=>(a.attemptNumber||1)-(b.attemptNumber||1));
+}
+function _examSummarizeAttempts(attempts){
+  if(!attempts.length)return null;
+  const submitted=attempts.filter(a=>a.submitted);
+  return {
+    attemptsUsed:attempts.length,
+    attempts,
+    inProgress:attempts.find(a=>!a.submitted)||null,
+    ...(submitted.length?submitted[submitted.length-1]:{})   // spread last submitted attempt's fields for existing card/strip code
+  };
+}
+function loadStudentExams(){
+  if(STATE.studentExamsLoaded)return Promise.resolve();
+  if(!_studentExamsPromise)_studentExamsPromise=_loadStudentExamsNow().finally(()=>{_studentExamsPromise=null;});
+  return _studentExamsPromise;
+}
+async function _loadStudentExamsNow(){
   const st=loadStudent();
-  if(!st||!st.groupCode){STATE.studentExamsLoaded=true;STATE.studentExams=[];return;}
+  if(!st||!st.groupCode){STATE.studentExamsError=false;STATE.studentExams=[];STATE.studentExamsLoaded=true;return;}
+  if(!STATE.user)return;   // not signed in yet: stay "not loaded" and try again on the next render
   try{
     const g=st.groupCode.toUpperCase();
-    const snap=await db.collection('exams').where('groupCode','==',g).get();
-    STATE.studentExams=snap.docs.map(d=>({id:d.id,...d.data()}))
+    const snap=await _examWithTimeout(db.collection('exams').where('groupCode','==',g).get());
+    const exams=snap.docs.map(d=>({id:d.id,...d.data()}))
       .sort((a,b)=>(a.opensAt||'')>(b.opensAt||'')?1:-1);
-    STATE.studentExamsLoaded=true;
-    if(STATE.studentExams.length&&STATE.user){
-      const results={};
-      await Promise.all(STATE.studentExams.map(async ex=>{
-        try{
-          const asnap=await db.collection('exam-results')
-            .where('examId','==',ex.id).where('userId','==',STATE.user.uid).get();
-          const attempts=asnap.docs.map(d=>({_docId:d.id,...d.data()}))
-            .sort((a,b)=>(a.attemptNumber||1)-(b.attemptNumber||1));
-          if(!attempts.length)return;
-          const submitted=attempts.filter(a=>a.submitted);
-          const inProgress=attempts.find(a=>!a.submitted)||null;
-          const latestSubmitted=submitted.length?submitted[submitted.length-1]:null;
-          results[ex.id]={
-            attemptsUsed:attempts.length,
-            attempts,inProgress,
-            ...(latestSubmitted||{})   // spread last submitted attempt's fields for existing card/strip code
-          };
-        }catch{}
-      }));
-      STATE.studentExamResults=results;
-    }
-    if(STATE.tab==='intro')render();
+    const results={};
+    await Promise.all(exams.map(async ex=>{
+      const sum=_examSummarizeAttempts(await _examFetchAttempts(ex.id));
+      if(sum)results[ex.id]=sum;
+    }));
+    STATE.studentExams=exams;
+    STATE.studentExamResults=results;
+    STATE.studentExamsError=false;
   }catch(e){
     console.warn('[Student Exams] load failed:',e);
-    STATE.studentExamsLoaded=true;STATE.studentExams=[];
+    STATE.studentExamsError=true;
   }
+  STATE.studentExamsLoaded=true;
+  if(STATE.tab==='intro')render();
 }
+function retryStudentExams(){
+  STATE.studentExamsError=false;STATE.studentExamsLoaded=false;
+  if(STATE.tab==='intro')render();
+  loadStudentExams();
+}
+window.addEventListener('online',()=>{if(STATE.studentExamsError)retryStudentExams();});
 
 // ── Build the deterministic question set for this student ──────────────
 // Batch 5: if exam has a frozen `questionIds` array, look up those questions
@@ -741,18 +761,42 @@ async function buildExamQuestions(exam,uid,attemptNumber){
 }
 
 // ── Start / Resume / Answer / Submit ───────────────────────────────────
+// Exam resume safety: Start vs Resume is decided ONLY from a fresh server read.
+// If the server cannot be checked, nothing is written (online or on device).
+let _examStarting=false;
+async function _examRefreshAttempts(examId){
+  try{
+    const sum=_examSummarizeAttempts(await _examFetchAttempts(examId));
+    STATE.studentExamResults=STATE.studentExamResults||{};
+    if(sum)STATE.studentExamResults[examId]=sum;
+    else delete STATE.studentExamResults[examId];
+    return {ok:true,sum};
+  }catch(e){
+    console.warn('[Exam] attempt check failed:',e);
+    showToast('Could not check your saved attempt. Check your internet connection and try again. Nothing was changed.','error',6000);
+    return {ok:false};
+  }
+}
 async function startExam(examId){
+  if(_examStarting)return;   // ignore double taps while checking
+  _examStarting=true;
+  try{await _startExamNow(examId);}
+  finally{_examStarting=false;}
+}
+async function _startExamNow(examId){
   const exam=STATE.studentExams.find(e=>e.id===examId);
   if(!exam)return;
   const status=examWindowStatus(exam);
   if(status!=='active'){showToast('This exam is not currently open.','warning');return;}
-  const existing=(STATE.studentExamResults||{})[examId];
+  const check=await _examRefreshAttempts(examId);
+  if(!check.ok)return;
+  const existing=check.sum;
   const maxAttempts=exam.maxAttempts||3;   // Batch 20: instructor-configurable, defaults to 3
   const attemptsUsed=existing?(existing.attemptsUsed||0):0;
-  const inProgress=existing&&existing.inProgress;   // an unsubmitted attempt to resume
+  let inProgress=existing&&existing.inProgress;   // an unsubmitted attempt to resume
 
   if(!inProgress&&attemptsUsed>=maxAttempts){
-    showToast('You\u2019ve used all '+maxAttempts+' attempt'+(maxAttempts===1?'':'s')+' for this exam.','warning');
+    showToast('You’ve used all '+maxAttempts+' attempt'+(maxAttempts===1?'':'s')+' for this exam.','warning');
     return;
   }
 
@@ -783,25 +827,29 @@ async function startExam(examId){
   });
   if(!ok)return;
 
+  // Check again after the popup: it may have stayed open while another device
+  // started or submitted an attempt.
+  const again=await _examRefreshAttempts(examId);
+  if(!again.ok)return;
+  const latest=again.sum;
+  const latestOpen=(latest&&latest.inProgress)||null;
+  const changed=resumeMode
+    ?(!latestOpen||latestOpen._docId!==inProgress._docId)
+    :(!!latestOpen||(latest?latest.attemptsUsed:0)!==attemptsUsed);
+  if(changed){
+    showToast('Your exam status changed. Please check the exam card and try again.','warning',5000);
+    if(STATE.tab==='intro')render();
+    return;
+  }
+  inProgress=latestOpen;
+
   let startedAt,deadlineAt,answers,currentIdx,flagged,docId;
   if(resumeMode){
     docId=inProgress._docId;
     startedAt=inProgress.startedAt;
     deadlineAt=inProgress.deadlineAt;
     const local=_examLoadLocal(examId,attemptNumber);
-    // Batch 30: fetch the attempt doc fresh (1 read) so a draft saved from
-    // another device is seen even if this tab's cached results are older.
-    let dr=inProgress.draft||null;
-    try{
-      const fs=await db.collection('exam-results').doc(docId).get();
-      const fd=fs.exists?fs.data():null;
-      if(fd&&fd.submitted){
-        showToast('This attempt was already submitted on another device.','warning',4000);
-        STATE.studentExamsLoaded=false;loadStudentExams();
-        return;
-      }
-      if(fd&&fd.draft)dr=fd.draft;
-    }catch(e){}
+    const dr=inProgress.draft||null;
     // Newest copy wins: this device's local save or the server draft.
     const useDraft=!!(dr&&dr.a&&(!local||(dr.t||0)>(local.savedAt||0)));
     answers=useDraft?Object.assign({},dr.a):((local&&local.answers)||{});
@@ -1047,6 +1095,13 @@ function renderExamsStrip(){
     // Batch 2 ride-along: subtle skeleton while we check for exams.
     // Prevents the "empty gap → sudden pop-in" flicker on Home load.
     return '<div style="margin-bottom:14px"><div class="gs-skeleton-card" style="border-radius:12px"><div class="gs-skeleton-line short"></div><div class="gs-skeleton-line long"></div><div class="gs-skeleton-line medium"></div></div></div>';
+  }
+  if(STATE.studentExamsError){
+    return '<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px">'
+      +'<div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px">Couldn\u2019t load your exams</div>'
+      +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Check your internet connection. Your saved answers were not changed.</div>'
+      +'<button onclick="retryStudentExams()" style="background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Try again</button>'
+      +'</div>';
   }
   const exams=STATE.studentExams||[];
   if(!exams.length)return '';

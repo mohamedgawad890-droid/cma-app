@@ -711,6 +711,7 @@ async function logout(){
   }catch(_){}
   try{
     STATE.quizState=null;STATE.quizMode=null;
+    STATE.studentExams=[];STATE.studentExamResults={};STATE.studentExamsLoaded=false;STATE.studentExamsError=false;   // next account must load its own
     STATE.progress={done:[],lessonScores:{},mcqTotal:0,mcqRight:0};
     if(typeof _invalidateDoneSet==='function') _invalidateDoneSet();
   }catch(_){}

@@ -199,17 +199,23 @@ function renderResultsCard(exam){
     if(!cache||cache.loading){bodyRows='<div style="text-align:center;padding:20px;color:var(--muted)">Loading\u2026</div>';}
     else if(!cache.results||!cache.results.length){bodyRows='<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px">No students have started this exam.</div>';}
     else{
-      const sorted=cache.results.slice().sort((a,b)=>(b.percentage||0)-(a.percentage||0));
+      const sorted=cache.results.slice().sort((a,b)=>(Number(!!b.submitted)-Number(!!a.submitted))||((b.percentage||0)-(a.percentage||0)));
       bodyRows=sorted.map(r=>{
         const pct=r.percentage||0;
         const color=pct>=80?'var(--ok-2)':pct>=60?'var(--warn-strong)':'var(--err-2)';
         const bg=pct>=80?'var(--ok-tint-2)':pct>=60?'var(--warn-tint)':'var(--err-tint)';
-        const submittedFlag=r.submitted?'\u2705':'\u23F3 in progress';
         const attemptBadge=(r.attemptNumber&&r.attemptNumber>1)?' \u00B7 Attempt '+r.attemptNumber:'';
-        return `<div onclick="openInstructorReview('${exam.id}','${esc(r._docId||'')}')" style="background:var(--card);border:.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:6px;display:flex;align-items:center;gap:10px;cursor:pointer">
+        const line=r.submitted
+          ?`\u2705 \u00B7 ${r.score||0}/${r.total||0}${attemptBadge}`
+          :`\u23F3 ${examSavedLabel(r)}${attemptBadge}`;
+        const pill=r.submitted
+          ?`<div style="background:${bg};color:${color};padding:5px 12px;border-radius:14px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>`
+          :'<div style="background:var(--surface-4);color:var(--muted);padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700;flex-shrink:0">In progress</div>';
+        const open=r.submitted?` onclick="openInstructorReview('${exam.id}','${esc(r._docId||'')}')"`:'';
+        return `<div${open} style="background:var(--card);border:.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:6px;display:flex;align-items:center;gap:10px${r.submitted?';cursor:pointer':''}">
           <div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.studentName||'Student')}</div>
-          <div class="dx-07">${submittedFlag} \u00B7 ${r.score||0}/${r.total||0}${attemptBadge}</div></div>
-          <div style="background:${bg};color:${color};padding:5px 12px;border-radius:14px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>
+          <div class="dx-07">${line}</div></div>
+          ${pill}
           ${r.submitted?'<div style="flex-shrink:0;font-size:11px;font-weight:600;color:var(--brand);white-space:nowrap;padding-left:2px">Review \u203A</div>':''}
         </div>`;
       }).join('');
@@ -462,6 +468,17 @@ function exportResultsCSV(examId){
   }catch(e){showToast('Export failed: '+e.message,'error');}
 }
 
+// Unfinished attempts have no score yet. Show how many answers reached the
+// server (the draft can be a few answers behind the student's device).
+function examSavedCount(r){
+  const a=r&&r.draft&&r.draft.a;
+  return a?Object.keys(a).length:0;
+}
+function examSavedLabel(r){
+  const n=examSavedCount(r);
+  return n+' answer'+(n===1?'':'s')+' saved online';
+}
+
 // ─── RENDER: INSTRUCTOR EXAM RESULTS ───────────────────────────────────
 function renderDashExamResults(){
   const examId=STATE.dashExamViewingId;
@@ -553,7 +570,7 @@ function renderDashExamResults(){
     return '<div style="background:var(--card);border:.5px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px">'
       +'<div class="dx-16">'
       +'<div style="font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;display:flex;align-items:center;gap:6px">'+esc(r._stName)+' '+statusPill+' '+attemptPill+'</div>'
-      +'<div class="dx-18">'+(r._stId?esc(r._stId)+' \u00B7 ':'')+fmtDT(r.submittedAt)+(r._timeMin!=null?' \u00B7 '+r._timeMin+' min':'')+'</div>'
+      +'<div class="dx-18">'+(r._stId?esc(r._stId)+' \u00B7 ':'')+(r.submitted?fmtDT(r.submittedAt):examSavedLabel(r))+(r._timeMin!=null?' \u00B7 '+r._timeMin+' min':'')+'</div>'
       +examCbqResultLine(exam,r,examId)
       +'</div>'
       +(r.submitted?('<div style="background:'+pctBg+';color:'+pctColor+';border-radius:8px;padding:5px 10px;font-family:\'Courier New\',monospace;font-size:13px;font-weight:700;min-width:64px;text-align:center">'+(r.score||0)+'/'+(r.total||0)+'<br><span style="font-size:11px">'+pct+'%</span></div>'):'')
