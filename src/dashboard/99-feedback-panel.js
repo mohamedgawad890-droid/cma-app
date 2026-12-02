@@ -100,11 +100,11 @@ function renderDashInbox(){
     const isNew=r.status==='new';
     return '<div class="card" style="margin:0 12px 10px;'+(isNew?'border-inline-start:3px solid var(--brand,#0C447C)':'')+'">'
       +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px">'
-      +'<span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:'+t.bg+';color:'+t.c+'">'+tl+(isNew?' \u00B7 new':'')+'</span>'
+      +'<span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:'+t.bg+';color:'+t.c+'">'+tl+(isNew?' \u00B7 new':'')+'</span>'
       +'<span class="dt-badge-slot">'+dashGroupBadge(r.userId)+'</span>'
       +'<span class="dx-11">'+esc(when)+'</span></div>'
-      +'<div dir="auto" style="font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word">'+(r.message?esc(r.message):'<span style="color:var(--muted)">(no comment)</span>')+'</div>'
-      +'<div style="font-size:11px;color:var(--muted);margin-top:6px">'+esc(who)+(r.tab?' \u00B7 screen: '+esc(r.tab):'')+(r.build?' \u00B7 build '+esc(r.build):'')+'</div>'
+      +'<div class="fa-skip" dir="auto" style="font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:break-word">'+(r.message?esc(r.message):'<span style="color:var(--muted)">(no comment)</span>')+'</div>'
+      +'<div style="font-size:12px;color:var(--muted);margin-top:6px">'+esc(who)+(r.tab?' \u00B7 screen: '+esc(r.tab):'')+(r.build?' \u00B7 build '+esc(r.build):'')+'</div>'
       +'<div style="display:flex;gap:6px;margin-top:8px">'
       +(isNew?'<button class="sub-nav-btn" onclick="inboxMarkRead(\''+esc(r._id)+'\')">\u2713 Mark read</button>':'')
       +'<button class="sub-nav-btn" onclick="inboxDelete(\''+esc(r._id)+'\')">\u{1F5D1}\uFE0F Delete</button></div>'

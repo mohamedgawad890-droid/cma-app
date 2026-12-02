@@ -100,13 +100,13 @@ function renderDashResultsMatrix(groupCode,exams,students){
   const cellFor=(s,x)=>{
     const p=(res[s.uid]||{})[x.id];
     if(p==null)return `<div title="Not taken" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:12px">\u2013</div>`;
-    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${pctBg(p)};color:${pctColor(p)};font-weight:700;font-size:11px">${p}%</div>`;
+    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${pctBg(p)};color:${pctColor(p)};font-weight:700;font-size:12px">${p}%</div>`;
   };
-  const headerCells=examsSorted.map(x=>`<th style="min-width:64px;max-width:64px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(x.title||'')}">${esc((x.title||'').length>10?(x.title||'').slice(0,9)+'\u2026':(x.title||''))}</th>`).join('');
+  const headerCells=examsSorted.map(x=>`<th style="min-width:64px;max-width:64px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(x.title||'')}">${esc((x.title||'').length>10?(x.title||'').slice(0,9)+'\u2026':(x.title||''))}</th>`).join('');
   const headerRow=`<thead><tr>
     <th class="dx-36">Student</th>
     ${headerCells}
-    <th style="min-width:80px;max-width:80px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);position:sticky;top:0;z-index:2">Avg</th>
+    <th style="min-width:80px;max-width:80px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);position:sticky;top:0;z-index:2">Avg</th>
   </tr></thead>`;
   const bodyRows=studentsSorted.map(s=>{
     const cells=examsSorted.map(x=>`<td style="min-width:64px;max-width:64px;height:34px;padding:0;border:1px solid var(--border);background:var(--card)">${cellFor(s,x)}</td>`).join('');
@@ -119,7 +119,7 @@ function renderDashResultsMatrix(groupCode,exams,students){
   }).join('');
   const footerCells=examsSorted.map(x=>{
     const c=colSummary[x.id];
-    return `<td style="min-width:64px;max-width:64px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:11px;font-weight:700;color:${c.n?pctColor(c.avg):'var(--muted-2)'}">${c.n?c.avg+'%':'\u2014'}</div><div class="dx-09">${c.rate}%</div></td>`;
+    return `<td style="min-width:64px;max-width:64px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:12px;font-weight:700;color:${c.n?pctColor(c.avg):'var(--muted-2)'}">${c.n?c.avg+'%':'\u2014'}</div><div class="dx-09">${c.rate}%</div></td>`;
   }).join('');
   const footerRow=`<tfoot><tr>
     <td class="dx-38">Exam avg</td>
@@ -209,14 +209,14 @@ function renderResultsCard(exam){
           ?`\u2705 \u00B7 ${r.score||0}/${r.total||0}${attemptBadge}`
           :`\u23F3 ${examSavedLabel(r)}${attemptBadge}`;
         const pill=r.submitted
-          ?`<div style="background:${bg};color:${color};padding:5px 12px;border-radius:14px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>`
-          :'<div style="background:var(--surface-4);color:var(--muted);padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700;flex-shrink:0">In progress</div>';
+          ?`<div style="background:${bg};color:${color};padding:5px 12px;border-radius:16px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>`
+          :'<div style="background:var(--surface-4);color:var(--muted);padding:5px 12px;border-radius:16px;font-size:12px;font-weight:700;flex-shrink:0">In progress</div>';
         const open=r.submitted?` onclick="openInstructorReview('${exam.id}','${esc(r._docId||'')}')"`:'';
-        return `<div${open} style="background:var(--card);border:.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:6px;display:flex;align-items:center;gap:10px${r.submitted?';cursor:pointer':''}">
+        return `<div${open} style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:6px;display:flex;align-items:center;gap:10px${r.submitted?';cursor:pointer':''}">
           <div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.studentName||'Student')}</div>
           <div class="dx-07">${line}</div></div>
           ${pill}
-          ${r.submitted?'<div style="flex-shrink:0;font-size:11px;font-weight:600;color:var(--brand);white-space:nowrap;padding-left:2px">Review \u203A</div>':''}
+          ${r.submitted?'<div style="flex-shrink:0;font-size:12px;font-weight:600;color:var(--brand);white-space:nowrap;padding-left:2px">Review \u203A</div>':''}
         </div>`;
       }).join('');
     }
@@ -225,7 +225,7 @@ function renderResultsCard(exam){
     <div onclick="toggleResultsExpand('${exam.id}')" style="cursor:pointer">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
         <span style="font-size:16px;color:var(--muted)">${arrow}</span>
-        <span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;${badgeStyle[status]}">${badgeLabel[status]}</span>
+        <span style="font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;${badgeStyle[status]}">${badgeLabel[status]}</span>
       </div>
       <div class="dx-31">${esc(exam.title)}</div>
       ${summary}
@@ -256,7 +256,7 @@ function renderDashProgress(){
         <div style="font-size:13px;font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name||'Student')}</div>
         <div style="font-size:12px;font-weight:700;color:${color};flex-shrink:0">${pct}%</div>
       </div>
-      <div style="font-size:11px;color:var(--muted);line-height:1.6">
+      <div style="font-size:12px;color:var(--muted);line-height:1.6">
         Lessons: <b>${r.lessons||0}</b> \u00B7 MCQs: <b>${r.mcqRight||0}/${r.mcqTotal||0}</b>${r.lastSeen?' \u00B7 Last seen <b>'+esc(r.lastSeen)+'</b>':''}
       </div>
     </div>`;
@@ -321,7 +321,7 @@ function renderDashLeader(){
         <div style="font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name||'Student')}</div>
         <div class="dx-07">${r.lessons||0} lessons \u00B7 ${r.mcqRight||0}/${r.mcqTotal||0} MCQs</div>
       </div>
-      <div style="background:var(--brand-tint);color:var(--brand);padding:5px 12px;border-radius:14px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>
+      <div style="background:var(--brand-tint);color:var(--brand);padding:5px 12px;border-radius:16px;font-size:13px;font-weight:700;flex-shrink:0">${pct}%</div>
     </div>`;
   }).join('');
   return `<div class="dx-01">
@@ -490,7 +490,7 @@ function renderDashExamResults(){
   const header='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border-bottom:.5px solid var(--border);position:sticky;top:0;z-index:5">'
     +'<button onclick="closeExamResults()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--brand);padding:0 6px" title="Back">\u2039</button>'
     +'<div class="dx-16">'
-    +'<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Results</div>'
+    +'<div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Results</div>'
     +'<div style="font-size:14px;font-weight:600;color:var(--ink);line-height:1.3">'+esc((exam&&exam.title)||'Exam')+'</div>'
     +'</div>'
     +(cache&&cache.loaded&&cache.results.length?('<button onclick="exportResultsCSV(\''+examId+'\')" style="padding:7px 12px;border-radius:8px;border:.5px solid var(--brand-2)40;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u2B07 CSV</button>'):'')
@@ -509,14 +509,14 @@ function renderDashExamResults(){
 
   const statsCard='<div style="padding:14px 14px 6px">'
     +'<div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:12px;padding:14px 16px;color:#fff;margin-bottom:12px">'
-    +'<div style="font-size:11px;font-weight:600;letter-spacing:.5px;opacity:.9;margin-bottom:8px">OVERVIEW</div>'
+    +'<div style="font-size:12px;font-weight:600;letter-spacing:.5px;opacity:.9;margin-bottom:8px">OVERVIEW</div>'
     +'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px">'
     +'<div><div class="dx-12">Submitted</div><div class="dx-20">'+(stats.submitted||0)+(enrolled?' / '+enrolled+' ('+takenPct+'%)':'')+'</div></div>'
     +'<div><div class="dx-12">Average</div><div class="dx-20">'+(stats.avgPct||0)+'%</div></div>'
     +'<div><div class="dx-12">Pass Rate ('+(exam&&exam.includeCbq?'est. \u2265'+EXAM_CBQ_PASS_POINTS+'/500':'\u2265'+EXAM_PASS_THRESHOLD+'%')+')</div><div class="dx-20">'+(stats.passRate||0)+'% <span class="dx-12">('+(stats.passCount||0)+' passed)</span></div></div>'
     +'<div><div class="dx-12">Median</div><div class="dx-20">'+(stats.medianPct||0)+'%</div></div>'
     +'</div>'
-    +(stats.submitted>0?('<div style="display:flex;gap:14px;font-size:11px;opacity:.85;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)"><div>Highest: <b>'+stats.highest+'%</b></div><div>Lowest: <b>'+stats.lowest+'%</b></div>'+(stats.pending>0?'<div>In progress: <b>'+stats.pending+'</b></div>':'')+'</div>'):'')
+    +(stats.submitted>0?('<div style="display:flex;gap:14px;font-size:12px;opacity:.85;padding-top:8px;border-top:1px solid rgba(255,255,255,.2)"><div>Highest: <b>'+stats.highest+'%</b></div><div>Lowest: <b>'+stats.lowest+'%</b></div>'+(stats.pending>0?'<div>In progress: <b>'+stats.pending+'</b></div>':'')+'</div>'):'')
     +'</div>'
     +'</div>';
 
@@ -526,9 +526,9 @@ function renderDashExamResults(){
 
   // Sort controls
   const sortMode=STATE.dashResultsSort||'score-desc';
-  const sortBtn=(id,label)=>'<button onclick="setResultsSort(\''+id+'\')" style="padding:6px 10px;border-radius:6px;border:.5px solid '+(sortMode===id?'var(--brand)':'var(--border-4)')+';background:'+(sortMode===id?'var(--brand-tint)':'#fff')+';color:'+(sortMode===id?'var(--brand)':'var(--muted)')+';font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">'+label+'</button>';
+  const sortBtn=(id,label)=>'<button onclick="setResultsSort(\''+id+'\')" style="padding:6px 10px;border-radius:8px;border:.5px solid '+(sortMode===id?'var(--brand)':'var(--border-4)')+';background:'+(sortMode===id?'var(--brand-tint)':'#fff')+';color:'+(sortMode===id?'var(--brand)':'var(--muted)')+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">'+label+'</button>';
   const sortBar='<div style="display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap">'
-    +'<span style="font-size:11px;color:var(--muted);align-self:center;margin-right:4px">Sort:</span>'
+    +'<span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px">Sort:</span>'
     +sortBtn('score-desc','Score \u2193')
     +sortBtn('score-asc','Score \u2191')
     +sortBtn('name-asc','Name A\u2013Z')
@@ -559,22 +559,22 @@ function renderDashExamResults(){
     const pctColor=passed?'var(--ok-strong-2)':'var(--err)';
     const pctBg=passed?'var(--ok-tint)':'var(--err-tint)';
     const statusPill=r.submitted
-      ?(r.autoSubmitted?'<span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--warn-tint-2);color:var(--warn-strong)">AUTO</span>':'')
-      :'<span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--surface-4);color:var(--muted)">IN PROGRESS</span>';
+      ?(r.autoSubmitted?'<span style="font-size:12px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--warn-tint-2);color:var(--warn-strong)">AUTO</span>':'')
+      :'<span style="font-size:12px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--surface-4);color:var(--muted)">IN PROGRESS</span>';
     // Batch 20: a student can now have multiple attempt rows for this exam —
     // badge the attempt number (only shown from attempt 2 on, to keep the
     // common single-attempt case visually unchanged).
     const attemptPill=(r.attemptNumber&&r.attemptNumber>1)
-      ?'<span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--brand-tint);color:var(--brand)">ATTEMPT '+r.attemptNumber+'</span>'
+      ?'<span style="font-size:12px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--brand-tint);color:var(--brand)">ATTEMPT '+r.attemptNumber+'</span>'
       :'';
-    return '<div style="background:var(--card);border:.5px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px">'
+    return '<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px">'
       +'<div class="dx-16">'
       +'<div style="font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;display:flex;align-items:center;gap:6px">'+esc(r._stName)+' '+statusPill+' '+attemptPill+'</div>'
       +'<div class="dx-18">'+(r._stId?esc(r._stId)+' \u00B7 ':'')+(r.submitted?fmtDT(r.submittedAt):examSavedLabel(r))+(r._timeMin!=null?' \u00B7 '+r._timeMin+' min':'')+'</div>'
       +examCbqResultLine(exam,r,examId)
       +'</div>'
-      +(r.submitted?('<div style="background:'+pctBg+';color:'+pctColor+';border-radius:8px;padding:5px 10px;font-family:\'Courier New\',monospace;font-size:13px;font-weight:700;min-width:64px;text-align:center">'+(r.score||0)+'/'+(r.total||0)+'<br><span style="font-size:11px">'+pct+'%</span></div>'):'')
-      +(r.submitted?('<button onclick="openInstructorReview(\''+examId+'\',\''+r._docId+'\')" style="padding:7px 10px;border-radius:8px;border:.5px solid var(--brand-2)40;background:var(--brand-tint);color:var(--brand);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Review \u203A</button>'):'')
+      +(r.submitted?('<div style="background:'+pctBg+';color:'+pctColor+';border-radius:8px;padding:5px 10px;font-family:\'Courier New\',monospace;font-size:13px;font-weight:700;min-width:64px;text-align:center">'+(r.score||0)+'/'+(r.total||0)+'<br><span style="font-size:12px">'+pct+'%</span></div>'):'')
+      +(r.submitted?('<button onclick="openInstructorReview(\''+examId+'\',\''+r._docId+'\')" style="padding:7px 10px;border-radius:8px;border:.5px solid var(--brand-2)40;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Review \u203A</button>'):'')
       +'</div>';
   };
 

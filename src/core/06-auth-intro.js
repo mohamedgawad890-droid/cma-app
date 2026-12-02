@@ -52,7 +52,7 @@ function renderOnboarding(){
 
     <!-- HERO -->
     <div style="background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 60%,var(--brand-3) 100%);padding:40px 24px 32px;text-align:center;color:#fff">
-      <div style="font-size:11px;font-weight:500;letter-spacing:3px;opacity:.7;margin-bottom:16px">CMA PART 1 PREP</div>
+      <div style="font-size:12px;font-weight:500;letter-spacing:3px;opacity:.7;margin-bottom:16px">CMA PART 1 PREP</div>
       <img src="${PHOTO_B64}" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.8);margin-bottom:14px;display:block;margin-left:auto;margin-right:auto">
       <div style="font-size:22px;font-weight:500;margin-bottom:4px">Gawad's CMA Prep</div>
       <div style="font-size:14px;opacity:.85;margin-bottom:20px">Your complete CMA Part 1 study companion</div>
@@ -153,7 +153,7 @@ function renderLogin(){
       <div style="font-size:14px;font-weight:500;color:var(--ink);margin-top:4px">By Mohamed Abdelgawad</div>
     </div>
 
-    <div style="display:flex;background:var(--surface-3);border-radius:10px;padding:3px;margin-bottom:18px">
+    <div style="display:flex;background:var(--surface-3);border-radius:12px;padding:3px;margin-bottom:18px">
       <button onclick="STATE.authScreen='login';STATE.authError='';render()" style="flex:1;padding:9px;border-radius:8px;border:none;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;background:${!isReg?'#fff':'transparent'};color:${!isReg?'var(--brand)':'#888'}">Login</button>
       <button onclick="STATE.authScreen='register';STATE.authError='';render()" style="flex:1;padding:9px;border-radius:8px;border:none;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;background:${isReg?'#fff':'transparent'};color:${isReg?'var(--brand)':'#888'}">New Student</button>
     </div>
@@ -161,16 +161,16 @@ function renderLogin(){
     ${STATE.authError?`<div style="background:var(--err-tint);border:1px solid var(--err);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--err-strong)">${esc(STATE.authError)}</div>`:''}
 
     <div class="card" style="margin-bottom:14px">
-      ${isReg?`<div style="margin-bottom:12px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Full Name</label><input id="auth-name" type="text" placeholder="Your full name" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)"></div>`:''}
+      ${isReg?`<div style="margin-bottom:12px"><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Full Name</label><input id="auth-name" type="text" placeholder="Your full name" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)"></div>`:''}
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Email</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Email</label>
         <input id="auth-email" type="email" placeholder="your@email.com" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
       </div>
       <div style="${isReg?'margin-bottom:12px':''}">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Password</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Password</label>
         <input id="auth-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doAuth()" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
       </div>
-      ${isReg?`<div><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Confirm Password</label><input id="auth-pass2" type="password" placeholder="Repeat your password" onkeydown="if(event.key==='Enter')doAuth()" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)"></div>`:''}
+      ${isReg?`<div><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Confirm Password</label><input id="auth-pass2" type="password" placeholder="Repeat your password" onkeydown="if(event.key==='Enter')doAuth()" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)"></div>`:''}
     </div>
 
     <button onclick="doAuth()" class="btn" style="background:var(--brand);color:#fff;font-size:15px;margin-bottom:14px" ${STATE.authLoading?'disabled':''}>
@@ -179,7 +179,7 @@ function renderLogin(){
 
     ${!isReg?`<div style="text-align:center;margin-bottom:12px">${typeof pwResetLinkHTML==='function'?pwResetLinkHTML():'<span onclick="sendPasswordReset()" style="font-size:13px;color:var(--brand-2);cursor:pointer">Forgot your password?</span>'}</div>`:''}
 
-    <div style="text-align:center;font-size:13px;color:#888">
+    <div style="text-align:center;font-size:13px;color:var(--text-soft)">
       ${isReg?`Already have an account? <span onclick="STATE.authScreen='login';STATE.authError='';render()" style="color:var(--brand-2);cursor:pointer;font-weight:500">Login here</span>`:`New student? <span onclick="STATE.authScreen='register';STATE.authError='';render()" style="color:var(--brand-2);cursor:pointer;font-weight:500">Create account</span>`}
     </div>
     <div style="height:20px"></div>
@@ -202,8 +202,8 @@ function renderStartLearningCard(){
   if(!next)return '';
   const title=anyDone?'Continue where you left off':'Start your first lesson';
   return `<div onclick="try{track('start_card_click',{first:${anyDone?0:1},lesson_id:'${esc(next.l.id)}'})}catch(e){};STATE.tab='study';studyGo(${next.sec.id},'${esc(next.l.id)}')"
-    style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:14px;padding:16px;margin-bottom:14px;cursor:pointer;color:#fff">
-    <div style="font-size:11px;opacity:.8;margin-bottom:4px">${next.sec.emoji||''} ${esc(next.sec.title)}</div>
+    style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer;color:#fff">
+    <div style="font-size:12px;opacity:.8;margin-bottom:4px">${next.sec.emoji||''} ${esc(next.sec.title)}</div>
     <div style="font-size:16px;font-weight:600;margin-bottom:2px">${title}</div>
     <div style="font-size:13px;opacity:.9">${esc(next.l.title)}${next.l.dur?' \u00B7 '+esc(next.l.dur):''}</div>
     <div style="margin-top:10px;display:inline-block;background:#fff;color:var(--brand);font-weight:600;font-size:13px;padding:7px 16px;border-radius:999px">${anyDone?'Continue':'Start now'} \u203A</div>
@@ -229,14 +229,14 @@ function homeCountdownHTML(){
   const streak=getStudyStreak();
   const streakCard=`<div style="flex:1;background:linear-gradient(135deg,var(--ok-strong-2),var(--ok));border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px">
             <span style="font-size:24px">\u{1F525}</span>
-            <div><div style="font-size:11px;color:rgba(255,255,255,.75)">Study streak</div><div style="font-size:18px;font-weight:500;color:#fff">${streak} day${streak===1?'':'s'}</div></div>
+            <div><div style="font-size:12px;color:rgba(255,255,255,.75)">Study streak</div><div style="font-size:18px;font-weight:500;color:#fff">${streak} day${streak===1?'':'s'}</div></div>
           </div>`;
   const days=examDaysLeft(st);
   if(days!==null&&days>0){
     return `<div style="display:flex;gap:8px;margin-bottom:4px">
           <div style="flex:1;background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px">
             <span style="font-size:24px">\u{1F4C5}</span>
-            <div><div style="font-size:11px;color:rgba(255,255,255,.75)">Exam window opens in</div><div style="font-size:18px;font-weight:500;color:#fff">${days} days</div></div>
+            <div><div style="font-size:12px;color:rgba(255,255,255,.75)">Exam window opens in</div><div style="font-size:18px;font-weight:500;color:#fff">${days} days</div></div>
           </div>
           ${streakCard}
         </div>`;
@@ -246,7 +246,7 @@ function homeCountdownHTML(){
   return `<div style="display:flex;gap:8px;margin-bottom:4px">
           <div onclick="homeSetExamDate()" role="button" style="flex:1;background:var(--brand-tint);border:1px dashed var(--brand-2);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer">
             <span style="font-size:24px">\u{1F4C5}</span>
-            <div><div style="font-size:13px;font-weight:600;color:var(--brand)">Set your exam date</div><div style="font-size:11px;color:#666;margin-top:2px">Get a countdown and a daily study plan</div></div>
+            <div><div style="font-size:13px;font-weight:600;color:var(--brand)">Set your exam date</div><div style="font-size:12px;color:#666;margin-top:2px">Get a countdown and a daily study plan</div></div>
           </div>
           ${streakCard}
         </div>`;
@@ -299,12 +299,12 @@ function renderIntro(){
           <p dir="rtl" lang="ar" style="margin-top:8px;line-height:1.8">أهلاً بك في CMA Prep! 🎓 أنا مدرّسك للـ CMA، وساعدت دارسين من حديثي التخرج إلى المديرين الماليين، وأعرف تماماً ما يلزم لاجتياز الامتحان. هنوصل للنجاح مع بعض بإذن الله!</p>
         </div>
         ${homeCountdownHTML()}
-        <div style="background:var(--surface-3);border-radius:10px;padding:14px 16px;font-size:13px;color:#555;line-height:1.6">
+        <div style="background:var(--surface-3);border-radius:12px;padding:14px 16px;font-size:13px;color:#555;line-height:1.6">
           <strong style="color:var(--ink)">About me:</strong> I'm currently CFO, with 17 years of experience in Accounting, Inventory Management, Cost Accounting, Financial Planning & Controlling, Forecasting & Budgeting, Data Analysis.</div>
       </div>
 
       <!-- DAILY GOAL RING (ported) -->
-    ${(()=>{const todayMins=todayStudyMinutes();const goal=STATE.dailyGoalMinutes||30;const pctGoal=Math.min(100,Math.round(todayMins/goal*100));const circ=2*Math.PI*26;const off=circ-(pctGoal/100)*circ;const col=pctGoal>=100?'#1E8449':pctGoal>=60?'var(--warn)':'#1A5276';return `<div class="goal-ring-wrap"><div class="goal-ring"><svg width="64" height="64"><circle cx="32" cy="32" r="26" stroke="var(--bg)" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="${col}" stroke-width="7" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset .5s"/></svg><div class="goal-ring-val">${pctGoal}%</div></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--ink)">Today's study goal</div><div style="font-size:12px;color:#888;margin-top:2px">${todayMins} / ${goal} min · ${pctGoal>=100?'Goal reached! 🎉':(goal-todayMins)+' min to go'}</div></div></div>`;})()}
+    ${(()=>{const todayMins=todayStudyMinutes();const goal=STATE.dailyGoalMinutes||30;const pctGoal=Math.min(100,Math.round(todayMins/goal*100));const circ=2*Math.PI*26;const off=circ-(pctGoal/100)*circ;const col=pctGoal>=100?'#1E8449':pctGoal>=60?'var(--warn)':'#1A5276';return `<div class="goal-ring-wrap"><div class="goal-ring"><svg width="64" height="64"><circle cx="32" cy="32" r="26" stroke="var(--bg)" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="${col}" stroke-width="7" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset .5s"/></svg><div class="goal-ring-val">${pctGoal}%</div></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;color:var(--ink)">Today's study goal</div><div style="font-size:12px;color:var(--text-soft);margin-top:2px">${todayMins} / ${goal} min · ${pctGoal>=100?'Goal reached! 🎉':(goal-todayMins)+' min to go'}</div></div></div>`;})()}
       <!-- QUESTION OF THE DAY (ported; no-ops until instructor logs a lecture) -->
       ${(()=>{const qs=STATE.qotdState;if(!qs||!qs.question)return '';const q=qs.question;const sel=qs.selected;const answered=qs.answered;const labels=['A','B','C','D'];const optsHTML=q.o.map((opt,i)=>{let cls='qod-opt';if(answered){if(i===q.a)cls+=' correct';else if(i===sel)cls+=' wrong';}return `<div class="${cls}" ${answered?'':`onclick="qotdAnswer(${i})"`}><div class="qod-opt-letter">${labels[i]}</div><div style="flex:1">${esc(opt)}</div></div>`;}).join('');const explanation=answered?`<div class="qod-exp"><strong>${sel===q.a?'✅ Correct!':'❌ Correct answer: '+labels[q.a]}</strong><div style="margin-top:4px">${expInner(q,sel)}</div></div>`:'';return `<div class="qod-card"><div class="qod-lbl">🎯 QUESTION OF THE DAY</div><div class="qod-meta">${esc(q.secTitle||'')} · ${esc(q.lessonTitle||'')}</div><div class="qod-title">${stemHTML(q.q)}</div>${optsHTML}${explanation}</div>`;})()}
 
@@ -336,19 +336,19 @@ function renderIntro(){
           <p class="lp">The <strong>Certified Management Accountant (CMA)</strong> is the global gold standard credential for management accounting and financial management. It demonstrates mastery of financial planning, analysis, control, and decision support.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
             <div style="background:var(--brand-tint);border-radius:8px;padding:10px;text-align:center">
-              <div style="font-size:11px;color:var(--brand-2);margin-bottom:4px">Recognition</div>
+              <div style="font-size:12px;color:var(--brand-2);margin-bottom:4px">Recognition</div>
               <div style="font-size:13px;font-weight:500;color:var(--brand)">Global</div>
             </div>
             <div style="background:var(--ok-tint);border-radius:8px;padding:10px;text-align:center">
-              <div style="font-size:11px;color:var(--ok-strong-2);margin-bottom:4px">Issued by</div>
+              <div style="font-size:12px;color:var(--ok-strong-2);margin-bottom:4px">Issued by</div>
               <div style="font-size:13px;font-weight:500;color:var(--ok-strong)">IMA</div>
             </div>
             <div style="background:#EEEDFE;border-radius:8px;padding:10px;text-align:center">
-              <div style="font-size:11px;color:#534AB7;margin-bottom:4px">Exam Parts</div>
+              <div style="font-size:12px;color:#534AB7;margin-bottom:4px">Exam Parts</div>
               <div style="font-size:13px;font-weight:500;color:#3C3489">2 Parts</div>
             </div>
             <div style="background:var(--warn-tint);border-radius:8px;padding:10px;text-align:center">
-              <div style="font-size:11px;color:#BA7517;margin-bottom:4px">Salary Boost</div>
+              <div style="font-size:12px;color:#BA7517;margin-bottom:4px">Salary Boost</div>
               <div style="font-size:13px;font-weight:500;color:var(--warn-strong)">+21%</div>
             </div>
           </div>
@@ -365,15 +365,15 @@ function renderIntro(){
           <div class="part-header" style="background:var(--brand)">
             <div>
               <div style="font-size:13px;font-weight:500;color:#fff">Part 1</div>
-              <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:1px">Financial Planning, Performance & Analytics</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.75);margin-top:1px">Financial Planning, Performance & Analytics</div>
             </div>
-            <span style="background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px">6 Topics</span>
+            <span style="background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px">6 Topics</span>
           </div>
           <div class="part-topics" style="background:var(--brand-tint)">
             ${[["External Financial Reporting","15%"],["Planning, Budgeting & Forecasting","20%"],["Performance Management","20%"],["Cost Management","15%"],["Internal Controls","15%"],["Technology & Analytics","15%"]].map(([t,w])=>`
             <div class="part-topic">
               <span style="color:var(--brand)">${t}</span>
-              <span style="font-weight:500;color:var(--brand-2);background:rgba(55,138,221,.15);padding:2px 8px;border-radius:10px;font-size:11px">${w}</span>
+              <span style="font-weight:500;color:var(--brand-2);background:rgba(55,138,221,.15);padding:2px 8px;border-radius:12px;font-size:12px">${w}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -383,15 +383,15 @@ function renderIntro(){
           <div class="part-header" style="background:var(--ok-strong)">
             <div>
               <div style="font-size:13px;font-weight:500;color:#fff">Part 2</div>
-              <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:1px">Strategic Financial Management</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.75);margin-top:1px">Strategic Financial Management</div>
             </div>
-            <span style="background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px">6 Topics</span>
+            <span style="background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px">6 Topics</span>
           </div>
           <div class="part-topics" style="background:var(--ok-tint)">
             ${[["Financial Statement Analysis","20%"],["Corporate Finance","20%"],["Decision Analysis","25%"],["Risk Management","10%"],["Investment Decisions","10%"],["Professional Ethics","15%"]].map(([t,w])=>`
             <div class="part-topic">
               <span style="color:var(--ok-strong)">${t}</span>
-              <span style="font-weight:500;color:var(--ok-strong-2);background:rgba(99,153,34,.15);padding:2px 8px;border-radius:10px;font-size:11px">${w}</span>
+              <span style="font-weight:500;color:var(--ok-strong-2);background:rgba(99,153,34,.15);padding:2px 8px;border-radius:12px;font-size:12px">${w}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -402,17 +402,17 @@ function renderIntro(){
         <div class="info-title">📝 Exam Structure & Scoring</div>
         <div class="card" style="margin-bottom:10px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-            <div style="background:var(--brand-tint);border-radius:10px;padding:12px;text-align:center">
-              <div style="font-size:11px;color:var(--brand-2);margin-bottom:4px">MCQ Section</div>
+            <div style="background:var(--brand-tint);border-radius:12px;padding:12px;text-align:center">
+              <div style="font-size:12px;color:var(--brand-2);margin-bottom:4px">MCQ Section</div>
               <div style="font-size:20px;font-weight:500;color:var(--brand)">100</div>
-              <div style="font-size:11px;color:var(--brand-2)">questions · 3 hours</div>
-              <div style="font-size:11px;color:var(--brand-2);margin-top:3px;font-weight:500">75% of score</div>
+              <div style="font-size:12px;color:var(--brand-2)">questions · 3 hours</div>
+              <div style="font-size:12px;color:var(--brand-2);margin-top:3px;font-weight:500">75% of score</div>
             </div>
-            <div style="background:#EEEDFE;border-radius:10px;padding:12px;text-align:center">
-              <div style="font-size:11px;color:#534AB7;margin-bottom:4px">CBQ Section</div>
+            <div style="background:#EEEDFE;border-radius:12px;padding:12px;text-align:center">
+              <div style="font-size:12px;color:#534AB7;margin-bottom:4px">CBQ Section</div>
               <div style="font-size:20px;font-weight:500;color:#3C3489">2</div>
-              <div style="font-size:11px;color:#534AB7">case-based · 1 hour</div>
-              <div style="font-size:11px;color:#534AB7;margin-top:3px;font-weight:500">25% of score</div>
+              <div style="font-size:12px;color:#534AB7">case-based · 1 hour</div>
+              <div style="font-size:12px;color:#534AB7;margin-top:3px;font-weight:500">25% of score</div>
             </div>
           </div>
           <div style="background:var(--surface-3);border-radius:8px;padding:12px 14px">
@@ -451,15 +451,15 @@ function renderIntro(){
       <div class="info-section">
         <div class="info-title">💵 Certificate Cost Breakdown</div>
         <div class="card" style="margin-bottom:0;padding:14px 16px">
-          <div style="font-size:11px;font-weight:600;color:#888;margin-bottom:12px;letter-spacing:.5px">ALL FIGURES IN USD</div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-soft);margin-bottom:12px;letter-spacing:.5px">ALL FIGURES IN USD</div>
           <div style="overflow-x:auto">
             <table style="width:100%;border-collapse:collapse;font-size:13px">
               <thead>
                 <tr style="border-bottom:1px solid var(--border)">
-                  <th style="text-align:left;padding:7px 4px;font-size:11px;color:#888;font-weight:600">Item</th>
-                  <th style="text-align:right;padding:7px 6px;font-size:11px;color:var(--ok-strong-2);font-weight:600">Student</th>
-                  <th style="text-align:right;padding:7px 6px;font-size:11px;color:var(--brand);font-weight:600">Professional</th>
-                  <th style="text-align:right;padding:7px 6px;font-size:11px;color:var(--accent-purple);font-weight:600">Academic</th>
+                  <th style="text-align:left;padding:7px 4px;font-size:12px;color:var(--text-soft);font-weight:600">Item</th>
+                  <th style="text-align:right;padding:7px 6px;font-size:12px;color:var(--ok-strong-2);font-weight:600">Student</th>
+                  <th style="text-align:right;padding:7px 6px;font-size:12px;color:var(--brand);font-weight:600">Professional</th>
+                  <th style="text-align:right;padding:7px 6px;font-size:12px;color:var(--accent-purple);font-weight:600">Academic</th>
                 </tr>
               </thead>
               <tbody>
@@ -488,15 +488,15 @@ function renderIntro(){
                   <td style="text-align:right;padding:9px 6px;font-weight:700;color:#4A1F70">1,199</td>
                 </tr>
                 <tr>
-                  <td style="text-align:left;padding:9px 4px 2px;color:#888;font-size:12px">IMA Membership renewal <span style="color:#aaa">(per year)</span></td>
-                  <td style="text-align:right;padding:9px 6px 2px;color:#888;font-size:12px">150</td>
-                  <td style="text-align:right;padding:9px 6px 2px;color:#888;font-size:12px">150</td>
-                  <td style="text-align:right;padding:9px 6px 2px;color:#888;font-size:12px">150</td>
+                  <td style="text-align:left;padding:9px 4px 2px;color:var(--text-soft);font-size:12px">IMA Membership renewal <span style="color:var(--text-soft)">(per year)</span></td>
+                  <td style="text-align:right;padding:9px 6px 2px;color:var(--text-soft);font-size:12px">150</td>
+                  <td style="text-align:right;padding:9px 6px 2px;color:var(--text-soft);font-size:12px">150</td>
+                  <td style="text-align:right;padding:9px 6px 2px;color:var(--text-soft);font-size:12px">150</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:#999;margin-top:12px;line-height:1.55;border-top:.5px solid var(--bg);padding-top:10px">
+          <div style="font-size:12px;color:var(--text-soft);margin-top:12px;line-height:1.55;border-top:.5px solid var(--bg);padding-top:10px">
             <span style="color:#666">*</span> Package includes the CMA Entrance Fee (3-year expiration) + one year of IMA Annual Membership.<br>
             <span style="color:#666">†</span> Total = Package + Part 1 + Part 2. The annual membership renewal is a recurring yearly cost after year one, shown separately above.
           </div>
@@ -513,15 +513,15 @@ function renderIntro(){
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
             <div style="text-align:center;background:var(--surface-3);border-radius:8px;padding:10px">
               <div style="font-size:20px;font-weight:500;color:var(--brand-2)">7</div>
-              <div style="font-size:11px;color:#888">Months</div>
+              <div style="font-size:12px;color:var(--text-soft)">Months</div>
             </div>
             <div style="text-align:center;background:var(--surface-3);border-radius:8px;padding:10px">
               <div style="font-size:20px;font-weight:500;color:var(--brand-2)">10</div>
-              <div style="font-size:11px;color:#888">Hrs/Week</div>
+              <div style="font-size:12px;color:var(--text-soft)">Hrs/Week</div>
             </div>
             <div style="text-align:center;background:var(--surface-3);border-radius:8px;padding:10px">
               <div style="font-size:20px;font-weight:500;color:var(--brand-2)">280</div>
-              <div style="font-size:11px;color:#888">Total Hrs</div>
+              <div style="font-size:12px;color:var(--text-soft)">Total Hrs</div>
             </div>
           </div>
           ${[["Month 1 & 2","Cost Management (15%)","Cost Classification, High-Low Method, Absorption vs. Variable Costing, Activity-Based Costing (ABC)"],
@@ -533,7 +533,7 @@ function renderIntro(){
             <div style="width:28px;height:28px;border-radius:50%;background:var(--brand-2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px">${i+1}</div>
             <div>
               <div style="font-size:13px;font-weight:500;color:var(--ink)">${month}: ${topic}</div>
-              <div style="font-size:12px;color:#888;margin-top:3px;line-height:1.5">${details}</div>
+              <div style="font-size:12px;color:var(--text-soft);margin-top:3px;line-height:1.5">${details}</div>
             </div>
           </div>`).join('')}
         </div>
@@ -597,7 +597,7 @@ function renderIntro(){
             <span style="font-size:20px">🤖</span>
             <div>
               <div style="font-size:13px;font-weight:500;color:#1b5e20">Android — Chrome</div>
-              <div style="font-size:11px;color:#388e3c;margin-top:1px">Any Android phone or tablet</div>
+              <div style="font-size:12px;color:#388e3c;margin-top:1px">Any Android phone or tablet</div>
             </div>
           </div>
           <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
@@ -607,7 +607,7 @@ function renderIntro(){
               ['3','Confirm in the popup','Tap <strong>Install</strong> in the dialog that appears. The app icon will be added to your home screen. ✅']
             ].map(([n,title,desc])=>`
             <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:24px;height:24px;border-radius:50%;background:#34a853;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
+              <div style="width:24px;height:24px;border-radius:50%;background:#34a853;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
               <div style="flex:1">
                 <div style="font-size:13px;font-weight:500;color:var(--ink)">${title}</div>
                 <div style="font-size:12px;color:#666;margin-top:2px;line-height:1.55">${desc}</div>
@@ -622,7 +622,7 @@ function renderIntro(){
             <span style="font-size:20px">🍎</span>
             <div>
               <div style="font-size:13px;font-weight:500;color:#0d3c78">iPhone / iPad — Safari</div>
-              <div style="font-size:11px;color:#1565c0;margin-top:1px">Must use Safari — Chrome on iOS doesn't support install</div>
+              <div style="font-size:12px;color:#1565c0;margin-top:1px">Must use Safari — Chrome on iOS doesn't support install</div>
             </div>
           </div>
           <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
@@ -633,7 +633,7 @@ function renderIntro(){
               ['4','Tap "Add" to confirm','The app name is pre-filled — just tap <strong>Add</strong> in the top-right corner. ✅']
             ].map(([n,title,desc])=>`
             <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:24px;height:24px;border-radius:50%;background:#007aff;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
+              <div style="width:24px;height:24px;border-radius:50%;background:#007aff;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
               <div style="flex:1">
                 <div style="font-size:13px;font-weight:500;color:var(--ink)">${title}</div>
                 <div style="font-size:12px;color:#666;margin-top:2px;line-height:1.55">${desc}</div>
@@ -642,7 +642,7 @@ function renderIntro(){
           </div>
           <div style="background:#fff8e1;padding:10px 14px;border-top:.5px solid #ffe082;display:flex;gap:8px;align-items:flex-start">
             <span style="font-size:14px;flex-shrink:0">⚠️</span>
-            <div style="font-size:11px;color:#e65100;line-height:1.5">On iPhone, <strong>Chrome does not support PWA installation</strong>. You must open the link in <strong>Safari</strong> for the "Add to Home Screen" option to create a real app.</div>
+            <div style="font-size:12px;color:#e65100;line-height:1.5">On iPhone, <strong>Chrome does not support PWA installation</strong>. You must open the link in <strong>Safari</strong> for the "Add to Home Screen" option to create a real app.</div>
           </div>
         </div>
 
@@ -652,7 +652,7 @@ function renderIntro(){
             <span style="font-size:20px">💻</span>
             <div>
               <div style="font-size:13px;font-weight:500;color:#3b0764">Laptop / Desktop — Chrome or Edge</div>
-              <div style="font-size:11px;color:#7c3aed;margin-top:1px">Windows, Mac, Linux</div>
+              <div style="font-size:12px;color:#7c3aed;margin-top:1px">Windows, Mac, Linux</div>
             </div>
           </div>
           <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
@@ -662,7 +662,7 @@ function renderIntro(){
               ['3','Or install from the browser menu','Click <strong>⋮</strong> (Chrome) or <strong>···</strong> (Edge) → look for <strong>"Install CMA Part 1 Prep…"</strong> in the menu.']
             ].map(([n,title,desc])=>`
             <div style="display:flex;gap:10px;align-items:flex-start">
-              <div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
+              <div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">${n}</div>
               <div style="flex:1">
                 <div style="font-size:13px;font-weight:500;color:var(--ink)">${title}</div>
                 <div style="font-size:12px;color:#666;margin-top:2px;line-height:1.55">${desc}</div>
@@ -671,7 +671,7 @@ function renderIntro(){
           </div>
           <div style="background:#f0fdf4;padding:10px 14px;border-top:.5px solid #bbf7d0;display:flex;gap:8px;align-items:flex-start">
             <span style="font-size:14px;flex-shrink:0">💡</span>
-            <div style="font-size:11px;color:#14532d;line-height:1.5">After installing, the app opens in a standalone window — no browser toolbar, no tabs. Works offline and loads instantly.</div>
+            <div style="font-size:12px;color:#14532d;line-height:1.5">After installing, the app opens in a standalone window — no browser toolbar, no tabs. Works offline and loads instantly.</div>
           </div>
         </div>
       </div>
@@ -680,7 +680,7 @@ function renderIntro(){
       <button class="btn btn-primary" onclick="navTo('study')" style="margin-top:6px;background:var(--brand);font-size:15px">
         Start Studying Now →
       </button>
-      <button onclick="logout()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:.5px solid var(--border);background:transparent;color:#aaa;font-size:13px;cursor:pointer;font-family:inherit">
+      <button onclick="logout()" style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:.5px solid var(--border);background:transparent;color:var(--text-soft);font-size:13px;cursor:pointer;font-family:inherit">
         Logout
       </button>
       <div style="height:24px"></div>

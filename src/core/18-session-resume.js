@@ -244,7 +244,7 @@ function mockResumeCardHTML(){
 }
 function mockHalfButtonHTML(loading){
   return '<button onclick="startMockExam(true)" ' + (loading ? 'disabled' : '') + ' style="width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">⏱ Half Mock — 50 MCQs (90 min) + 1 CBQ (30 min)</button>'
-    + '<div style="font-size:11px;color:#888;text-align:center;margin-top:6px">Same section weighting, exactly half the length — a shorter way to practise under time pressure.</div>';
+    + '<div style="font-size:12px;color:var(--text-soft);text-align:center;margin-top:6px">Same section weighting, exactly half the length — a shorter way to practise under time pressure.</div>';
 }
 function mockResumeDraft(){
   const d = sdRead('mock'), q = sdRead('mockq');
@@ -659,17 +659,17 @@ function readinessCardHTML(){
     return '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--ink)">' + x.sec.emoji + ' ' + esc(x.sec.title) + '</span>'
       + '<span style="font-weight:600;color:' + col(x.ready) + '">' + x.ready + '%</span></div>'
       + '<div style="height:5px;background:var(--bg);border-radius:3px;overflow:hidden"><div style="height:100%;width:' + x.ready + '%;background:' + col(x.ready) + '"></div></div>'
-      + '<div style="font-size:10px;color:#888;margin-top:2px">Accuracy ' + x.acc + '% · ' + x.att + '/' + x.total + ' units practised</div></div>';
+      + '<div style="font-size:12px;color:var(--text-soft);margin-top:2px">Accuracy ' + x.acc + '% · ' + x.att + '/' + x.total + ' units practised</div></div>';
   }).join('');
   const weakList = rd.weak.slice(0, 5).map(function(w){
     return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:.5px solid var(--bg)"><div style="flex:1;min-width:0;font-size:12px;color:var(--ink)">' + esc(w.title)
       + ' <span style="color:var(--err);font-weight:600">' + w.pct + '%</span></div>'
-      + '<button onclick="startQuiz(\'' + w.id + '\',true)" style="padding:5px 10px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);font-size:11px;cursor:pointer;font-family:inherit;color:var(--ink)">Practise</button></div>';
+      + '<button onclick="startQuiz(\'' + w.id + '\',true)" style="padding:5px 10px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink)">Practise</button></div>';
   }).join('');
   return '<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px">'
     + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="width:62px;height:62px;border-radius:50%;border:5px solid ' + col(rd.overall) + ';display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:' + col(rd.overall) + ';flex-shrink:0">' + rd.overall + '%</div>'
     + '<div><div style="font-size:14px;font-weight:600;color:var(--ink)">🎯 Exam readiness</div><div style="font-size:12px;color:var(--muted)">' + label + ' · weighted by exam share</div>'
-    + '<div style="font-size:10px;color:#888;margin-top:2px">An estimate from your unit quizzes: accuracy × units practised.</div></div></div>'
+    + '<div style="font-size:12px;color:var(--text-soft);margin-top:2px">An estimate from your unit quizzes: accuracy × units practised.</div></div></div>'
     + rows
     + (rd.weak.length
       ? '<div style="font-size:12px;font-weight:600;color:var(--ink);margin:10px 0 2px">Weak topics (below 70%)</div>' + weakList
@@ -747,7 +747,7 @@ function studyPlanHTML(){
       + '<div style="font-size:13px;font-weight:600;color:var(--ink)">📅 Your study plan</div>'
       + '<div style="font-size:13px;color:var(--ink);margin-top:4px"><b>' + left + '</b> lessons left · <b>' + days + '</b> days until your exam window</div>'
       + '<div style="font-size:15px;font-weight:600;color:' + tone + ';margin-top:4px">' + (tight ? 'Needed: ' : 'Aim for ') + perWeekTxt + '</div>'
-      + '<div style="font-size:11px;color:#888;margin-top:3px">' + (reserve ? 'Finishes ' + reserve + ' days before the exam, so the last two weeks are free for mocks and revision.' : 'Your exam is close — focus on practice questions and your weak topics.') + '</div>' + advice + '</div>';
+      + '<div style="font-size:12px;color:var(--text-soft);margin-top:3px">' + (reserve ? 'Finishes ' + reserve + ' days before the exam, so the last two weeks are free for mocks and revision.' : 'Your exam is close — focus on practice questions and your weak topics.') + '</div>' + advice + '</div>';
   } catch (_) { return ''; }
 }
 (function(){
@@ -762,7 +762,7 @@ let _pwResetAt = 0, _pwTimer = null;
 function _pwLeft(){ return _pwResetAt ? Math.max(0, 60 - Math.floor((Date.now() - _pwResetAt) / 1000)) : 0; }
 function pwResetLinkHTML(){
   const left = _pwLeft();
-  if (left > 0) return '<span id="pw-reset-link" style="font-size:13px;color:#888">Resend reset email in ' + left + 's</span>';
+  if (left > 0) return '<span id="pw-reset-link" style="font-size:13px;color:var(--text-soft)">Resend reset email in ' + left + 's</span>';
   return '<span id="pw-reset-link" onclick="sendPasswordReset()" style="font-size:13px;color:var(--brand-2);cursor:pointer">' + (_pwResetAt ? 'Resend reset email' : 'Forgot your password?') + '</span>';
 }
 function _pwTick(){
@@ -807,7 +807,7 @@ function themeApply(){
 function themeSet(v){ try { localStorage.setItem('cma-theme-v1', v); } catch (_) {} themeApply(); render(); }
 function themePickerHTML(){
   const cur = themeGet();
-  return '<div style="margin-bottom:12px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Appearance</label><div style="display:flex;gap:6px">'
+  return '<div style="margin-bottom:12px"><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Appearance</label><div style="display:flex;gap:6px">'
     + [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function(p){
       const on = cur === p[0];
       return '<button onclick="themeSet(\'' + p[0] + '\')" style="flex:1;padding:10px;border-radius:8px;border:.5px solid ' + (on ? 'var(--brand)' : 'var(--border-4)') + ';background:' + (on ? 'var(--brand-tint)' : 'var(--surface)') + ';color:' + (on ? 'var(--brand)' : 'var(--ink)') + ';font-size:13px;font-weight:' + (on ? '600' : '400') + ';cursor:pointer;font-family:inherit">' + p[1] + '</button>';
@@ -846,10 +846,10 @@ function formulaSetCat(v){ STATE.formulaCat = v; render(); }
     if (!titles.length) return h;
     const chips = ['all'].concat(titles).map(function(t){
       const on = cat === t;
-      return '<button onclick="formulaSetCat(' + JSON.stringify(t).replace(/"/g, '&quot;') + ')" style="padding:6px 12px;border-radius:14px;border:1px solid ' + (on ? 'var(--brand)' : 'var(--border-4)') + ';background:' + (on ? 'var(--brand-tint)' : 'var(--surface)') + ';color:' + (on ? 'var(--brand)' : 'var(--ink)') + ';font-size:12px;font-weight:' + (on ? '600' : '400') + ';cursor:pointer;font-family:inherit;white-space:nowrap">' + (t === 'all' ? 'All sections' : esc(t)) + '</button>';
+      return '<button onclick="formulaSetCat(' + JSON.stringify(t).replace(/"/g, '&quot;') + ')" style="padding:6px 12px;border-radius:16px;border:1px solid ' + (on ? 'var(--brand)' : 'var(--border-4)') + ';background:' + (on ? 'var(--brand-tint)' : 'var(--surface)') + ';color:' + (on ? 'var(--brand)' : 'var(--ink)') + ';font-size:12px;font-weight:' + (on ? '600' : '400') + ';cursor:pointer;font-family:inherit;white-space:nowrap">' + (t === 'all' ? 'All sections' : esc(t)) + '</button>';
     }).join('');
-    const bar = '<div class="no-print" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;align-items:center"><button onclick="formulaPrint()" style="padding:6px 12px;border-radius:14px;border:none;background:var(--brand);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">🖨 Download PDF</button>' + chips + '</div>'
-      + '<div class="print-only" style="display:none;margin-bottom:12px;border-bottom:2px solid #c9a227;padding-bottom:6px"><div style="font-size:20px;font-weight:700;color:#0C447C">CMA Part 1 — Formula Bank</div><div style="font-size:11px;color:#666">CMA Prep · Dr. Mohamed Abdelgawad · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div></div>';
+    const bar = '<div class="no-print" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;align-items:center"><button onclick="formulaPrint()" style="padding:6px 12px;border-radius:16px;border:none;background:var(--brand);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">🖨 Download PDF</button>' + chips + '</div>'
+      + '<div class="print-only" style="display:none;margin-bottom:12px;border-bottom:2px solid #c9a227;padding-bottom:6px"><div style="font-size:20px;font-weight:700;color:#0C447C">CMA Part 1 — Formula Bank</div><div style="font-size:12px;color:#666">CMA Prep · Dr. Mohamed Abdelgawad · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div></div>';
     return _sdInsertInScroll(h, bar);
   };
 })();

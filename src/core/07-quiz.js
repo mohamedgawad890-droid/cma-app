@@ -6,9 +6,9 @@
 function fmtTime(ms){if(!ms||ms<0)ms=0;const s=Math.floor(ms/1000);const m=Math.floor(s/60);return m>0?`${m}m ${s%60<10?'0':''}${s%60}s`:`${s}s`;}
 function timerColor(ms){if(ms<60000)return{bg:'var(--ok-tint)',color:'var(--ok-strong)',dot:'🟢'};if(ms<120000)return{bg:'var(--warn-tint)',color:'var(--warn-strong)',dot:'🟡'};return{bg:'var(--err-tint)',color:'var(--err-strong)',dot:'🔴'};}
 function timerBadgeHTML(elapsed,answered){
-  if(!answered){return`<span id="q-timer" style="display:inline-flex;align-items:center;gap:5px;background:var(--bg);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:500;color:#555">⏱ <span id="q-timer-val">0s</span></span>`;}
+  if(!answered){return`<span id="q-timer" style="display:inline-flex;align-items:center;gap:5px;background:var(--bg);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:#555">⏱ <span id="q-timer-val">0s</span></span>`;}
   const tc=timerColor(elapsed);
-  return`<span style="display:inline-flex;align-items:center;gap:5px;background:${tc.bg};border-radius:6px;padding:3px 10px;font-size:12px;font-weight:500;color:${tc.color}">${tc.dot} ${fmtTime(elapsed)}</span>`;
+  return`<span style="display:inline-flex;align-items:center;gap:5px;background:${tc.bg};border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;color:${tc.color}">${tc.dot} ${fmtTime(elapsed)}</span>`;
 }
 function totalTimeHTML(startTime,endTime,questionTimes){
   if(!startTime||!endTime)return'';
@@ -21,14 +21,14 @@ function totalTimeHTML(startTime,endTime,questionTimes){
   const diff=avg-cmaTarget;
   const benchFmt=diff<=0?`<span style="color:var(--ok-strong);font-weight:500">${fmtTime(Math.abs(diff))} faster than CMA target ✓</span>`:`<span style="color:var(--err-strong);font-weight:500">${fmtTime(diff)} slower than CMA target</span>`;
   return`<div style="background:var(--surface-3);border-radius:12px;padding:14px 16px;margin-bottom:16px;text-align:left">
-    <div style="font-size:12px;font-weight:500;color:#888;margin-bottom:10px;letter-spacing:.5px">⏱ TIME ANALYSIS</div>
+    <div style="font-size:12px;font-weight:500;color:var(--text-soft);margin-bottom:10px;letter-spacing:.5px">⏱ TIME ANALYSIS</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
       <div style="background:#fff;border-radius:8px;padding:10px 12px;border:.5px solid var(--border)">
-        <div style="font-size:10px;color:#888;margin-bottom:2px">Total Time</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:2px">Total Time</div>
         <div style="font-size:18px;font-weight:500;color:var(--ink)">${totalFmt}</div>
       </div>
       <div style="background:${tc.bg};border-radius:8px;padding:10px 12px;border:.5px solid ${tc.color}30">
-        <div style="font-size:10px;color:#888;margin-bottom:2px">Avg / Question</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:2px">Avg / Question</div>
         <div style="font-size:18px;font-weight:500;color:${tc.color}">${tc.dot} ${avgFmt}</div>
       </div>
     </div>
@@ -45,7 +45,7 @@ function renderQuizSession(){
     const cursor=sel===null?'cursor:pointer':'cursor:default';
     return`<div class="q-opt" onclick="selectAnswer(${i})" style="background:${bg};border:${border};${cursor}"><div class="q-circle" style="background:${circBg};color:${circC};border:${circBorder}">${circTxt}</div><div class="q-text" style="color:${textC}">${esc(normalizeCase(opt))}</div></div>`;
   }).join('');
-  const explanation=sel!==null?`<div style="margin-top:14px;padding:13px 14px;border-radius:10px;background:${sel===q.a?'var(--ok-tint)':'var(--err-tint)'};border:1px solid ${sel===q.a?'var(--ok)':'var(--err)'}"><div style="font-size:12px;font-weight:500;color:${sel===q.a?'var(--ok-strong)':'var(--err-strong)'};margin-bottom:5px">${sel===q.a?'Correct! Well done.':'Not quite — here is why:'}</div><div style="font-size:13px;color:${sel===q.a?'var(--ok-strong-2)':'var(--err-2)'};line-height:1.55">${expInner(q,sel)}</div></div>`:'';
+  const explanation=sel!==null?`<div style="margin-top:14px;padding:13px 14px;border-radius:12px;background:${sel===q.a?'var(--ok-tint)':'var(--err-tint)'};border:1px solid ${sel===q.a?'var(--ok)':'var(--err)'}"><div style="font-size:12px;font-weight:500;color:${sel===q.a?'var(--ok-strong)':'var(--err-strong)'};margin-bottom:5px">${sel===q.a?'Correct! Well done.':'Not quite — here is why:'}</div><div style="font-size:13px;color:${sel===q.a?'var(--ok-strong-2)':'var(--err-2)'};line-height:1.55">${expInner(q,sel)}</div></div>`:'';
   const _answered=sel!==null;
   const _isLast=qs.idx+1>=qs.questions.length;
   const _accent=qs.isRetry?'var(--err)':sec.bar;
@@ -57,13 +57,13 @@ function renderQuizSession(){
       :`<button class="btn btn-outline" onclick="quizNav(1)" style="flex:1">Skip →</button>`);
   const navRow=`<div style="display:flex;gap:10px">${_backBtn}${_rightBtn}</div>`
     // Batch 31: Submit is always available (not only on the last question) and a quiz can be restarted.
-    +`<div style="display:flex;gap:10px;margin-top:10px">${_isLast?'':`<button class="btn btn-outline" onclick="finishQuiz()" style="flex:1;border-color:${_accent};color:${_accent}">Submit quiz ✓</button>`}<button class="btn btn-outline" onclick="quizRestart()" style="flex:${_isLast?'1':'0 0 auto'};font-size:12px;color:#888">↺ Restart</button></div>`;
+    +`<div style="display:flex;gap:10px;margin-top:10px">${_isLast?'':`<button class="btn btn-outline" onclick="finishQuiz()" style="flex:1;border-color:${_accent};color:${_accent}">Submit quiz ✓</button>`}<button class="btn btn-outline" onclick="quizRestart()" style="flex:${_isLast?'1':'0 0 auto'};font-size:12px;color:var(--text-soft)">↺ Restart</button></div>`;
   const quizDots=dotStripHTML(qs.questions, qs.idx, qs.answers, 'quizJump');
   const timerBadge=timerBadgeHTML(qs.qTimerElapsed,sel!==null);
   const headerTitle=qs.isRetry?'Wrong Answer Retry':lessonTitle;
   const headerSub=qs.isRetry?`Question ${qs.idx+1} of ${qs.questions.length} · Mixed sections`:`Question ${qs.idx+1} of ${qs.questions.length}`;
   const _crumb=quizBreadcrumb(qs.isRetry?q._secId:qs.sId, qs.isRetry?q._lessonId:qs.lessonId, q.topic, q.concept);
-  return`<div class="bh"><button class="bh-back" onclick="quizPause()" title="Pause (your answers are saved)">‹</button><div style="flex:1"><div style="font-size:11px;font-weight:500;color:${sec.text}">${esc(_crumb||headerTitle)}</div><div style="font-size:14px;font-weight:500">${headerSub}</div></div>${timerBadge}</div>
+  return`<div class="bh"><button class="bh-back" onclick="quizPause()" title="Pause (your answers are saved)">‹</button><div style="flex:1"><div style="font-size:12px;font-weight:500;color:${sec.text}">${esc(_crumb||headerTitle)}</div><div style="font-size:14px;font-weight:500">${headerSub}</div></div>${timerBadge}</div>
   <div style="height:5px;background:var(--surface-4);flex-shrink:0"><div style="height:100%;width:${barW}%;background:${qs.isRetry?'var(--err)':sec.bar};transition:width .4s;border-radius:0 3px 3px 0"></div></div>
   ${quizDots}<div class="scroll-area pad" style="padding-top:16px"><div class="card" id="qs-question-card"><p style="font-size:15px;font-weight:500;line-height:1.55;margin-bottom:18px">${stemHTML(q.q)}</p>${dataTableHTML(q)}${askHTML(q)}${opts}${explanation}</div><div style="margin-top:12px" id="qs-next-wrap">${navRow}</div><div style="height:20px"></div></div>`;
 }
@@ -92,8 +92,8 @@ function renderQuizResults(){
     <div style="font-size:52px">${gradeEmoji}</div>
     <div style="font-size:20px;font-weight:500;margin-top:10px">${gradeLabel}</div>
     <div style="font-size:46px;font-weight:500;color:${qs.isRetry?'var(--err)':sec.text};margin:6px 0 2px">${pctQ}%</div>
-    <div style="font-size:14px;color:#888;margin-bottom:4px">${correct} out of ${qs.questions.length} correct</div>
-    ${qs.isRetry?`<div style="font-size:12px;color:#aaa;margin-bottom:16px">Wrong Answer Retry</div>`:`<div style="font-size:12px;color:#aaa;margin-bottom:16px">${esc(lessonTitle)}</div>`}
+    <div style="font-size:14px;color:var(--text-soft);margin-bottom:4px">${correct} out of ${qs.questions.length} correct</div>
+    ${qs.isRetry?`<div style="font-size:12px;color:var(--text-soft);margin-bottom:16px">Wrong Answer Retry</div>`:`<div style="font-size:12px;color:var(--text-soft);margin-bottom:16px">${esc(lessonTitle)}</div>`}
     ${timeHTML}
     <div class="card" style="text-align:left;margin-bottom:14px"><div style="font-size:13px;font-weight:500;color:#555;margin-bottom:12px">Question Review</div>${breakdown}</div>
     ${actionBtns}
@@ -172,8 +172,8 @@ function renderQuizReview(){
     explanationText=q.e||'';
   }
   const explanation=explanationText
-    ?'<div style="margin-top:14px;padding:13px 14px;border-radius:10px;background:var(--surface);border:.5px solid var(--border)">'
-     +'<div style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Explanation</div>'
+    ?'<div style="margin-top:14px;padding:13px 14px;border-radius:12px;background:var(--surface);border:.5px solid var(--border)">'
+     +'<div style="font-size:12px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Explanation</div>'
      +'<div style="font-size:13px;color:#333;line-height:1.6">'+expInner(q,(!correct&&!skipped)?picked:q.a)+'</div>'
      +'</div>'
     :'';
@@ -183,7 +183,7 @@ function renderQuizReview(){
      +'<div onclick="event.stopPropagation()" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:16px;max-height:75vh;overflow-y:auto">'
      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
      +'<div style="font-size:14px;font-weight:600">Review Questions</div>'
-     +'<button onclick="quizReviewNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888">\u00D7</button>'
+     +'<button onclick="quizReviewNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-soft)">\u00D7</button>'
      +'</div>'
      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px">'
      +qs.questions.map((q2,i)=>{
@@ -197,7 +197,7 @@ function renderQuizReview(){
         return '<button onclick="quizReviewGoTo('+i+')" style="padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':'.5px solid var(--border-4)')+';background:'+bg+';color:'+col+';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+(i+1)+'</button>';
       }).join('')
      +'</div>'
-     +'<div style="display:flex;gap:10px;margin-top:14px;font-size:11px;color:#888">'
+     +'<div style="display:flex;gap:10px;margin-top:14px;font-size:12px;color:var(--text-soft)">'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--ok-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Correct</div>'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--err-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Wrong</div>'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--accent-purple-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Skipped</div>'
@@ -206,19 +206,19 @@ function renderQuizReview(){
     :'';
 
   const prevBtn=idx>0
-    ?'<button onclick="quizReviewGoTo('+(idx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:10px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
+    ?'<button onclick="quizReviewGoTo('+(idx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:12px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
     :'<div style="flex:0 0 auto;width:1px"></div>';
   const isLast=idx>=total-1;
   const nextBtn=isLast
-    ?'<button onclick="exitQuizReview()" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Back to Results \u2713</button>'
-    :'<button onclick="quizReviewGoTo('+(idx+1)+')" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
+    ?'<button onclick="exitQuizReview()" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Back to Results \u2713</button>'
+    :'<button onclick="quizReviewGoTo('+(idx+1)+')" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
   const barW=Math.round((idx+1)/total*100);
 
   return '<div style="display:flex;flex-direction:column;height:100%">'
     +'<div style="background:#fff;border-bottom:.5px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0">'
     +'<button onclick="exitQuizReview()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--brand);padding:0 6px" title="Back">\u2039</button>'
     +'<div style="flex:1;min-width:0">'
-    +'<div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.4px">Review \u00B7 '+esc(lessonTitle)+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.4px">Review \u00B7 '+esc(lessonTitle)+'</div>'
     +'<div style="font-size:13px;font-weight:600;color:var(--ink)">Q'+(idx+1)+' of '+total+' \u00B7 <span style="color:var(--ok-strong-2)">'+correctCount+' correct</span></div>'
     +'</div>'
     +'<button onclick="quizReviewNavToggle()" style="padding:6px 10px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u2630 Nav</button>'
@@ -317,7 +317,7 @@ function renderFormulaBank(){
   ];
   const items=cats.map(cat=>`
     <div style="margin-bottom:14px">
-      <div style="font-size:13px;font-weight:500;color:${cat.color};background:${cat.bg};padding:8px 12px;border-radius:10px 10px 0 0;letter-spacing:.3px">${cat.title}</div>
+      <div style="font-size:13px;font-weight:500;color:${cat.color};background:${cat.bg};padding:8px 12px;border-radius:12px 10px 0 0;letter-spacing:.3px">${cat.title}</div>
       <div style="border:.5px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:hidden">
         ${cat.formulas.map(([name,formula],i)=>`
         <div style="display:flex;gap:10px;padding:9px 12px;border-bottom:${i<cat.formulas.length-1?'.5px solid var(--bg)':'none'};background:${i%2===0?'#fff':'var(--surface)'}">
@@ -405,27 +405,27 @@ function renderWrongAnswers(){
     <div class="scroll-area pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px;text-align:center">
       <div style="font-size:48px;margin-bottom:16px">🎉</div>
       <div style="font-size:17px;font-weight:500;color:var(--ink);margin-bottom:8px">No wrong answers yet!</div>
-      <div style="font-size:14px;color:#888;line-height:1.6">Take some quizzes and your incorrect answers will appear here for review.</div>${Object.values(scores).some(e=>e&&e.answers&&e.v!==2)?'<div style="font-size:12px;color:#aaa;line-height:1.6;margin-top:10px;max-width:280px">Quizzes taken before this update are not listed here. Retake a unit and its wrong answers will appear.</div>':''}
+      <div style="font-size:14px;color:var(--text-soft);line-height:1.6">Take some quizzes and your incorrect answers will appear here for review.</div>${Object.values(scores).some(e=>e&&e.answers&&e.v!==2)?'<div style="font-size:12px;color:var(--text-soft);line-height:1.6;margin-top:10px;max-width:280px">Quizzes taken before this update are not listed here. Retake a unit and its wrong answers will appear.</div>':''}
     </div>`;
   }
   const items=wrongItems.map((item,i)=>{
     const pct=Math.round((item.chosen===item.correct?1:0));
     return`<div class="card" style="margin-bottom:10px;border-left:3px solid var(--err)">
-      <div style="font-size:10px;font-weight:500;color:${item.sec.text};margin-bottom:6px">${item.sec.emoji} ${esc(item.sec.title)} · ${esc(item.lesson.title)}</div>
+      <div style="font-size:12px;font-weight:500;color:${item.sec.text};margin-bottom:6px">${item.sec.emoji} ${esc(item.sec.title)} · ${esc(item.lesson.title)}</div>
       <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:10px;line-height:1.5">${esc(item.q.q)}</div>
       ${item.q.o.map((opt,j)=>`
         <div style="padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:13px;line-height:1.4;border:.5px solid ${j===item.q.a?'var(--ok)':j===item.chosen?'var(--err)':'var(--border)'};background:${j===item.q.a?'var(--ok-tint)':j===item.chosen?'var(--err-tint)':'var(--surface-2)'};color:${j===item.q.a?'var(--ok-strong)':j===item.chosen?'var(--err-strong)':'#555'}">
           ${j===item.q.a?'✓ ':''}${j===item.chosen?'✗ ':''}${esc(opt)}
         </div>`).join('')}
       <div style="background:var(--warn-tint);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:8px">
-        <div style="font-size:10px;font-weight:500;color:var(--warn-strong);letter-spacing:.8px;margin-bottom:4px">EXPLANATION</div>
+        <div style="font-size:12px;font-weight:500;color:var(--warn-strong);letter-spacing:.8px;margin-bottom:4px">EXPLANATION</div>
         <div style="font-size:12px;color:#633806;line-height:1.55">${esc(item.q.e)}</div>
       </div>
     </div>`;
   }).join('');
   return`${renderSubNav(SUB_PRACTICE,'wrong-answers')}<div class="bh"><button class="bh-back" onclick="STATE.tab='quiz-mode-select';render()">‹</button>
     <div style="min-width:0"><div style="font-size:15px;font-weight:500">Wrong Answers</div>
-    <div style="font-size:11px;color:#888">${total} question${total===1?'':'s'} to review</div></div>
+    <div style="font-size:12px;color:var(--text-soft)">${total} question${total===1?'':'s'} to review</div></div>
     <button onclick="startWrongAnswersRetry()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--err);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0">↺ Retry All</button></div>
   <div class="scroll-area pad" style="padding-top:14px">${items}<div style="height:20px"></div></div>`;
 }
@@ -438,17 +438,17 @@ function renderProgress(){
   const todayMin=st.todayDate===today?st.todayMinutes:0;
   const statRow=`
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
-      <div style="background:var(--brand-tint);border-radius:10px;padding:12px 8px;text-align:center">
+      <div style="background:var(--brand-tint);border-radius:12px;padding:12px 8px;text-align:center">
         <div style="font-size:18px;font-weight:500;color:var(--brand)">${fmtStudyTime(st.totalMinutes||0)}</div>
-        <div style="font-size:10px;color:var(--brand-2);margin-top:3px">⏱ Total Study</div>
+        <div style="font-size:12px;color:var(--brand-2);margin-top:3px">⏱ Total Study</div>
       </div>
-      <div style="background:var(--ok-tint);border-radius:10px;padding:12px 8px;text-align:center">
+      <div style="background:var(--ok-tint);border-radius:12px;padding:12px 8px;text-align:center">
         <div style="font-size:18px;font-weight:500;color:var(--ok-strong)">${fmtStudyTime(todayMin)}</div>
-        <div style="font-size:10px;color:var(--ok-strong-2);margin-top:3px">📅 Today</div>
+        <div style="font-size:12px;color:var(--ok-strong-2);margin-top:3px">📅 Today</div>
       </div>
-      <div style="background:var(--warn-tint);border-radius:10px;padding:12px 8px;text-align:center">
+      <div style="background:var(--warn-tint);border-radius:12px;padding:12px 8px;text-align:center">
         <div style="font-size:18px;font-weight:500;color:var(--warn-strong)">${streak.count||0}🔥</div>
-        <div style="font-size:10px;color:#BA7517;margin-top:3px">Streak</div>
+        <div style="font-size:12px;color:#BA7517;margin-top:3px">Streak</div>
       </div>
     </div>`;
   // Item 3: Quiz accuracy per section — surfaces weak areas even when lessons are "done"
@@ -467,15 +467,15 @@ function renderProgress(){
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
           <span class="ellipsis" style="font-size:12px;font-weight:500;color:var(--ink);max-width:160px">${esc(sec.title)}</span>
-          <span style="font-size:11px;font-weight:500;color:${sec.strong};flex-shrink:0;margin-left:4px">${lp}% · ${done}/${sec.lessons.length}</span>
+          <span style="font-size:12px;font-weight:500;color:${sec.strong};flex-shrink:0;margin-left:4px">${lp}% · ${done}/${sec.lessons.length}</span>
         </div>
         <div style="height:4px;background:var(--bg);border-radius:2px;overflow:hidden;margin-bottom:5px">
           <div style="height:100%;width:${lp}%;background:${sec.bar};border-radius:2px;transition:width .5s"></div>
         </div>
-        <span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:8px;background:${qBg};color:${qCol}">${qLabel}</span>
+        <span style="font-size:12px;font-weight:500;padding:2px 7px;border-radius:8px;background:${qBg};color:${qCol}">${qLabel}</span>
       </div>
     </div>`;}).join('');
-  const resetHTML=STATE.showReset?`<div style="background:var(--err-tint);border:1px solid var(--err);border-radius:10px;padding:14px 16px;margin-top:16px"><div style="font-size:13px;color:var(--err-strong);margin-bottom:12px;font-weight:500">This will delete all your progress. Are you sure?</div><div style="display:flex;gap:8px"><button class="btn btn-outline" onclick="STATE.showReset=false;render()" style="border-color:var(--err-2);color:var(--err-2)">Cancel</button><button class="btn btn-danger" onclick="resetAll()">Yes, Reset</button></div></div>`:`<button class="btn btn-outline" onclick="STATE.showReset=true;render()" style="margin-top:16px;color:#aaa">Reset All Progress</button>`;
+  const resetHTML=STATE.showReset?`<div style="background:var(--err-tint);border:1px solid var(--err);border-radius:12px;padding:14px 16px;margin-top:16px"><div style="font-size:13px;color:var(--err-strong);margin-bottom:12px;font-weight:500">This will delete all your progress. Are you sure?</div><div style="display:flex;gap:8px"><button class="btn btn-outline" onclick="STATE.showReset=false;render()" style="border-color:var(--err-2);color:var(--err-2)">Cancel</button><button class="btn btn-danger" onclick="resetAll()">Yes, Reset</button></div></div>`:`<button class="btn btn-outline" onclick="STATE.showReset=true;render()" style="margin-top:16px;color:var(--text-soft)">Reset All Progress</button>`;
   return`${renderSubNav(SUB_PROGRESS,'progress')}<div style="overflow-y:auto;flex:1;padding:0 16px">
     <div style="padding:14px 0 10px">
       <div style="background:linear-gradient(135deg,var(--brand),var(--brand-3));border-radius:12px;padding:14px 16px;margin-bottom:12px">
@@ -734,13 +734,13 @@ function showCheckInModal(p,groupCode){
     '<div style="font-size:13px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.75);margin-bottom:8px">LIVE LECTURE \u00B7 '+esc(groupCode)+'</div>'+
     '<div style="font-size:22px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px;max-width:340px">'+esc(p.title||'Lecture')+'</div>'+
     '<div style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:20px;max-width:320px">Your instructor has started a live session. Choose how you\u2019re attending, then check in.</div>'+
-    '<div style="font-size:11px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.65);margin-bottom:10px">HOW ARE YOU ATTENDING?</div>'+
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.65);margin-bottom:10px">HOW ARE YOU ATTENDING?</div>'+
     '<div id="checkin-mode-group" style="display:flex;gap:10px;margin-bottom:22px;max-width:320px;width:100%">'+
       '<button type="button" data-mode="online" class="checkin-mode-btn" style="flex:1;padding:14px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:22px">\u{1F4BB}</span><span>Online</span></button>'+
       '<button type="button" data-mode="offline" class="checkin-mode-btn" style="flex:1;padding:14px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:22px">\u{1F3EB}</span><span>In-person</span></button>'+
     '</div>'+
-    '<button id="checkin-btn" disabled style="width:100%;max-width:320px;padding:16px;border-radius:14px;border:none;background:rgba(255,255,255,.35);color:var(--brand);font-size:17px;font-weight:700;cursor:not-allowed;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:background .15s,cursor .15s">Pick a mode to check in</button>'+
-    '<div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:16px;max-width:300px;line-height:1.5">This confirms you\u2019re attending this session.</div>';
+    '<button id="checkin-btn" disabled style="width:100%;max-width:320px;padding:16px;border-radius:16px;border:none;background:rgba(255,255,255,.35);color:var(--brand);font-size:17px;font-weight:700;cursor:not-allowed;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:background .15s,cursor .15s">Pick a mode to check in</button>'+
+    '<div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:16px;max-width:300px;line-height:1.5">This confirms you\u2019re attending this session.</div>';
   document.body.appendChild(ov);
   // Wire mode buttons
   let _picked=null;

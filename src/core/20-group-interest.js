@@ -58,9 +58,9 @@ function renderGroupInterestCard(){
     }
     var hide = _giLS().hideUntil;
     if(hide && Date.now() < hide) return '';
-    return '<div style="background:linear-gradient(135deg,#c9a227,#a8861a);border-radius:14px;padding:16px;margin-bottom:14px;color:#fff;position:relative">'
+    return '<div style="background:linear-gradient(135deg,#c9a227,#a8861a);border-radius:16px;padding:16px;margin-bottom:14px;color:#fff;position:relative">'
       + '<button aria-label="Not now" onclick="giSnooze()" style="position:absolute;top:8px;right:10px;border:none;background:transparent;color:#fff;opacity:.8;font-size:18px;cursor:pointer;line-height:1">×</button>'
-      + '<div style="font-size:11px;opacity:.9;margin-bottom:4px">👥 CMA exam-prep group · ' + GI_WINDOW_L + ' window</div>'
+      + '<div style="font-size:12px;opacity:.9;margin-bottom:4px">👥 CMA exam-prep group · ' + GI_WINDOW_L + ' window</div>'
       + '<div style="font-size:16px;font-weight:600;margin-bottom:4px">Planning to sit the exam in May/June 2027?</div>'
       + '<div style="font-size:13px;opacity:.95;line-height:1.5">Register your interest in a group where we solve questions and exams together. No commitment — details and price will be shared later.</div>'
       + '<div dir="rtl" lang="ar" style="font-size:13px;opacity:.95;line-height:1.7;margin-top:6px">مهتم تمتحن مايو/يونيو 2027؟ سجّل اهتمامك بجروب حل أسئلة وامتحانات مع المدرّس — بدون أي التزام</div>'
@@ -131,7 +131,7 @@ function openGroupInterest(src){
   var ov = document.createElement('div');
   ov.id = 'gi-ov';
   ov.style.cssText = 'position:fixed;inset:0;z-index:10060;background:rgba(8,28,50,.55);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
-  var inp = 'width:100%;box-sizing:border-box;font-size:14px;padding:9px 10px;border:.5px solid #c8ccd2;border-radius:10px;font-family:inherit;background:#fff;color:#222;margin:4px 0 10px';
+  var inp = 'width:100%;box-sizing:border-box;font-size:14px;padding:9px 10px;border:.5px solid #c8ccd2;border-radius:12px;font-family:inherit;background:#fff;color:#222;margin:4px 0 10px';
   ov.innerHTML =
     '<div style="background:#fff;border-radius:16px;width:100%;max-width:420px;max-height:94vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
     + '<div style="background:#0C447C;color:#fff;padding:14px 18px"><div style="font-size:16px;font-weight:600">Exam-prep group · ' + GI_WINDOW_L + '</div>'
@@ -144,8 +144,8 @@ function openGroupInterest(src){
     + '<label style="font-size:12px;color:#555">Note (optional)</label><textarea id="gi-note" rows="2" maxlength="300" placeholder="e.g. which parts you need most, best time for sessions" style="' + inp + 'resize:none">' + esc(d.note || '') + '</textarea>'
     + '<div id="gi-msg" style="font-size:13px;min-height:18px"></div></div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end;padding:6px 18px 16px">'
-    + '<button onclick="closeGroupInterest()" style="padding:9px 16px;border:.5px solid #c8ccd2;border-radius:10px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-family:inherit">Cancel</button>'
-    + '<button id="gi-send" onclick="submitGroupInterest()" style="padding:9px 22px;border:none;border-radius:10px;background:#0C447C;color:#fff;font-size:14px;cursor:pointer;font-family:inherit">' + (_gi.state === 'done' ? 'Save' : 'Register') + '</button>'
+    + '<button onclick="closeGroupInterest()" style="padding:9px 16px;border:.5px solid #c8ccd2;border-radius:12px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-family:inherit">Cancel</button>'
+    + '<button id="gi-send" onclick="submitGroupInterest()" style="padding:9px 22px;border:none;border-radius:12px;background:#0C447C;color:#fff;font-size:14px;cursor:pointer;font-family:inherit">' + (_gi.state === 'done' ? 'Save' : 'Register') + '</button>'
     + '</div></div>';
   document.body.appendChild(ov);
 }

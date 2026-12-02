@@ -47,8 +47,8 @@ function showModal({ icon, title, body, list, type = 'info', confirmText = 'OK',
 
     // Buttons
     const btns = document.getElementById('modal-btns');
-    const confirmBtn = `<button onclick="_modalResolve(true);closeModal()" style="flex:1;padding:12px 8px;border-radius:10px;border:none;background:${c.bg};color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:opacity .15s" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">${esc(confirmText)}</button>`;
-    const cancelBtn  = `<button onclick="_modalResolve(false);closeModal()" style="flex:1;padding:12px 8px;border-radius:10px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;color:#444;transition:background .15s" onmouseover="this.style.background='var(--surface-3)'" onmouseout="this.style.background='#fff'">${esc(cancelText)}</button>`;
+    const confirmBtn = `<button onclick="_modalResolve(true);closeModal()" style="flex:1;padding:12px 8px;border-radius:12px;border:none;background:${c.bg};color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:opacity .15s" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">${esc(confirmText)}</button>`;
+    const cancelBtn  = `<button onclick="_modalResolve(false);closeModal()" style="flex:1;padding:12px 8px;border-radius:12px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;color:#444;transition:background .15s" onmouseover="this.style.background='var(--surface-3)'" onmouseout="this.style.background='#fff'">${esc(cancelText)}</button>`;
 
     btns.innerHTML = cancelText
       ? cancelBtn + confirmBtn   // Cancel on left, confirm on right
@@ -87,7 +87,7 @@ function showToast(message, type = 'info', duration = 3600) {
     `background:${s.bg}`,
     `border:.5px solid ${s.border}`,
     `border-left:3px solid ${s.border}`,
-    'border-radius:10px',
+    'border-radius:12px',
     'padding:11px 16px',
     `font-size:13px;color:${s.text}`,
     'line-height:1.5',
@@ -1474,7 +1474,7 @@ function dotStripHTML(questions, curIdx, answers, jumpFn){
     if(a){ if(a.correct){bg='var(--ok-tint)';bd='.5px solid var(--ok)';col='var(--ok-strong)';}
            else {bg='var(--err-tint)';bd='.5px solid var(--err)';col='var(--err-2)';} }
     var ring=(i===curIdx)?'box-shadow:0 0 0 2px var(--brand);':'';
-    return '<button onclick="'+jumpFn+'('+i+')"'+(i===curIdx?' data-cur="1"':'')+' title="Question '+(i+1)+'" style="'+ring+'width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:'+bd+';background:'+bg+';color:'+col+';font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;padding:0">'+(i+1)+'</button>';
+    return '<button onclick="'+jumpFn+'('+i+')"'+(i===curIdx?' data-cur="1"':'')+' title="Question '+(i+1)+'" style="'+ring+'width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:'+bd+';background:'+bg+';color:'+col+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:0">'+(i+1)+'</button>';
   }).join('');
   // Batch 31: id lets render() keep this box's scroll position across re-renders.
   return '<div id="q-dotstrip" style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;max-height:76px;overflow-y:auto;background:var(--surface-3);border-bottom:1px solid var(--border);flex-shrink:0">'+dots+'</div>';

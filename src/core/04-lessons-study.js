@@ -41,7 +41,7 @@ function renderLessonBody(lesson,sec){
     <div style="position:relative;flex:1;min-width:0">
       <input type="text" id="lesson-search-${lesson.id}" placeholder="Search this lesson..." oninput="filterLessonTopics('${lesson.id}',this.value)"
         style="width:100%;padding:8px 30px 8px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box">
-      <span id="lesson-search-clear-${lesson.id}" onclick="document.getElementById('lesson-search-${lesson.id}').value='';filterLessonTopics('${lesson.id}','')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;cursor:pointer;color:#aaa;line-height:1;display:none">×</span>
+      <span id="lesson-search-clear-${lesson.id}" onclick="document.getElementById('lesson-search-${lesson.id}').value='';filterLessonTopics('${lesson.id}','')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;cursor:pointer;color:var(--text-soft);line-height:1;display:none">×</span>
     </div>
     <button type="button" class="lesson-expand-all" onclick="toggleAllLessonTopics('${lesson.id}')" id="expand-all-${lesson.id}" style="flex-shrink:0">Expand all</button>
   </div>`;
@@ -69,12 +69,12 @@ function _lessonPartNav(lesson,blocks,hIdx,sec){
     parts.push({n:m[1],title:m[2].trim(),scrollT,openT});
   });
   if(parts.length<2)return'';
-  const chips=parts.map(p=>`<button type="button" onclick="jumpToLessonPart('${lesson.id}',${p.scrollT},${p.openT})" title="${esc('Part '+p.n+' \u2014 '+p.title)}" style="flex:0 0 auto;max-width:180px;text-align:left;padding:6px 10px;border-radius:10px;border:.5px solid ${sec.text}40;background:${sec.bg};color:${sec.strong};font-family:inherit;cursor:pointer">
-      <div style="font-size:11px;font-weight:700;color:${sec.text};letter-spacing:.3px">Part ${esc(p.n)}</div>
-      <div class="ellipsis" style="font-size:11.5px;line-height:1.35">${esc(p.title)}</div>
+  const chips=parts.map(p=>`<button type="button" onclick="jumpToLessonPart('${lesson.id}',${p.scrollT},${p.openT})" title="${esc('Part '+p.n+' \u2014 '+p.title)}" style="flex:0 0 auto;max-width:180px;text-align:left;padding:6px 10px;border-radius:12px;border:.5px solid ${sec.text}40;background:${sec.bg};color:${sec.strong};font-family:inherit;cursor:pointer">
+      <div style="font-size:12px;font-weight:700;color:${sec.text};letter-spacing:.3px">Part ${esc(p.n)}</div>
+      <div class="ellipsis" style="font-size:12px;line-height:1.35">${esc(p.title)}</div>
     </button>`).join('');
   return`<div class="no-print" style="margin:0 0 10px">
-    <div style="font-size:11px;font-weight:600;letter-spacing:.5px;color:#888;margin-bottom:6px">JUMP TO</div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-soft);margin-bottom:6px">JUMP TO</div>
     <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch">${chips}</div>
   </div>`;
 }
@@ -103,9 +103,9 @@ function renderArSum(block,lesson,sec){
   const items=topics.map(t=>{
     if(t.part)return`<div style="margin:18px 0 4px;padding:7px 12px;border-radius:8px;background:${bg};color:${st};font-size:13px;font-weight:600;line-height:1.6">${esc(t.h||'')}</div>`;
     const pts=(t.pts||[]).map(p=>`<li style="display:flex;gap:8px;margin:5px 0"><span style="color:${tx};font-weight:600;flex-shrink:0">•</span><span>${esc(p)}</span></li>`).join('');
-    const f=(t.f&&t.f.length)?`<div dir="ltr" style="margin:8px 0;padding:8px 12px;border-radius:8px;background:${bg};border:1px solid ${tx}30;color:${st};font-size:12.5px;line-height:1.7;text-align:left;white-space:pre-wrap;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${t.f.map(x=>esc(x)).join('\n')}</div>`:'';
+    const f=(t.f&&t.f.length)?`<div dir="ltr" style="margin:8px 0;padding:8px 12px;border-radius:8px;background:${bg};border:1px solid ${tx}30;color:${st};font-size:13px;line-height:1.7;text-align:left;white-space:pre-wrap;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">${t.f.map(x=>esc(x)).join('\n')}</div>`:'';
     const trap=(t.trap&&t.trap.length)?`<div style="margin:8px 0 2px;padding:8px 12px;border-radius:8px;background:rgba(201,162,39,.12);border-right:3px solid #c9a227;color:var(--ink);font-size:13px;line-height:1.8"><b>⚠️ انتبه في الامتحان:</b> ${t.trap.map(x=>esc(x)).join(' ')}</div>`:'';
-    const en=t.en?`<div dir="ltr" style="font-size:11px;color:#888;text-align:right;margin:1px 0 4px">${esc(t.en)}</div>`:'';
+    const en=t.en?`<div dir="ltr" style="font-size:12px;color:var(--text-soft);text-align:right;margin:1px 0 4px">${esc(t.en)}</div>`:'';
     return`<div style="padding:10px 0;border-bottom:.5px solid var(--border)"><div style="font-size:15px;font-weight:600;color:${st};line-height:1.6">${esc(t.h||'')}</div>${en}<ul style="list-style:none;margin:4px 0;padding:0;font-size:14px;line-height:1.85;color:var(--ink)">${pts}</ul>${f}${trap}</div>`;
   }).join('');
   return`<div class="lesson-topic" id="topic-wrap-${topicId}">
@@ -220,7 +220,7 @@ function renderBlock(block,sec){
     case'video':{
       const vid=block.v;
       const lbl=block.l?`<div class="formula-lbl" style="color:${tx};margin-bottom:8px">${esc(block.l)}</div>`:'';
-      return`<div class="vid-wrap" style="margin-top:14px;margin-bottom:14px">${lbl}<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div></div>`;
+      return`<div class="vid-wrap" style="margin-top:14px;margin-bottom:14px">${lbl}<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000"><iframe src="https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div></div>`;
     }
     // ── Batch 6: pedagogical block types ─────────────────────────────────
     case'def':{
@@ -337,7 +337,7 @@ function lessonRowHTML(sec,l,i){
     <div style="width:28px;height:28px;border-radius:50%;background:${done?sec.bar:'var(--border-2)'};display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0;font-weight:600">${done?'✓':i+1}</div>
     <div style="flex:1;min-width:0">
       <div class="clamp2" style="font-size:13px;font-weight:500;color:${done?sec.strong:'var(--ink)'}">${i+1}. ${esc(l.title)}</div>
-      <div style="font-size:11px;color:#888;margin-top:2px">${l.dur}${lsc?` · ${qpct>=70?'✅':'🔴'} ${lsc.correct}/${lsc.total} (${qpct}%)`:' · Quiz not attempted'}${qdNote(l.id)}</div>
+      <div style="font-size:12px;color:var(--text-soft);margin-top:2px">${l.dur}${lsc?` · ${qpct>=70?'✅':'🔴'} ${lsc.correct}/${lsc.total} (${qpct}%)`:' · Quiz not attempted'}${qdNote(l.id)}</div>
     </div>
     <button class="lesson-quiz-btn" onclick="event.stopPropagation();doLessonQuiz('${l.id}')" style="border:.5px solid ${tone[0]};background:${tone[1]};color:${tone[2]}">🎯 ${quizLabel}</button>
   </div>`;
@@ -381,8 +381,8 @@ function toggleSection(secId){
     const html = sec.lessons.map((l,i)=>lessonRowHTML(sec,l,i)).join('');
     listEl.innerHTML = `<div style="margin-top:10px;border-top:.5px solid ${sec.text}20;padding-top:10px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <div style="font-size:11px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
-        <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:11px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
+        <div style="font-size:12px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
+        <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:12px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
       </div>
       ${html}
     </div>`;
@@ -400,8 +400,8 @@ function renderStudy(){
     const lessonsHTML=sec.lessons.map((l,i)=>`
       <div class="section-lesson-print card" id="lesson-print-area-${l.id}" style="margin-top:14px;padding:4px 16px 16px">
         <div class="print-only" style="display:none">
-          <div style="font-size:10px;color:#888;margin-bottom:2px">CMA Prep — Mohamed Abdelgawad</div>
-          <div style="font-size:11px;color:#888;margin-bottom:10px">${sec.emoji} ${esc(sec.title)} · Lesson ${i+1} of ${sec.lessons.length}</div>
+          <div style="font-size:12px;color:var(--text-soft);margin-bottom:2px">CMA Prep — Mohamed Abdelgawad</div>
+          <div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${sec.emoji} ${esc(sec.title)} · Lesson ${i+1} of ${sec.lessons.length}</div>
           <div style="font-size:19px;font-weight:700;margin-bottom:14px;color:#111">${i+1}. ${esc(l.title)}</div>
         </div>
         ${renderLessonBody(l,sec)}
@@ -413,7 +413,7 @@ function renderStudy(){
         <div class="print-only" style="display:none;margin-bottom:20px">
           <div style="font-size:22px;margin-bottom:2px">${sec.emoji}</div>
           <div style="font-size:20px;font-weight:700;color:#111;margin-bottom:4px">${esc(sec.title)}</div>
-          <div style="font-size:12px;color:#888">${sec.lessons.length} lessons · CMA Prep — Mohamed Abdelgawad</div>
+          <div style="font-size:12px;color:var(--text-soft)">${sec.lessons.length} lessons · CMA Prep — Mohamed Abdelgawad</div>
         </div>
         ${lessonsHTML}
         <div style="height:20px"></div>
@@ -431,27 +431,27 @@ function renderStudy(){
       if(LESSON_FAIL[String(sec.id)]){
         // Batch 36: connection problem → show a retry card instead of looping on the skeleton.
         return`<div class="bh"><button class="bh-back" onclick="studyGo(STATE.sectId,null)">‹</button>
-          <div><div style="font-size:11px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
+          <div><div style="font-size:12px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
           <div style="font-size:14px;font-weight:500">${esc(lesson.title)}</div></div></div>
           <div class="scroll-area pad" style="padding-top:40px;text-align:center">
             <div style="font-size:34px;margin-bottom:10px">\u26A0\uFE0F</div>
             <div style="font-size:14px;font-weight:500;color:#555;margin-bottom:4px">Connection problem</div>
-            <div style="font-size:13px;color:#888;margin-bottom:6px">The lesson could not be loaded. Check your internet and try again.</div>
-            <div dir="rtl" lang="ar" style="font-size:13px;color:#888;margin-bottom:16px">تعذّر تحميل الدرس — تأكد من الإنترنت وحاول مرة أخرى</div>
-            <button onclick="retryLessons(${sec.id})" style="padding:10px 24px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Try again</button>
+            <div style="font-size:13px;color:var(--text-soft);margin-bottom:6px">The lesson could not be loaded. Check your internet and try again.</div>
+            <div dir="rtl" lang="ar" style="font-size:13px;color:var(--text-soft);margin-bottom:16px">تعذّر تحميل الدرس — تأكد من الإنترنت وحاول مرة أخرى</div>
+            <button onclick="retryLessons(${sec.id})" style="padding:10px 24px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Try again</button>
           </div>`;
       }
       if(!LESSON_CACHE[String(sec.id)]){
         ensureLessons(sec.id).then(()=>render());
         return`<div class="bh"><button class="bh-back" onclick="studyGo(STATE.sectId,null)">‹</button>
-          <div><div style="font-size:11px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
+          <div><div style="font-size:12px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
           <div style="font-size:14px;font-weight:500">${esc(lesson.title)}</div></div></div>
           <div class="scroll-area pad" style="padding-top:20px">
-            <div style="background:var(--bg);border-radius:10px;height:22px;margin-bottom:12px;animation:shimmer 1.2s ease-in-out infinite"></div>
-            <div style="background:var(--bg);border-radius:10px;height:16px;width:80%;margin-bottom:8px;animation:shimmer 1.2s ease-in-out infinite .1s"></div>
-            <div style="background:var(--bg);border-radius:10px;height:16px;width:92%;margin-bottom:8px;animation:shimmer 1.2s ease-in-out infinite .2s"></div>
-            <div style="background:var(--bg);border-radius:10px;height:16px;width:70%;margin-bottom:24px;animation:shimmer 1.2s ease-in-out infinite .3s"></div>
-            <div style="text-align:center;font-size:13px;color:#aaa;margin-top:8px">Loading lesson content…</div>
+            <div style="background:var(--bg);border-radius:12px;height:22px;margin-bottom:12px;animation:shimmer 1.2s ease-in-out infinite"></div>
+            <div style="background:var(--bg);border-radius:12px;height:16px;width:80%;margin-bottom:8px;animation:shimmer 1.2s ease-in-out infinite .1s"></div>
+            <div style="background:var(--bg);border-radius:12px;height:16px;width:92%;margin-bottom:8px;animation:shimmer 1.2s ease-in-out infinite .2s"></div>
+            <div style="background:var(--bg);border-radius:12px;height:16px;width:70%;margin-bottom:24px;animation:shimmer 1.2s ease-in-out infinite .3s"></div>
+            <div style="text-align:center;font-size:13px;color:var(--text-soft);margin-top:8px">Loading lesson content…</div>
           </div>`;
       }
     }
@@ -459,13 +459,13 @@ function renderStudy(){
     const hasVideo=lesson.blocks&&lesson.blocks.some(b=>b.t==='video');
     const videoPlaceholder=''; // no "coming soon" box: the video area appears only when a video exists
     return`<div class="bh"><button class="bh-back" onclick="studyGo(STATE.sectId,null)">‹</button>
-      <div style="min-width:0;flex:1"><div style="font-size:11px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
+      <div style="min-width:0;flex:1"><div style="font-size:12px;font-weight:500;color:${sec.text}">${sec.emoji} ${esc(sec.title)}</div>
       <div class="clamp2" style="font-size:15px;font-weight:500;margin-top:1px">${lessonIdx+1}. ${esc(lesson.title)}</div></div>
-      <button class="no-print" onclick="downloadLessonPDF()" title="Download this lesson as PDF" style="flex-shrink:0;width:36px;height:36px;border-radius:9px;border:.5px solid var(--border-4);background:var(--surface-3);color:${sec.text};font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">⬇️</button></div>
+      <button class="no-print" onclick="downloadLessonPDF()" title="Download this lesson as PDF" style="flex-shrink:0;width:36px;height:36px;border-radius:12px;border:.5px solid var(--border-4);background:var(--surface-3);color:${sec.text};font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">⬇️</button></div>
     <div class="scroll-area pad"><div class="card" id="lesson-print-area" style="margin-top:14px;padding:4px 16px 16px">
       <div class="print-only" style="display:none">
-        <div style="font-size:10px;color:#888;margin-bottom:2px">CMA Prep — Mohamed Abdelgawad</div>
-        <div style="font-size:11px;color:#888;margin-bottom:10px">${sec.emoji} ${esc(sec.title)} · Lesson ${lessonIdx+1} of ${sec.lessons.length}</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:2px">CMA Prep — Mohamed Abdelgawad</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${sec.emoji} ${esc(sec.title)} · Lesson ${lessonIdx+1} of ${sec.lessons.length}</div>
         <div style="font-size:19px;font-weight:700;margin-bottom:14px;color:#111">${esc(lesson.title)}</div>
       </div>
       ${renderLessonBody(lesson,sec)}${paidVideoSlot(lesson.id,videoPlaceholder,hasVideo)}</div>
@@ -475,7 +475,7 @@ function renderStudy(){
       ${nx?`<button class="btn btn-outline no-print" onclick="studyGo(${nx.sec.id},'${nx.lesson.id}')" style="flex:1;border-color:var(--brand-2)20;color:var(--brand-2)">Next: ${esc(nx.lesson.title)} →</button>`:''}
     </div>`;})()}
     <div class="no-print" style="margin-top:12px">
-      <div style="font-size:12px;font-weight:500;color:#888;margin-bottom:6px">📝 My Notes</div>
+      <div style="font-size:12px;font-weight:500;color:var(--text-soft);margin-bottom:6px">📝 My Notes</div>
       <textarea id="lesson-notes-${lesson.id}" placeholder="Write your notes here... (saved automatically)" oninput="saveLessonNote('${lesson.id}',this.value)" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);resize:vertical;line-height:1.5;box-sizing:border-box;min-height:120px" rows="7">${loadLessonNote(lesson.id)}</textarea>
     </div>
     <div style="height:20px"></div></div>`;
@@ -490,8 +490,8 @@ function renderStudy(){
     const lessonList=isOpen?`
       <div style="margin-top:10px;border-top:.5px solid ${sec.text}20;padding-top:10px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:11px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
-          <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:11px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
+          <div style="font-size:12px;font-weight:500;color:${sec.text};letter-spacing:.5px">LESSONS & QUIZZES</div>
+          <button onclick="event.stopPropagation();downloadSectionPDF(${sec.id})" title="Download all ${sec.lessons.length} lessons in this section as one PDF" style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:.5px solid ${sec.text}30;background:#fff;color:${sec.strong};font-size:12px;font-weight:500;cursor:pointer">⬇️ Section PDF</button>
         </div>
         ${sec.lessons.map((l,i)=>lessonRowHTML(sec,l,i)).join('')}
 
@@ -501,11 +501,11 @@ function renderStudy(){
         <div class="sect-icon" style="background:${sec.bg}">${sec.emoji}</div>
         <div style="flex:1;min-width:0">
           <div class="clamp2" style="font-size:14px;font-weight:500;color:var(--ink)">${esc(sec.title)}</div>
-          <div style="font-size:11px;color:#888;margin-top:2px">${sec.weight}% of exam · ${lessonsDone}/${sec.lessons.length} lessons · ${secQuizDone}/${sec.lessons.length} quizzes done</div>
+          <div style="font-size:12px;color:var(--text-soft);margin-top:2px">${sec.weight}% of exam · ${lessonsDone}/${sec.lessons.length} lessons · ${secQuizDone}/${sec.lessons.length} quizzes done</div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
           <span class="badge" style="background:${sec.bg};color:${sec.strong}">${sp}%</span>
-          <span id="sec-icon-${sec.id}" style="font-size:16px;color:#bbb;transition:transform .2s;transform:rotate(${isOpen?'90deg':'0deg'})">›</span>
+          <span id="sec-icon-${sec.id}" style="font-size:16px;color:var(--text-soft);transition:transform .2s;transform:rotate(${isOpen?'90deg':'0deg'})">›</span>
         </div>
       </div>
       <div style="height:4px;background:var(--bg);border-radius:2px;margin-top:10px;overflow:hidden">
@@ -517,7 +517,7 @@ function renderStudy(){
 
   return`<div style="padding:0 16px;overflow-y:auto;flex:1">
     <div style="padding:16px 0 4px">
-      <div style="background:linear-gradient(135deg,var(--brand),var(--brand-3));border-radius:14px;padding:16px 18px;margin-bottom:14px">
+      <div style="background:linear-gradient(135deg,var(--brand),var(--brand-3));border-radius:16px;padding:16px 18px;margin-bottom:14px">
         <h1 style="font-size:20px;font-weight:500;color:#fff;margin-bottom:2px">CMA Part 1</h1>
         <p style="font-size:12px;color:rgba(255,255,255,.75);margin-bottom:12px">Financial Planning, Performance & Analytics</p>
         ${(()=>{const st=loadStudent();if(st&&st.examdate){const diff=examDaysLeft(st);return diff>0?`<div style="background:rgba(255,255,255,.15);border-radius:8px;padding:7px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="font-size:14px">📅</span><span style="font-size:12px;color:#fff;font-weight:500">${diff} days until your exam window opens — keep going!</span></div>`:'';}return '';})()}
@@ -527,13 +527,13 @@ function renderStudy(){
         <div style="height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden">
           <div style="height:100%;width:${pct}%;background:#fff;border-radius:3px;transition:width .5s"></div>
         </div>
-        <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:6px">${doneCount} of ${TOTAL_LESSONS} lessons completed</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:6px">${doneCount} of ${TOTAL_LESSONS} lessons completed</div>
       </div>
     </div>
 
     ${typeof renderGroupInterestBanner==='function'?renderGroupInterestBanner():''}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div style="font-size:12px;font-weight:500;color:#888;letter-spacing:.5px">ALL SECTIONS</div>
+      <div style="font-size:12px;font-weight:500;color:var(--text-soft);letter-spacing:.5px">ALL SECTIONS</div>
     </div>
     ${sectCards}
     <div style="height:20px"></div>

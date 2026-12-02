@@ -15,7 +15,7 @@ function renderExamUnitPicker(d,sectionId){
     // Batch 10: flag out-of-scope units so instructors see why a unit
     // (e.g. 4-14 Variances) is excluded from auto-built exam pools.
     const badge=l.outOfScope==='part2'?' \u26A0\uFE0F Part 2':(l.outOfScope?' \u26A0\uFE0F \u2192 Sec.3':'');
-    return `<button type="button" onclick="toggleExamUnit(${secId},'${l.id}')" style="padding:6px 10px;border-radius:14px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':(l.outOfScope?'var(--warn-tint)':'var(--card)')};color:${on?'#fff':(l.outOfScope?'var(--warn-strong)':'var(--ink-2)')};font-size:11px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">U${idx+1}: ${esc(l.title.length>28?l.title.slice(0,26)+'\u2026':l.title)}${badge}</button>`;
+    return `<button type="button" onclick="toggleExamUnit(${secId},'${l.id}')" style="padding:6px 10px;border-radius:16px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':(l.outOfScope?'var(--warn-tint)':'var(--card)')};color:${on?'#fff':(l.outOfScope?'var(--warn-strong)':'var(--ink-2)')};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">U${idx+1}: ${esc(l.title.length>28?l.title.slice(0,26)+'\u2026':l.title)}${badge}</button>`;
   }).join('');
   const allCount=sec.lessons.length;
   const sel=selected.size;
@@ -292,7 +292,7 @@ function renderDashStudentDetail(){
   }
   const initials=(s.name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
   const avatar=s.photo?`<img src="${esc(s.photo)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--brand-tint)">`:`<div style="width:96px;height:96px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:3px solid var(--brand-tint)">${esc(initials)}</div>`;
-  const field=(l,v)=>{if(v===undefined||v===null||v==='')return '';return `<div style="font-size:11px;color:var(--muted-2);margin-bottom:2px">${esc(l)}</div><div style="font-size:14px;color:var(--ink);font-weight:500;margin-bottom:12px;word-break:break-word">${esc(v)}</div>`;};
+  const field=(l,v)=>{if(v===undefined||v===null||v==='')return '';return `<div style="font-size:12px;color:var(--muted-2);margin-bottom:2px">${esc(l)}</div><div style="font-size:14px;color:var(--ink);font-weight:500;margin-bottom:12px;word-break:break-word">${esc(v)}</div>`;};
   const examdate=s.examdate?(function(){try{const d=new Date(s.examdate+'-01');return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});}catch{return s.examdate;}})():'';
   const registered=s.registeredAt?(function(){try{return new Date(s.registeredAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch{return '';}})():'';
   // ── Section-empty detection: hide a card completely when EVERY field is empty
@@ -303,7 +303,7 @@ function renderDashStudentDetail(){
   const anyEdu=eduVals.some(v=>v);
   const anyCma=cmaVals.some(v=>v);
   const loading=STATE.dashStudentDetailLoadedFor!==uid;
-  const loadingBadge=loading?`<div style="font-size:11px;color:var(--muted-2);text-align:center;margin-bottom:10px">\u21BB Loading latest\u2026</div>`:'';
+  const loadingBadge=loading?`<div style="font-size:12px;color:var(--muted-2);text-align:center;margin-bottom:10px">\u21BB Loading latest\u2026</div>`:'';
   const noteText=(STATE.dashInstructorNotes&&STATE.dashInstructorNotes[uid])||'';
   return `<div class="dx-01">
     <button onclick="STATE.dashStudentDetailUid=null;STATE.dashStudentDetailLoadedFor=null;render()" class="dx-22">\u2039 Back to students</button>
@@ -347,9 +347,9 @@ function renderDashStudentDetail(){
       <textarea id="inst-note-${esc(uid)}" placeholder="Coaching notes about this student — not visible to them. E.g. 'Needs extra help with Section 4', 'Prefers video over reading'\u2026" style="width:100%;min-height:88px;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:var(--accent-purple-tint);color:var(--ink);resize:vertical;line-height:1.5;box-sizing:border-box">${esc(noteText)}</textarea>
       <button onclick="saveInstructorNote('${esc(uid)}')" style="margin-top:8px;padding:8px 16px;border-radius:8px;border:none;background:var(--accent-purple-strong);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Save note</button>
     </div>
-    <button onclick="openStudentAttendanceHistory('${esc(s.uid)}')" style="width:100%;padding:12px;border-radius:10px;border:.5px solid var(--brand-2);background:var(--brand-tint);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:12px">\u{1F4C5} View attendance history</button>
-    ${s.groupCode?`<button onclick="removeStudentFromGroup('${esc(s.uid)}')" style="width:100%;padding:12px;border-radius:10px;border:.5px solid var(--err);background:var(--err-tint);color:var(--err-2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:12px">\u{1F6AA} Remove from group</button>`:''}
-    ${registered?`<div style="text-align:center;font-size:11px;color:var(--muted-2);margin-bottom:8px">Registered ${esc(registered)}</div>`:''}
+    <button onclick="openStudentAttendanceHistory('${esc(s.uid)}')" style="width:100%;padding:12px;border-radius:12px;border:.5px solid var(--brand-2);background:var(--brand-tint);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:12px">\u{1F4C5} View attendance history</button>
+    ${s.groupCode?`<button onclick="removeStudentFromGroup('${esc(s.uid)}')" style="width:100%;padding:12px;border-radius:12px;border:.5px solid var(--err);background:var(--err-tint);color:var(--err-2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:12px">\u{1F6AA} Remove from group</button>`:''}
+    ${registered?`<div style="text-align:center;font-size:12px;color:var(--muted-2);margin-bottom:8px">Registered ${esc(registered)}</div>`:''}
     <div class="dx-04"></div>
   </div>`;
 }
@@ -414,13 +414,13 @@ function renderDashStudentAttendanceHistory(){
     const isPresent=!!att;
     const mode=att?(att.mode||'—'):'';
     const modeIcon=mode==='online'?'🌐':(mode==='offline'?'🏫':'');
-    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:.5px solid var(--border);border-radius:10px;margin-bottom:6px">
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:.5px solid var(--border);border-radius:12px;margin-bottom:6px">
       <div style="width:38px;height:38px;border-radius:50%;background:${isPresent?'var(--ok-tint-2)':'var(--err-tint)'};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${isPresent?'✅':'❌'}</div>
       <div class="dx-16">
         <div style="font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.title||'(untitled)')}</div>
         <div class="dx-07">${fmtDate(l.date||l.createdAt)}${mode?' · '+modeIcon+' '+esc(mode):''}</div>
       </div>
-      <div style="font-size:11px;font-weight:600;color:${isPresent?'var(--ok-2)':'var(--err-2)'};flex-shrink:0">${isPresent?'Present':'Absent'}</div>
+      <div style="font-size:12px;font-weight:600;color:${isPresent?'var(--ok-2)':'var(--err-2)'};flex-shrink:0">${isPresent?'Present':'Absent'}</div>
     </div>`;
   }).join(''):`<div style="text-align:center;padding:32px 20px;color:var(--muted)">
     <div style="font-size:36px;margin-bottom:10px">📅</div>
@@ -431,8 +431,8 @@ function renderDashStudentAttendanceHistory(){
 
   return `<div class="dx-01">
     <button onclick="closeStudentAttendanceHistory()" class="dx-22">‹ Back to student</button>
-    <div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:14px;padding:18px;color:#fff;margin-bottom:14px">
-      <div style="font-size:10px;font-weight:700;letter-spacing:1px;opacity:.85;margin-bottom:4px">ATTENDANCE HISTORY</div>
+    <div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:16px;padding:18px;color:#fff;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;opacity:.85;margin-bottom:4px">ATTENDANCE HISTORY</div>
       <div style="font-size:17px;font-weight:600;line-height:1.35;margin-bottom:2px">${esc(s.name||'Unnamed')}</div>
       <div style="font-size:12px;opacity:.85">${esc(s.groupCode||'—')} · ${total} lecture${total===1?'':'s'} in this group</div>
     </div>
@@ -513,19 +513,19 @@ function renderDashAttendanceMatrix(groupCode, lectures, students){
   const fmtDate=(iso)=>{ if(!iso) return '\u2014'; try{ return new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}); }catch{return '\u2014';}};
   const cellFor=(s,l)=>{
     const mode=(att[s.uid]||{})[l.id];
-    if(mode==='online')   return `<div title="Online" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--ok-tint-2);color:var(--ok-2);font-weight:700;font-size:11px">O</div>`;
-    if(mode==='offline')  return `<div title="In-person" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--warn-tint);color:var(--warn-strong);font-weight:700;font-size:11px">F</div>`;
-    if(mode)              return `<div title="Present" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--brand-tint);color:var(--brand);font-weight:700;font-size:11px">\u2713</div>`;
-    return `<div title="Absent" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--err-tint);color:var(--err-2);font-weight:700;font-size:11px">\u2013</div>`;
+    if(mode==='online')   return `<div title="Online" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--ok-tint-2);color:var(--ok-2);font-weight:700;font-size:12px">O</div>`;
+    if(mode==='offline')  return `<div title="In-person" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--warn-tint);color:var(--warn-strong);font-weight:700;font-size:12px">F</div>`;
+    if(mode)              return `<div title="Present" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--brand-tint);color:var(--brand);font-weight:700;font-size:12px">\u2713</div>`;
+    return `<div title="Absent" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--err-tint);color:var(--err-2);font-weight:700;font-size:12px">\u2013</div>`;
   };
   const headerCells=lecturesSorted.map(l=>{
     const dt=fmtDate(l.date||l.createdAt);
-    return `<th style="min-width:56px;max-width:56px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(l.title||'')} - ${esc(dt)}">${esc(dt)}</th>`;
+    return `<th style="min-width:56px;max-width:56px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(l.title||'')} - ${esc(dt)}">${esc(dt)}</th>`;
   }).join('');
   const headerRow=`<thead><tr>
     <th class="dx-36">Student</th>
     ${headerCells}
-    <th style="min-width:70px;max-width:70px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);position:sticky;top:0;z-index:2">Rate</th>
+    <th style="min-width:70px;max-width:70px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);position:sticky;top:0;z-index:2">Rate</th>
   </tr></thead>`;
   const bodyRows=studentsSorted.map(s=>{
     const cells=lecturesSorted.map(l=>{
@@ -542,7 +542,7 @@ function renderDashAttendanceMatrix(groupCode, lectures, students){
   const footerCells=lecturesSorted.map(l=>{
     const c=colSummary[l.id];
     const col=c.pct>=80?'var(--ok-2)':(c.pct>=50?'var(--warn-strong)':'var(--err-2)');
-    return `<td style="min-width:56px;max-width:56px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:11px;font-weight:700;color:${col}">${c.pct}%</div><div class="dx-09">${c.attended}/${studentsSorted.length}</div></td>`;
+    return `<td style="min-width:56px;max-width:56px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:12px;font-weight:700;color:${col}">${c.pct}%</div><div class="dx-09">${c.attended}/${studentsSorted.length}</div></td>`;
   }).join('');
   const footerRow=`<tfoot><tr>
     <td class="dx-38">Lecture rate</td>
@@ -551,10 +551,10 @@ function renderDashAttendanceMatrix(groupCode, lectures, students){
   </tr></tfoot>`;
   return `<div>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)">
-        <span><span style="display:inline-block;width:14px;height:14px;background:var(--ok-tint-2);color:var(--ok-2);text-align:center;line-height:14px;font-weight:700;font-size:10px;border-radius:3px;vertical-align:middle">O</span> Online</span>
-        <span><span style="display:inline-block;width:14px;height:14px;background:var(--warn-tint);color:var(--warn-strong);text-align:center;line-height:14px;font-weight:700;font-size:10px;border-radius:3px;vertical-align:middle">F</span> In-person</span>
-        <span><span style="display:inline-block;width:14px;height:14px;background:var(--err-tint);color:var(--err-2);text-align:center;line-height:14px;font-weight:700;font-size:10px;border-radius:3px;vertical-align:middle">\u2013</span> Absent</span>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)">
+        <span><span style="display:inline-block;width:14px;height:14px;background:var(--ok-tint-2);color:var(--ok-2);text-align:center;line-height:14px;font-weight:700;font-size:12px;border-radius:3px;vertical-align:middle">O</span> Online</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:var(--warn-tint);color:var(--warn-strong);text-align:center;line-height:14px;font-weight:700;font-size:12px;border-radius:3px;vertical-align:middle">F</span> In-person</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:var(--err-tint);color:var(--err-2);text-align:center;line-height:14px;font-weight:700;font-size:12px;border-radius:3px;vertical-align:middle">\u2013</span> Absent</span>
       </div>
       <button onclick="exportAttendanceMatrixCSV('${esc(groupCode)}')" class="dx-40">\u{1F4E5} Export CSV</button>
     </div>
@@ -670,16 +670,16 @@ function renderDashFeedbackMatrix(groupCode,lectures,students){
     const r=(fb[s.uid]||{})[l.id];
     if(!r)return `<div title="No feedback" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:12px">\u2013</div>`;
     const tip=r.comment?esc(r.comment):'No comment';
-    return `<div title="${tip}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--warn-tint);color:var(--warn-strong);font-weight:700;font-size:11px">${r.rating}\u2605</div>`;
+    return `<div title="${tip}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--warn-tint);color:var(--warn-strong);font-weight:700;font-size:12px">${r.rating}\u2605</div>`;
   };
   const headerCells=lecturesSorted.map(l=>{
     const dt=fmtDate(l.date||l.createdAt);
-    return `<th style="min-width:56px;max-width:56px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(l.title||'')} - ${esc(dt)}">${esc(dt)}</th>`;
+    return `<th style="min-width:56px;max-width:56px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);line-height:1.2;position:sticky;top:0;z-index:2" title="${esc(l.title||'')} - ${esc(dt)}">${esc(dt)}</th>`;
   }).join('');
   const headerRow=`<thead><tr>
     <th class="dx-36">Student</th>
     ${headerCells}
-    <th style="min-width:70px;max-width:70px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:10px;color:var(--ink-2);position:sticky;top:0;z-index:2">Avg</th>
+    <th style="min-width:70px;max-width:70px;padding:6px 4px;background:var(--surface-3);border:1px solid var(--border);font-weight:600;font-size:12px;color:var(--ink-2);position:sticky;top:0;z-index:2">Avg</th>
   </tr></thead>`;
   const bodyRows=studentsSorted.map(s=>{
     const cells=lecturesSorted.map(l=>`<td style="min-width:56px;max-width:56px;height:34px;padding:0;border:1px solid var(--border);background:var(--card)">${cellFor(s,l)}</td>`).join('');
@@ -694,7 +694,7 @@ function renderDashFeedbackMatrix(groupCode,lectures,students){
   const footerCells=lecturesSorted.map(l=>{
     const c=colSummary[l.id];
     const col=c.avg>=4?'var(--ok-2)':(c.avg>=3?'var(--warn-strong)':'var(--err-2)');
-    return `<td style="min-width:56px;max-width:56px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:11px;font-weight:700;color:${c.n?col:'var(--muted-2)'}">${c.n?c.avg+'\u2605':'\u2014'}</div><div class="dx-09">${c.rate}%</div></td>`;
+    return `<td style="min-width:56px;max-width:56px;padding:4px;border:1px solid var(--border);background:var(--surface-3);text-align:center"><div style="font-size:12px;font-weight:700;color:${c.n?col:'var(--muted-2)'}">${c.n?c.avg+'\u2605':'\u2014'}</div><div class="dx-09">${c.rate}%</div></td>`;
   }).join('');
   const footerRow=`<tfoot><tr>
     <td class="dx-38">Lecture avg</td>
@@ -820,10 +820,10 @@ function renderDashAttendance(){
           <div class="dx-07">${esc(dt)}</div></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
-        <div style="background:var(--brand-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--brand)">${cached.length}</div><div style="font-size:9px;font-weight:600;color:var(--brand);letter-spacing:.5px;text-transform:uppercase">Total</div></div>
-        <div style="background:var(--ok-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--ok-2)">${on}</div><div style="font-size:9px;font-weight:600;color:var(--ok-2);letter-spacing:.5px;text-transform:uppercase">Online</div></div>
-        <div style="background:var(--warn-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--warn-strong)">${off}</div><div style="font-size:9px;font-weight:600;color:var(--warn-strong);letter-spacing:.5px;text-transform:uppercase">In-person</div></div>
-        <div style="background:var(--err-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--err-2)">${absent}</div><div style="font-size:9px;font-weight:600;color:var(--err-2);letter-spacing:.5px;text-transform:uppercase">Absent</div></div>
+        <div style="background:var(--brand-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--brand)">${cached.length}</div><div style="font-size:12px;font-weight:600;color:var(--brand);letter-spacing:.5px;text-transform:uppercase">Total</div></div>
+        <div style="background:var(--ok-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--ok-2)">${on}</div><div style="font-size:12px;font-weight:600;color:var(--ok-2);letter-spacing:.5px;text-transform:uppercase">Online</div></div>
+        <div style="background:var(--warn-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--warn-strong)">${off}</div><div style="font-size:12px;font-weight:600;color:var(--warn-strong);letter-spacing:.5px;text-transform:uppercase">In-person</div></div>
+        <div style="background:var(--err-tint);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--err-2)">${absent}</div><div style="font-size:12px;font-weight:600;color:var(--err-2);letter-spacing:.5px;text-transform:uppercase">Absent</div></div>
       </div>
       ${unk?`<div class="dx-26">${unk} legacy record${unk===1?'':'s'} with no mode.</div>`:''}
       <div style="display:flex;gap:6px;margin-top:10px">

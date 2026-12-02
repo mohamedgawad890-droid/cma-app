@@ -71,10 +71,10 @@ function renderFeedback(){
       <div style="font-size:12px;color:var(--ok-strong-2);margin-top:2px">You can update your feedback anytime below.</div></div>
     </div>`:''}
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">⭐ Rate the Course <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">⭐ Rate the Course <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">${starRows}</div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">👍 Would you recommend this course? <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">👍 Would you recommend this course? <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex;flex-direction:column;gap:8px">
         ${[['yes100','Yes, 100%!','var(--ok-tint)','var(--ok-strong)','var(--ok)'],['yes','Yes, most likely','var(--surface-3)','var(--ink)','var(--border-4)'],['maybe','Maybe','var(--warn-tint)','var(--warn-strong)','var(--warn)'],['no','Not yet','var(--err-tint)','var(--err-strong)','var(--err)']].map(([val,lbl,bg,tc,bc])=>`
@@ -85,7 +85,7 @@ function renderFeedback(){
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">🔍 How did you find this course? <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">🔍 How did you find this course? <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">
       <select id="fb-source" onchange="const f=loadFeedbackFull();f.source=this.value;saveFeedbackFull(f)" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
         <option value="">Select...</option>
@@ -93,7 +93,7 @@ function renderFeedback(){
       </select>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">😓 Hardest section for you? <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">😓 Hardest section for you? <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">
       <select id="fb-hard" onchange="const f=loadFeedbackFull();f.hardSection=this.value;saveFeedbackFull(f)" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
         <option value="">Select section...</option>
@@ -101,17 +101,17 @@ function renderFeedback(){
       </select>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">🎯 What content would you like added? <span style="font-size:11px;color:var(--err-2);font-weight:400">· select at least one</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">🎯 What content would you like added? <span style="font-size:12px;color:var(--err-2);font-weight:400">· select at least one</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex;flex-wrap:wrap;gap:8px">${wishBtns}</div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">💬 Comments & Overall Feedback <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">💬 Comments & Overall Feedback <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">
       <textarea id="fb-comments" rows="4" placeholder="Share your thoughts about the course, content, instructor, and your learning experience..." style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);resize:none;line-height:1.5">${fb.comments||''}</textarea>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">🔧 Areas of Improvement <span style="font-size:11px;color:var(--err-2);font-weight:400">· required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">🔧 Areas of Improvement <span style="font-size:12px;color:var(--err-2);font-weight:400">· required</span></div>
     <div class="card" style="margin-bottom:14px">
       <textarea id="fb-improvements" rows="4" placeholder="What can be added or improved? More examples? Different teaching style? Better explanations for specific topics?" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);resize:none;line-height:1.5">${fb.improvements||''}</textarea>
     </div>
@@ -336,7 +336,7 @@ function renderCommunity(){
 
   const questions=STATE.communityQuestions;
   const qCards=questions.length===0
-    ?`<div style="text-align:center;padding:40px 20px;color:#aaa">
+    ?`<div style="text-align:center;padding:40px 20px;color:var(--text-soft)">
         <div style="font-size:40px;margin-bottom:12px">💬</div>
         <div style="font-size:15px;font-weight:500;margin-bottom:6px">No questions yet</div>
         <div style="font-size:13px">Be the first to ask a question!</div>
@@ -350,11 +350,11 @@ function renderCommunity(){
            ${safePhotoURL(q.authorPhoto)?`<img src="${safePhotoURL(q.authorPhoto)}" style="width:100%;height:100%;object-fit:cover">`:q.authorName?.charAt(0)||'?'}
           </div>
           <div style="flex:1;min-width:0">
-            <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:4px">${esc(q.title)}</div>
-            <div style="font-size:12px;color:#888;margin-bottom:8px">${esc(q.authorName)} · ${timeAgo(q.createdAt)}</div>
+            <div class="fa-skip" style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:4px">${esc(q.title)}</div>
+            <div style="font-size:12px;color:var(--text-soft);margin-bottom:8px">${esc(q.authorName)} · ${timeAgo(q.createdAt)}</div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:var(--brand-tint);color:var(--brand-2);font-weight:500">${esc(q.section||'General')}</span>
-              <span style="font-size:12px;color:#888">💬 ${q.replyCount||0} replies</span>
+              <span style="font-size:12px;padding:2px 8px;border-radius:12px;background:var(--brand-tint);color:var(--brand-2);font-weight:500">${esc(q.section||'General')}</span>
+              <span style="font-size:12px;color:var(--text-soft)">💬 ${q.replyCount||0} replies</span>
               <span onclick="upvoteQuestion('${q.id}',event)" style="font-size:12px;color:${upvoted?'var(--brand-2)':'#888'};cursor:pointer;font-weight:${upvoted?'500':'400'}">⬆️ ${(q.upvotes||[]).length}</span>
               ${(isOwner||isInstructor())?`<span onclick="deleteQuestion('${q.id}',event)" style="font-size:12px;color:var(--err);cursor:pointer;margin-left:auto">🗑️ Delete</span>`:''}
             </div>
@@ -367,15 +367,15 @@ function renderCommunity(){
     <div class="card" style="margin-bottom:14px;border-color:var(--brand-2);border-width:1px">
       <div style="font-size:14px;font-weight:500;color:var(--brand);margin-bottom:12px">✏️ Ask a Question</div>
       <div style="margin-bottom:10px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Question Title *</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Question Title *</label>
         <input id="q-title" type="text" value="${esc(STATE.draftTitle)}" oninput="STATE.draftTitle=this.value" placeholder="e.g. How do I calculate Break-Even Point?" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
       </div>
       <div style="margin-bottom:10px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Description *</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Description *</label>
         <textarea id="q-body" rows="3" oninput="STATE.draftBody=this.value" placeholder="Explain your question in detail..." style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);resize:none;line-height:1.5">${esc(STATE.draftBody)}</textarea>
       </div>
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Related Section</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Related Section</label>
         <select id="q-section" onchange="STATE.draftSection=this.value" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink)">
           <option value="General" ${STATE.draftSection==='General'?'selected':''}>General</option>
           ${['External Financial Reporting','Planning, Budgeting & Forecasting','Performance Management','Cost Management','Internal Controls','Technology & Analytics'].map(s=>`<option value="${s}" ${STATE.draftSection===s?'selected':''}>${s}</option>`).join('')}
@@ -398,15 +398,15 @@ function renderCommunity(){
   return`<div class="sh" style="padding-bottom:10px">
     <div style="display:flex;align-items:center;justify-content:space-between">
       <div><h2 style="font-size:18px;font-weight:500">Community Q&A</h2>
-      <p style="font-size:12px;color:#888;margin-top:2px">Ask questions · Help each other · Learn together</p></div>
+      <p style="font-size:12px;color:var(--text-soft);margin-top:2px">Ask questions · Help each other · Learn together</p></div>
     </div>
   </div>
   <div style="padding:10px 16px;border-bottom:.5px solid var(--border);overflow-x:auto;display:flex;gap:6px;flex-shrink:0;scrollbar-width:none">${filterBtns}</div>
   <div class="scroll-area pad" style="padding-top:14px">
     ${askForm}
-    <div style="font-size:12px;font-weight:500;color:#888;margin-bottom:10px;letter-spacing:.5px">${questions.length} QUESTION${questions.length!==1?'S':''}</div>
+    <div style="font-size:12px;font-weight:500;color:var(--text-soft);margin-bottom:10px;letter-spacing:.5px">${questions.length} QUESTION${questions.length!==1?'S':''}</div>
     ${STATE.communityLoading&&questions.length===0
-      ?`<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:28px;margin-bottom:8px">⏳</div><div style="font-size:13px">Loading questions...</div></div>`
+      ?`<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:28px;margin-bottom:8px">⏳</div><div style="font-size:13px">Loading questions...</div></div>`
       :qCards
     }
     ${STATE.communityHasMore
@@ -429,19 +429,19 @@ function renderQuestionDetail(){
   const replyCard=(r)=>{
     const upvoted=(r.upvotes||[]).includes(STATE.user?.uid);
     const isOwner=STATE.user?.uid===r.authorId;
-    return`<div style="background:${r.isBestAnswer?'var(--ok-tint)':'var(--surface-2)'};border:${r.isBestAnswer?'1px solid var(--ok)':'.5px solid var(--border)'};border-radius:10px;padding:12px 14px;margin-bottom:10px">
-      ${r.isBestAnswer?`<div style="font-size:11px;font-weight:500;color:var(--ok-strong);margin-bottom:8px">✅ BEST ANSWER</div>`:''}
+    return`<div style="background:${r.isBestAnswer?'var(--ok-tint)':'var(--surface-2)'};border:${r.isBestAnswer?'1px solid var(--ok)':'.5px solid var(--border)'};border-radius:12px;padding:12px 14px;margin-bottom:10px">
+      ${r.isBestAnswer?`<div style="font-size:12px;font-weight:500;color:var(--ok-strong);margin-bottom:8px">✅ BEST ANSWER</div>`:''}
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <div style="width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--brand)">
           ${safePhotoURL(r.authorPhoto)?`<img src="${safePhotoURL(r.authorPhoto)}" style="width:100%;height:100%;object-fit:cover">`:r.authorName?.charAt(0)||'?'}
         </div>
         <div>
           <div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(r.authorName||'Student')}</div>
-          <div style="font-size:11px;color:#888">${timeAgo(r.createdAt)}</div>
+          <div style="font-size:12px;color:var(--text-soft)">${timeAgo(r.createdAt)}</div>
         </div>
         ${(isOwner||isInstructor())?`<button onclick="deleteReply('${q.id}','${r.id}')" style="margin-left:auto;background:none;border:none;cursor:pointer;font-size:13px;color:var(--err);font-family:inherit">🗑️</button>`:''}
       </div>
-      <div style="font-size:14px;color:#333;line-height:1.6;white-space:pre-wrap;margin-bottom:10px">${esc(r.body)}</div>
+      <div class="fa-skip" style="font-size:14px;color:#333;line-height:1.6;white-space:pre-wrap;margin-bottom:10px">${esc(r.body)}</div>
       <div style="display:flex;align-items:center;gap:10px">
         <button onclick="upvoteReply('${q.id}','${r.id}')" style="background:none;border:none;cursor:pointer;font-size:12px;color:${upvoted?'var(--brand-2)':'#888'};font-family:inherit;font-weight:${upvoted?'500':'400'}">⬆️ ${(r.upvotes||[]).length} helpful</button>
         ${isInstructor()&&!r.isBestAnswer?`<button onclick="setBestAnswer('${q.id}','${r.id}')" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--ok-strong-2);font-family:inherit;font-weight:500">✅ Mark as Best Answer</button>`:''}
@@ -452,8 +452,8 @@ function renderQuestionDetail(){
   return`<div class="bh">
     <button class="bh-back" onclick="STATE.tab='community';STATE.questionDetail=null;render()">‹</button>
     <div style="min-width:0">
-      <div style="font-size:11px;color:var(--brand-2);font-weight:500">${esc(q.section||'General')}</div>
-      <div class="ellipsis" style="font-size:14px;font-weight:500">${esc(q.title)}</div>
+      <div style="font-size:12px;color:var(--brand-2);font-weight:500">${esc(q.section||'General')}</div>
+      <div class="fa-skip ellipsis" style="font-size:14px;font-weight:500">${esc(q.title)}</div>
     </div>
   </div>
   <div class="scroll-area pad" style="padding-top:14px">
@@ -465,22 +465,22 @@ function renderQuestionDetail(){
         </div>
         <div>
           <div style="font-size:13px;font-weight:500">${esc(q.authorName||'Student')}</div>
-          <div style="font-size:11px;color:#888">${timeAgo(q.createdAt)}</div>
+          <div style="font-size:12px;color:var(--text-soft)">${timeAgo(q.createdAt)}</div>
         </div>
       </div>
-      <div style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:8px">${esc(q.title)}</div>
-      <div style="font-size:14px;color:#555;line-height:1.65;white-space:pre-wrap">${esc(q.body)}</div>
+      <div class="fa-skip" style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:8px">${esc(q.title)}</div>
+      <div class="fa-skip" style="font-size:14px;color:#555;line-height:1.65;white-space:pre-wrap">${esc(q.body)}</div>
     </div>
 
     <!-- Best Answer first -->
     ${bestAnswer?`<div style="font-size:12px;font-weight:500;color:var(--ok-strong);margin-bottom:8px;letter-spacing:.5px">✅ BEST ANSWER</div>${replyCard(bestAnswer)}`:''}
 
     <!-- Other Replies -->
-    ${otherReplies.length>0?`<div style="font-size:12px;font-weight:500;color:#888;margin-bottom:8px;letter-spacing:.5px">${otherReplies.length} REPL${otherReplies.length!==1?'IES':'Y'}</div>${otherReplies.map(replyCard).join('')}`:''}
-    ${replies.length===0?`<div style="text-align:center;padding:20px;color:#aaa;font-size:13px">No replies yet — be the first to help!</div>`:''}
+    ${otherReplies.length>0?`<div style="font-size:12px;font-weight:500;color:var(--text-soft);margin-bottom:8px;letter-spacing:.5px">${otherReplies.length} REPL${otherReplies.length!==1?'IES':'Y'}</div>${otherReplies.map(replyCard).join('')}`:''}
+    ${replies.length===0?`<div style="text-align:center;padding:20px;color:var(--text-soft);font-size:13px">No replies yet — be the first to help!</div>`:''}
 
     <!-- Reply form -->
-    <div style="background:var(--surface-2);border:.5px solid var(--border);border-radius:10px;padding:14px;margin-top:6px">
+    <div style="background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-top:6px">
       <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:8px">Write a Reply</div>
       <textarea id="reply-body" rows="3" oninput="STATE.draftReply=this.value" placeholder="Share your answer or thoughts..." style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:#fff;color:var(--ink);resize:none;line-height:1.5;margin-bottom:10px">${esc(STATE.draftReply)}</textarea>
       <button id="post-reply-btn" onclick="postReply('${q.id}')" class="btn" style="background:var(--brand);color:#fff;padding:11px">Post Reply</button>
@@ -551,15 +551,15 @@ function renderLeaderboard(){
     });
     return`${renderSubNav(SUB_PROGRESS,'leaderboard')}<div class="sh"><h2>Leaderboard</h2><p>Top CMA students</p></div>
     <div class="scroll-area" style="display:flex;align-items:center;justify-content:center;height:60%">
-      <div style="text-align:center;color:#aaa"><div style="font-size:36px;margin-bottom:10px">⏳</div><div>Loading leaderboard...</div></div>
+      <div style="text-align:center;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">⏳</div><div>Loading leaderboard...</div></div>
     </div>`;
   }
   
   return`${renderSubNav(SUB_PROGRESS,'leaderboard')}<div class="sh"><h2>Leaderboard</h2><p>Top ${lb.length} CMA students</p></div>
   <div class="scroll-area pad" style="padding-top:14px">
-    ${myRank>0?`<div style="background:var(--warn-tint);border:1px solid var(--warn)30;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+    ${myRank>0?`<div style="background:var(--warn-tint);border:1px solid var(--warn)30;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
       <span style="font-size:20px">🎯</span>
-      <div><div style="font-size:13px;font-weight:500;color:var(--warn-strong)">Your Rank: #${myRank}</div><div style="font-size:11px;color:#BA7517">${lb.find(e=>e.uid===myUid)?.lessons||0} lessons · ${getAcc()}% accuracy</div></div>
+      <div><div style="font-size:13px;font-weight:500;color:var(--warn-strong)">Your Rank: #${myRank}</div><div style="font-size:12px;color:#BA7517">${lb.find(e=>e.uid===myUid)?.lessons||0} lessons · ${getAcc()}% accuracy</div></div>
     </div>`:''}
     ${lb.map((entry,i)=>{
       const isMe=entry.uid===myUid;
@@ -567,12 +567,12 @@ function renderLeaderboard(){
       return`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:.5px solid var(--bg);${isMe?'background:var(--warn-tint);border-radius:8px;padding:10px 10px;margin:-2px -2px;':''} ">
         <div style="font-size:${i<3?'20':'14'}px;font-weight:500;min-width:28px;text-align:center">${medal}</div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:500;color:var(--ink)${isMe?';color:var(--warn-strong)':''}">${esc(entry.name||'Student')}${isMe?' (You)':''}</div>
-          <div style="font-size:11px;color:#888">${esc(entry.country||'')}</div>
+          <div class="fa-skip" style="font-size:13px;font-weight:500;color:var(--ink)${isMe?';color:var(--warn-strong)':''}">${esc(entry.name||'Student')}${isMe?' (You)':''}</div>
+          <div style="font-size:12px;color:var(--text-soft)">${esc(entry.country||'')}</div>
         </div>
         <div style="text-align:right;flex-shrink:0">
           <div style="font-size:13px;font-weight:500;color:var(--brand)">${entry.lessons||0} lessons</div>
-          <div style="font-size:11px;color:#888">${entry.accuracy||0}% accuracy</div>
+          <div style="font-size:12px;color:var(--text-soft)">${entry.accuracy||0}% accuracy</div>
         </div>
       </div>`;
     }).join('')}
@@ -678,8 +678,8 @@ function renderQuizMode(){
       <div style="font-size:52px">${emoji}</div>
       <div style="font-size:20px;font-weight:500;margin-top:10px">${label}</div>
       <div style="font-size:46px;font-weight:500;color:var(--brand-2);margin:6px 0 2px">${pct}%</div>
-      <div style="font-size:14px;color:#888;margin-bottom:16px">${correct} of ${qm.questions.length} correct</div>
-      <div style="font-size:12px;color:#aaa;margin-bottom:16px">${qm.title||(qm.sectionId?S.find(s=>s.id===qm.sectionId)?.title+' Quiz':'Full CMA Quiz')}</div>
+      <div style="font-size:14px;color:var(--text-soft);margin-bottom:16px">${correct} of ${qm.questions.length} correct</div>
+      <div style="font-size:12px;color:var(--text-soft);margin-bottom:16px">${qm.title||(qm.sectionId?S.find(s=>s.id===qm.sectionId)?.title+' Quiz':'Full CMA Quiz')}</div>
       ${qmTimeHTML}
       <div style="display:flex;gap:10px;margin-bottom:14px">
         <button class="btn btn-outline" onclick="STATE.tab='quiz-mode-select';render()" style="flex:1">← Back</button>
@@ -703,7 +703,7 @@ function renderQuizMode(){
     else{textC='#888';}}
     return`<div class="q-opt" onclick="selectQuizModeAnswer(${i})" style="background:${bg};border:${border};${sel===null?'cursor:pointer':'cursor:default'}"><div class="q-circle" style="background:${circBg};color:${circC};border:${circBorder}">${circTxt}</div><div class="q-text" style="color:${textC}">${esc(normalizeCase(opt))}</div></div>`;
   }).join('');
-  const explanation=sel!==null?`<div style="margin-top:14px;padding:13px 14px;border-radius:10px;background:${sel===q.a?'var(--ok-tint)':'var(--err-tint)'};border:1px solid ${sel===q.a?'var(--ok)':'var(--err)'}"><div style="font-size:12px;font-weight:500;color:${sel===q.a?'var(--ok-strong)':'var(--err-strong)'};margin-bottom:5px">${sel===q.a?'Correct! Well done.':'Not quite — here is why:'}</div><div style="font-size:13px;color:${sel===q.a?'var(--ok-strong-2)':'var(--err-2)'};line-height:1.55">${expInner(q,sel)}</div></div>`:''  ;
+  const explanation=sel!==null?`<div style="margin-top:14px;padding:13px 14px;border-radius:12px;background:${sel===q.a?'var(--ok-tint)':'var(--err-tint)'};border:1px solid ${sel===q.a?'var(--ok)':'var(--err)'}"><div style="font-size:12px;font-weight:500;color:${sel===q.a?'var(--ok-strong)':'var(--err-strong)'};margin-bottom:5px">${sel===q.a?'Correct! Well done.':'Not quite — here is why:'}</div><div style="font-size:13px;color:${sel===q.a?'var(--ok-strong-2)':'var(--err-2)'};line-height:1.55">${expInner(q,sel)}</div></div>`:''  ;
   const _qmAnswered=sel!==null;
   const _qmLast=qm.idx+1>=qm.questions.length;
   const _qmBack=`<button class="btn btn-outline" onclick="quizModeNav(-1)" style="flex:0 0 auto;min-width:92px;${qm.idx===0?'opacity:.4;pointer-events:none':''}">← Back</button>`;
@@ -720,7 +720,7 @@ function renderQuizMode(){
   const qmTimerBadge=timerBadgeHTML(qm.qTimerElapsed,sel!==null);
   return`<div class="bh"><button class="bh-back" onclick="STATE.tab='quiz-mode-select';render()">‹</button>
     <div style="flex:1">
-      <div style="font-size:11px;font-weight:500;color:var(--brand-2)">${esc(quizBreadcrumb(q.sectionId,q.lessonId,q.topic,q.concept)||(q.secEmoji+' '+q.lessonTitle))}</div>
+      <div style="font-size:12px;font-weight:500;color:var(--brand-2)">${esc(quizBreadcrumb(q.sectionId,q.lessonId,q.topic,q.concept)||(q.secEmoji+' '+q.lessonTitle))}</div>
       <div style="font-size:14px;font-weight:500">Question ${qm.idx+1} of ${qm.questions.length}</div>
     </div>
     ${qmTimerBadge}
@@ -740,17 +740,17 @@ function renderQuizModeSelect(){
   <div class="scroll-area pad" style="padding-top:14px">
     <div class="card" style="margin-bottom:14px">
       <div style="font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px">🎯 Full CMA Mix</div>
-      <div style="font-size:12px;color:#888;margin-bottom:12px">100 random questions from ALL sections — exam simulation</div>
+      <div style="font-size:12px;color:var(--text-soft);margin-bottom:12px">100 random questions from ALL sections — exam simulation</div>
       <button onclick="startQuizMode(null)" class="btn" style="background:var(--brand);color:#fff;font-size:14px">Start Full CMA Quiz (100 MCQs)</button>
     </div>
-    <div style="font-size:12px;font-weight:500;color:#888;letter-spacing:.5px;margin-bottom:10px">BY SECTION</div>
+    <div style="font-size:12px;font-weight:500;color:var(--text-soft);letter-spacing:.5px;margin-bottom:10px">BY SECTION</div>
     ${S.map(sec=>{
       return`<div class="card" style="margin-bottom:10px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
           <div class="sect-icon" style="background:${sec.bg}">${sec.emoji}</div>
           <div>
             <div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(sec.title)}</div>
-            <div style="font-size:11px;color:#888">${sec.lessons.length} lessons · ${sec.weight}% of exam</div>
+            <div style="font-size:12px;color:var(--text-soft)">${sec.lessons.length} lessons · ${sec.weight}% of exam</div>
           </div>
         </div>
         <button onclick="startQuizMode(${sec.id})" class="btn" style="background:${sec.bar};color:#fff;font-size:13px">Start Quiz (up to 50 MCQs)</button>
@@ -792,12 +792,12 @@ function updateSearchResults(){
   if(!container)return;
   const results=searchLessons(q);
   if(q.length<2){
-    container.innerHTML='<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-size:14px">Type at least 2 characters to search</div></div>';
+    container.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-size:14px">Type at least 2 characters to search</div></div>';
   }else if(results.length===0){
-    container.innerHTML=`<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">😕</div><div style="font-size:14px">No results for "<b>${esc(STATE.searchQ)}</b>"</div></div>`;
+    container.innerHTML=`<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">😕</div><div style="font-size:14px">No results for "<b>${esc(STATE.searchQ)}</b>"</div></div>`;
   }else{
-    container.innerHTML=`<div style="font-size:12px;color:#888;margin-bottom:10px">${results.length} result${results.length>1?'s':''} for "<b>${esc(STATE.searchQ)}</b>"</div>`+
-    results.slice(0,20).map(r=>{const done=lessonDone(r.lesson.id);return`<div onclick="STATE.tab='study';studyGo(${r.sec.id},'${r.lesson.id}')" style="background:${done?r.sec.bg:'var(--surface-2)'};border:.5px solid ${done?r.sec.text+'40':'var(--border)'};border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer"><div style="font-size:10px;font-weight:500;color:${r.sec.text};margin-bottom:3px">${r.sec.emoji} ${esc(r.sec.title)}</div><div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(r.lesson.title)}</div><div style="font-size:11px;color:#888;margin-top:2px">${r.lesson.dur} · ${done?'✓ Completed':'Not started'}</div></div>`;}).join('');
+    container.innerHTML=`<div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${results.length} result${results.length>1?'s':''} for "<b>${esc(STATE.searchQ)}</b>"</div>`+
+    results.slice(0,20).map(r=>{const done=lessonDone(r.lesson.id);return`<div onclick="STATE.tab='study';studyGo(${r.sec.id},'${r.lesson.id}')" style="background:${done?r.sec.bg:'var(--surface-2)'};border:.5px solid ${done?r.sec.text+'40':'var(--border)'};border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer"><div style="font-size:12px;font-weight:500;color:${r.sec.text};margin-bottom:3px">${r.sec.emoji} ${esc(r.sec.title)}</div><div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(r.lesson.title)}</div><div style="font-size:12px;color:var(--text-soft);margin-top:2px">${r.lesson.dur} · ${done?'✓ Completed':'Not started'}</div></div>`;}).join('');
   }
   const clearBtn=document.getElementById('search-clear');
   if(clearBtn)clearBtn.style.display=q.length>=2?'block':'none';
@@ -812,17 +812,17 @@ function renderSearch(){
       <input id="search-input" type="text" placeholder="Search topics, lessons, formulas..." value="${esc(STATE.searchQ||'')}"
         oninput="STATE.searchQ=this.value;updateSearchResults()" autofocus
         class="search-box"
-        style="width:100%;padding:12px 14px 12px 40px;border-radius:10px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box">
+        style="width:100%;padding:12px 14px 12px 40px;border-radius:12px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box">
       <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none">🔍</span>
-      <span id="search-clear" onclick="document.getElementById('search-input').value='';STATE.searchQ='';updateSearchResults()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;color:#aaa;line-height:1;display:${q.length>=2?'block':'none'}">×</span>
+      <span id="search-clear" onclick="document.getElementById('search-input').value='';STATE.searchQ='';updateSearchResults()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;color:var(--text-soft);line-height:1;display:${q.length>=2?'block':'none'}">×</span>
     </div>
     <div id="search-results" style="min-height:200px">${
       q.length<2
-        ?'<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-size:14px">Type at least 2 characters to search</div></div>'
+        ?'<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-size:14px">Type at least 2 characters to search</div></div>'
         :results.length===0
-          ?`<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">😕</div><div style="font-size:14px">No results for "<b>${esc(STATE.searchQ)}</b>"</div></div>`
-          :`<div style="font-size:12px;color:#888;margin-bottom:10px">${results.length} result${results.length>1?'s':''} for "<b>${esc(STATE.searchQ)}</b>"</div>`+
-            results.slice(0,20).map(r=>{const done=lessonDone(r.lesson.id);return`<div onclick="STATE.tab='study';studyGo(${r.sec.id},'${r.lesson.id}')" style="background:${done?r.sec.bg:'var(--surface-2)'};border:.5px solid ${done?r.sec.text+'40':'var(--border)'};border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer"><div style="font-size:10px;font-weight:500;color:${r.sec.text};margin-bottom:3px">${r.sec.emoji} ${esc(r.sec.title)}</div><div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(r.lesson.title)}</div><div style="font-size:11px;color:#888;margin-top:2px">${r.lesson.dur} · ${done?'✓ Completed':'Not started'}</div></div>`;}).join('')
+          ?`<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">😕</div><div style="font-size:14px">No results for "<b>${esc(STATE.searchQ)}</b>"</div></div>`
+          :`<div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${results.length} result${results.length>1?'s':''} for "<b>${esc(STATE.searchQ)}</b>"</div>`+
+            results.slice(0,20).map(r=>{const done=lessonDone(r.lesson.id);return`<div onclick="STATE.tab='study';studyGo(${r.sec.id},'${r.lesson.id}')" style="background:${done?r.sec.bg:'var(--surface-2)'};border:.5px solid ${done?r.sec.text+'40':'var(--border)'};border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer"><div style="font-size:12px;font-weight:500;color:${r.sec.text};margin-bottom:3px">${r.sec.emoji} ${esc(r.sec.title)}</div><div style="font-size:13px;font-weight:500;color:var(--ink)">${esc(r.lesson.title)}</div><div style="font-size:12px;color:var(--text-soft);margin-top:2px">${r.lesson.dur} · ${done?'✓ Completed':'Not started'}</div></div>`;}).join('')
     }</div>
     <div style="height:20px"></div>
   </div>`;
@@ -869,11 +869,11 @@ function dictCardHTML(e){
   return `<div style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:10px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
       <div style="font-size:15px;font-weight:600;color:var(--brand);line-height:1.35">
-        ${esc(e.en)}${e.abbr?` <span style="font-size:10px;font-weight:600;color:var(--brand-2);background:var(--brand-tint);padding:1px 6px;border-radius:6px;vertical-align:middle">${esc(e.abbr)}</span>`:''}
+        ${esc(e.en)}${e.abbr?` <span style="font-size:12px;font-weight:600;color:var(--brand-2);background:var(--brand-tint);padding:1px 6px;border-radius:8px;vertical-align:middle">${esc(e.abbr)}</span>`:''}
       </div>
       <div dir="rtl" style="font-size:15px;font-weight:600;color:var(--brand-2);text-align:right;line-height:1.5;flex-shrink:0">${esc(e.ar)}</div>
     </div>
-    ${e.cat?`<div style="font-size:10px;color:#888;margin-top:4px">${esc(e.cat)}</div>`:''}
+    ${e.cat?`<div style="font-size:12px;color:var(--text-soft);margin-top:4px">${esc(e.cat)}</div>`:''}
     ${e.enDef?`<div style="font-size:13px;color:#444;line-height:1.6;margin-top:8px">${esc(e.enDef)}</div>`:''}
     ${e.arDef?`<div dir="rtl" style="font-size:13px;color:#444;line-height:1.75;margin-top:6px;text-align:right">${esc(e.arDef)}</div>`:''}
   </div>`;
@@ -886,12 +886,12 @@ function updateDictResults(){
   const q = STATE.dictQ.trim();
   const results = dictFilter(all, q);
   if(!STATE.dictLoaded){
-    container.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">\u{1F4D6}</div><div style="font-size:14px">Loading dictionary…</div></div>';
+    container.innerHTML = '<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">\u{1F4D6}</div><div style="font-size:14px">Loading dictionary…</div></div>';
   }else if(results.length===0){
-    container.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">\u{1F615}</div><div style="font-size:14px">No terms found for "<b>${esc(STATE.dictQ)}</b>"</div><div style="font-size:13px;margin-top:4px" dir="rtl">لا توجد نتائج</div></div>`;
+    container.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">\u{1F615}</div><div style="font-size:14px">No terms found for "<b>${esc(STATE.dictQ)}</b>"</div><div style="font-size:13px;margin-top:4px" dir="rtl">لا توجد نتائج</div></div>`;
   }else{
     const count = q ? `${results.length} term${results.length>1?'s':''} for "<b>${esc(STATE.dictQ)}</b>"` : `${results.length} terms`;
-    container.innerHTML = `<div style="font-size:12px;color:#888;margin-bottom:10px">${count}</div>` + results.map(dictCardHTML).join('');
+    container.innerHTML = `<div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${count}</div>` + results.map(dictCardHTML).join('');
   }
   const clearBtn = document.getElementById('dict-clear');
   if(clearBtn) clearBtn.style.display = q.length>=1?'block':'none';
@@ -899,17 +899,17 @@ function updateDictResults(){
 function renderDictionary(){
   const q = (STATE.dictQ||'').trim();
   const initial = !STATE.dictLoaded
-    ? '<div style="text-align:center;padding:40px 20px;color:#aaa"><div style="font-size:36px;margin-bottom:10px">\u{1F4D6}</div><div style="font-size:14px">Loading dictionary…</div></div>'
-    : (()=>{ const r=dictFilter(STATE.dictData||[], q); return `<div style="font-size:12px;color:#888;margin-bottom:10px">${r.length} terms</div>`+r.map(dictCardHTML).join(''); })();
+    ? '<div style="text-align:center;padding:40px 20px;color:var(--text-soft)"><div style="font-size:36px;margin-bottom:10px">\u{1F4D6}</div><div style="font-size:14px">Loading dictionary…</div></div>'
+    : (()=>{ const r=dictFilter(STATE.dictData||[], q); return `<div style="font-size:12px;color:var(--text-soft);margin-bottom:10px">${r.length} terms</div>`+r.map(dictCardHTML).join(''); })();
   return `<div class="sh"><h2>Dictionary</h2><p>Accounting &amp; finance terms · English / العربية</p></div>
   ${renderSubNav(SUB_REFERENCE,'dictionary')}
   <div class="scroll-area pad" style="padding-top:12px">
     <div style="position:relative;margin-bottom:14px">
       <input id="dict-input" type="text" placeholder="Search a term…  ابحث عن مصطلح" value="${esc(STATE.dictQ||'')}"
         oninput="STATE.dictQ=this.value;updateDictResults()"
-        style="width:100%;padding:12px 14px 12px 40px;border-radius:10px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box">
+        style="width:100%;padding:12px 14px 12px 40px;border-radius:12px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box">
       <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none">\u{1F50D}</span>
-      <span id="dict-clear" onclick="document.getElementById('dict-input').value='';STATE.dictQ='';updateDictResults()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;color:#aaa;line-height:1;display:${q.length>=1?'block':'none'}">×</span>
+      <span id="dict-clear" onclick="document.getElementById('dict-input').value='';STATE.dictQ='';updateDictResults()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;color:var(--text-soft);line-height:1;display:${q.length>=1?'block':'none'}">×</span>
     </div>
     <div id="dict-results" style="min-height:200px">${initial}</div>
     <div style="height:20px"></div>
@@ -932,8 +932,8 @@ function renderTracker(){
       return`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:.5px solid ${sec.text}15">
         <span style="flex:1;font-size:13px;color:#333">${esc(l.title)}</span>
         <div style="display:flex;gap:6px;flex-shrink:0">
-          <button onclick="setTrackerValue('${l.id}','good')" style="padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid ${val==='good'?'var(--ok)':'var(--border-4)'};background:${val==='good'?'var(--ok-tint)':'transparent'};color:${val==='good'?'var(--ok-strong)':'#888'}">👍 Good</button>
-          <button onclick="setTrackerValue('${l.id}','bad')" style="padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid ${val==='bad'?'var(--err)':'var(--border-4)'};background:${val==='bad'?'var(--err-tint)':'transparent'};color:${val==='bad'?'var(--err-strong)':'#888'}">👎 Bad</button>
+          <button onclick="setTrackerValue('${l.id}','good')" style="padding:5px 12px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid ${val==='good'?'var(--ok)':'var(--border-4)'};background:${val==='good'?'var(--ok-tint)':'transparent'};color:${val==='good'?'var(--ok-strong)':'#888'}">👍 Good</button>
+          <button onclick="setTrackerValue('${l.id}','bad')" style="padding:5px 12px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid ${val==='bad'?'var(--err)':'var(--border-4)'};background:${val==='bad'?'var(--err-tint)':'transparent'};color:${val==='bad'?'var(--err-strong)':'#888'}">👎 Bad</button>
         </div>
       </div>`;
     }).join(''):'';
@@ -944,7 +944,7 @@ function renderTracker(){
         <span style="font-size:18px">${sec.emoji}</span>
         <div style="flex:1;min-width:0">
           <div class="ellipsis" style="font-size:13px;font-weight:500;color:${sec.strong}">${esc(sec.title)}</div>
-          <div style="font-size:11px;color:${sec.text};margin-top:2px">
+          <div style="font-size:12px;color:${sec.text};margin-top:2px">
             ${secGood>0?`👍 ${secGood} good `:''}${secBad>0?`👎 ${secBad} bad`:''}${secGood===0&&secBad===0?'Not rated yet':''}
           </div>
         </div>
@@ -956,24 +956,24 @@ function renderTracker(){
 
   return`${renderSubNav(SUB_PROGRESS,'tracker')}<div class="sh">
     <h2>Topic Tracker</h2>
-    <p style="font-size:12px;color:#888;margin-top:2px">Rate each topic to track your strengths and weaknesses</p>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:2px">Rate each topic to track your strengths and weaknesses</p>
   </div>
   <div style="display:flex;gap:10px;padding:12px 16px;border-bottom:.5px solid var(--border);flex-shrink:0">
-    <div style="flex:1;background:var(--ok-tint);border-radius:10px;padding:10px;text-align:center">
+    <div style="flex:1;background:var(--ok-tint);border-radius:12px;padding:10px;text-align:center">
       <div style="font-size:20px;font-weight:500;color:var(--ok-strong)">${goodCount}</div>
-      <div style="font-size:11px;color:var(--ok-strong-2)">👍 Good</div>
+      <div style="font-size:12px;color:var(--ok-strong-2)">👍 Good</div>
     </div>
-    <div style="flex:1;background:var(--err-tint);border-radius:10px;padding:10px;text-align:center">
+    <div style="flex:1;background:var(--err-tint);border-radius:12px;padding:10px;text-align:center">
       <div style="font-size:20px;font-weight:500;color:var(--err-strong)">${badCount}</div>
-      <div style="font-size:11px;color:var(--err-2)">👎 Need Work</div>
+      <div style="font-size:12px;color:var(--err-2)">👎 Need Work</div>
     </div>
-    <div style="flex:1;background:var(--surface-3);border-radius:10px;padding:10px;text-align:center">
+    <div style="flex:1;background:var(--surface-3);border-radius:12px;padding:10px;text-align:center">
       <div style="font-size:20px;font-weight:500;color:#555">${notRated}</div>
-      <div style="font-size:11px;color:#888">⬜ Not Rated</div>
+      <div style="font-size:12px;color:var(--text-soft)">⬜ Not Rated</div>
     </div>
   </div>
   <div class="scroll-area pad" style="padding-top:14px">
-    <div style="font-size:12px;color:#888;margin-bottom:12px">Tap a section to expand · Select Good or Bad for each topic</div>
+    <div style="font-size:12px;color:var(--text-soft);margin-bottom:12px">Tap a section to expand · Select Good or Bad for each topic</div>
     ${sectCards}
     <div style="height:20px"></div>
   </div>`;

@@ -84,9 +84,9 @@ window.onerror=function(msg,src,line,col,err){
       '<div style="padding:40px 22px;font-family:system-ui,-apple-system,sans-serif;text-align:center;color:#444">'
       +'<div style="font-size:42px;margin-bottom:14px">⚠️</div>'
       +'<div style="font-size:17px;font-weight:600;margin-bottom:6px">Couldn\'t start the app</div>'
-      +'<div style="font-size:14px;color:#888;margin-bottom:20px">Please check your connection and try again.</div>'
-      +'<button onclick="location.reload()" style="padding:11px 24px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">Reload</button>'
-      +'<div style="margin-top:14px"><button onclick="_repairAndReload()" style="padding:9px 18px;border:.5px solid #ccc;border-radius:10px;background:transparent;color:#666;font-size:13px;cursor:pointer;font-family:inherit">Still not working? Repair and reload</button></div>'
+      +'<div style="font-size:14px;color:var(--text-soft);margin-bottom:20px">Please check your connection and try again.</div>'
+      +'<button onclick="location.reload()" style="padding:11px 24px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">Reload</button>'
+      +'<div style="margin-top:14px"><button onclick="_repairAndReload()" style="padding:9px 18px;border:.5px solid #ccc;border-radius:12px;background:transparent;color:#666;font-size:13px;cursor:pointer;font-family:inherit">Still not working? Repair and reload</button></div>'
       +'</div>';
   }catch(_){}
   return true;
@@ -258,12 +258,12 @@ function renderDashboardLazy(){
   if(typeof renderDashboard==='function')return renderDashboard();
   if(STATE._dashBundleFailed){
     STATE._dashBundleFailed=false;
-    return '<div class="scroll-area"><div style="text-align:center;padding:60px 20px"><div style="font-size:34px;margin-bottom:10px">\u26A0\uFE0F</div><div style="font-size:14px;color:#555;margin-bottom:14px">Couldn\u2019t load the dashboard. Check your connection.</div><button onclick="render()" style="padding:10px 22px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Try again</button></div></div>';
+    return '<div class="scroll-area"><div style="text-align:center;padding:60px 20px"><div style="font-size:34px;margin-bottom:10px">\u26A0\uFE0F</div><div style="font-size:14px;color:#555;margin-bottom:14px">Couldn\u2019t load the dashboard. Check your connection.</div><button onclick="render()" style="padding:10px 22px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Try again</button></div></div>';
   }
   ensureDashboardBundle()
     .then(()=>{if(STATE.tab==='dashboard')render();})
     .catch(()=>{STATE._dashBundleFailed=true;if(STATE.tab==='dashboard')render();});
-  return '<div class="scroll-area"><div style="text-align:center;padding:60px 20px;color:#888;font-size:14px">Loading dashboard\u2026</div></div>';
+  return '<div class="scroll-area"><div style="text-align:center;padding:60px 20px;color:var(--text-soft);font-size:14px">Loading dashboard\u2026</div></div>';
 }
 
 const CLD_CLOUD='dvr6ygjhe';

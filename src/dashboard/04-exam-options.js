@@ -68,7 +68,7 @@ function renderExamOptions(d){
     +'<label class="dx-02">Which case studies?</label>'
     +'<select onchange="setExamCbqMode(this.value)" class="dx-05">'+opt('auto','App picks from the selected sections',d.cbqMode||'auto')+opt('choose','I will choose',d.cbqMode||'auto')+'</select>'
     +renderExamCbqChooser(d)
-    +'<div style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">Part 2 opens at 50% or more on the MCQs. Answers stay hidden until Part 2 is submitted or the exam closes. With more than 1 attempt, a student can see answers and then retake. The window must fit both parts, and students need to start early enough to finish both.</div>';
+    +'<div style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:6px">Part 2 opens at 50% or more on the MCQs. Answers stay hidden until Part 2 is submitted or the exam closes. With more than 1 attempt, a student can see answers and then retake. The window must fit both parts, and students need to start early enough to finish both.</div>';
   return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">'
     +'<div><label class="dx-02">Question source</label><select onchange="STATE.dashExamDraft.sourceFilter=this.value" class="dx-05">'+opt('all','All sources',src)+opt('app','App-written only',src)+opt('outside','Outside sources only',src)+'</select></div>'
     +'<div><label class="dx-02">Numerical % <span style="font-weight:400">(empty = any)</span></label><input type="number" min="0" max="100" value="'+esc(String(d.numericalPct==null?'':d.numericalPct))+'" oninput="STATE.dashExamDraft.numericalPct=this.value" class="dx-05" placeholder="e.g. 40"></div>'
@@ -96,8 +96,8 @@ function examCbqResultLine(exam,r,examId){
   if(!exam||!exam.includeCbq||!r.submitted)return '';
   const sum=examCbqSummary(exam,r);
   const done=!!(r.cbq&&r.cbq.submitted);
-  return '<div style="font-size:11px;color:var(--ink);margin-top:3px">'+(done?'CBQ '+Number(r.cbq.score)+'/'+Number(r.cbq.total)+' ('+Number(r.cbq.percentage)+'%) · Est. ':'')+esc(sum.label)
-    +(done?' <button onclick="openInstructorCbqReview(\''+examId+'\',\''+r._docId+'\')" style="margin-left:6px;padding:3px 8px;border-radius:6px;border:.5px solid var(--border-4);background:var(--brand-tint);color:var(--brand);font-size:10px;font-weight:600;cursor:pointer;font-family:inherit">Review CBQ</button>':'')+'</div>';
+  return '<div style="font-size:12px;color:var(--ink);margin-top:3px">'+(done?'CBQ '+Number(r.cbq.score)+'/'+Number(r.cbq.total)+' ('+Number(r.cbq.percentage)+'%) · Est. ':'')+esc(sum.label)
+    +(done?' <button onclick="openInstructorCbqReview(\''+examId+'\',\''+r._docId+'\')" style="margin-left:6px;padding:3px 8px;border-radius:8px;border:.5px solid var(--border-4);background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Review CBQ</button>':'')+'</div>';
 }
 function openInstructorCbqReview(examId,docId){
   const cache=STATE.dashExamResults[examId];

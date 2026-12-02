@@ -198,7 +198,7 @@ function _pvRenderLocked(slot, lessonId){
       '<div style="font-size:26px;margin-bottom:6px">🔒</div>' +
       '<div style="font-size:14px;font-weight:600;color:var(--ink)">Video lessons are for enrolled students</div>' +
       '<div dir="rtl" lang="ar" style="font-size:13px;color:#666;margin-top:4px;line-height:1.7">فيديوهات الشرح متاحة للمشتركين فقط — تواصل مع المدرّس للاشتراك</div>' +
-      '<a href="' + mail + '" style="display:inline-block;margin-top:10px;padding:9px 18px;border-radius:9px;background:var(--brand);color:#fff;font-size:13px;font-weight:500;text-decoration:none">Contact the instructor</a>' +
+      '<a href="' + mail + '" style="display:inline-block;margin-top:10px;padding:9px 18px;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:500;text-decoration:none">Contact the instructor</a>' +
     '</div>';
 }
 
@@ -212,7 +212,7 @@ function _pvRenderDeviceLimit(slot, lessonId){
       '<div style="font-size:14px;font-weight:600;color:var(--ink)">Your account is already active on ' + PAID_MAX_DEVICES + ' devices</div>' +
       '<div style="font-size:13px;color:#666;margin-top:4px;line-height:1.6">Videos play on up to ' + PAID_MAX_DEVICES + ' devices (for example one phone and one laptop). Contact the instructor to switch a device.</div>' +
       '<div dir="rtl" lang="ar" style="font-size:13px;color:#666;margin-top:6px;line-height:1.7">حسابك مفعّل بالفعل على جهازين — تواصل مع المدرّس لتغيير الجهاز</div>' +
-      '<a href="' + mail + '" style="display:inline-block;margin-top:10px;padding:9px 18px;border-radius:9px;background:var(--brand);color:#fff;font-size:13px;font-weight:500;text-decoration:none">Contact the instructor</a>' +
+      '<a href="' + mail + '" style="display:inline-block;margin-top:10px;padding:9px 18px;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:500;text-decoration:none">Contact the instructor</a>' +
     '</div>';
 }
 
@@ -223,7 +223,7 @@ function _pvRender(slot, lessonId, doc, withWatermark){
     const label = it.l ? String(it.l) : (items.length > 1 ? 'Part ' + (i+1) : 'Video lesson');
     return '<div id="pv-' + lessonId + '-' + i + '" class="vid-wrap" style="margin-top:14px;margin-bottom:4px">' +
       '<div class="formula-lbl" style="color:var(--brand-2);margin-bottom:8px">🎬 ' + esc(label) + '</div>' +
-      '<button type="button" onclick="paidVideoPlay(\'' + lessonId + '\',' + i + ')" style="position:relative;width:100%;padding-bottom:56.25%;height:0;border:0;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-3));cursor:pointer;overflow:hidden">' +
+      '<button type="button" onclick="paidVideoPlay(\'' + lessonId + '\',' + i + ')" style="position:relative;width:100%;padding-bottom:56.25%;height:0;border:0;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-3));cursor:pointer;overflow:hidden">' +
         '<span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:6px">' +
           '<span style="font-size:42px;line-height:1">▶</span><span style="font-size:13px;opacity:.9">Tap to play</span>' +
         '</span></button></div>';
@@ -241,7 +241,7 @@ function paidVideoPlay(lessonId, i){
   const it = slot._pvItems[i];
   if(!it) return;
   const wrap = document.createElement('div');
-  wrap.style.cssText = 'position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000';
+  wrap.style.cssText = 'position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000';
   const f = document.createElement('iframe');
   f.src = 'https://www.youtube-nocookie.com/embed/' + it.id + '?rel=0&modestbranding=1&playsinline=1';
   f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0';

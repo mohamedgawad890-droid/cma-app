@@ -273,7 +273,7 @@
 
   // ── list UI ──────────────────────────────────────────────────────────────
   function ahBtn(label,fn,id,solid){
-    return '<button onclick="'+fn+'(\''+id+'\')" style="padding:6px 11px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;border:.5px solid '+(solid?'var(--brand)':'var(--border-4)')+';background:'+(solid?'var(--brand)':'#fff')+';color:'+(solid?'#fff':'var(--brand)')+'">'+label+'</button>';
+    return '<button onclick="'+fn+'(\''+id+'\')" style="padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:.5px solid '+(solid?'var(--brand)':'var(--border-4)')+';background:'+(solid?'var(--brand)':'#fff')+';color:'+(solid?'#fff':'var(--brand)')+'">'+label+'</button>';
   }
   function ahWrap(heading,inner,tight){
     return '<div style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px;margin:'+(tight?'0 0 16px':'16px 0 0')+'"><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px">'+heading+'</div>'+inner+'</div>';
@@ -294,7 +294,7 @@
       +'<div style="display:flex;align-items:center;gap:10px">'
       +'<div style="background:'+bg+';color:'+col+';border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-width:46px;text-align:center">'+main+'%</div>'
       +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(it.rt?'\uD83D\uDD01 ':'')+esc(it.title||'Attempt')+'</div>'
-      +'<div style="font-size:11px;color:#888;margin-top:1px">'+esc(sub)+(when?' \u00B7 '+esc(when):'')+'</div></div></div>'
+      +'<div style="font-size:12px;color:var(--text-soft);margin-top:1px">'+esc(sub)+(when?' \u00B7 '+esc(when):'')+'</div></div></div>'
       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+btns+'</div></div>';
   }
   function ahSkeleton(){return '<div class="gs-skeleton-line medium"></div><div class="gs-skeleton-line long"></div>';}
@@ -305,7 +305,7 @@
       return ahWrap(heading,ahSkeleton(),tight);
     }
     var rows=AH.items.filter(function(x){return x.kind===kind;}).sort(ahNewest).slice(0,SHOW);
-    if(!rows.length)return ahWrap(heading,'<div style="font-size:12px;color:#888;line-height:1.6">Your finished attempts will appear here, with <b>Review</b> and <b>Retake</b>.</div>',tight);
+    if(!rows.length)return ahWrap(heading,'<div style="font-size:12px;color:var(--text-soft);line-height:1.6">Your finished attempts will appear here, with <b>Review</b> and <b>Retake</b>.</div>',tight);
     return ahWrap(heading,rows.map(ahRowHTML).join(''),tight);
   }
   function ahCbqRowHTML(it){
@@ -319,7 +319,7 @@
       +'<div style="display:flex;align-items:center;gap:10px">'
       +'<div style="background:'+bg+';color:'+col+';border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-width:46px;text-align:center">'+p+'%</div>'
       +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:var(--ink)">'+esc(it.title||'Case')+'</div>'
-      +'<div style="font-size:11px;color:#888;margin-top:1px">'+esc((it.score||0)+'/'+(it.total||0))+(when?' \u00B7 '+esc(when):'')+'</div></div></div>'
+      +'<div style="font-size:12px;color:var(--text-soft);margin-top:1px">'+esc((it.score||0)+'/'+(it.total||0))+(when?' \u00B7 '+esc(when):'')+'</div></div></div>'
       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+ahBtn('Review \u203A','ahCbqReview',id,true)+ahBtn('\uD83D\uDD01 Retake','ahCbqRetake',id,false)+'</div></div>';
   }
   function ahCbqSection(key){
@@ -611,7 +611,7 @@
       try{
         var me=STATE.mockExam;
         if(me&&me._ahDocId){
-          var b='<button onclick="ahReview(\''+esc(me._ahDocId)+'\')" style="width:100%;padding:13px;border-radius:10px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;margin-bottom:10px">\uD83D\uDCD6 Review MCQ Answers</button>';
+          var b='<button onclick="ahReview(\''+esc(me._ahDocId)+'\')" style="width:100%;padding:13px;border-radius:12px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;margin-bottom:10px">\uD83D\uDCD6 Review MCQ Answers</button>';
           var i=h.lastIndexOf('<div style="display:flex;gap:10px">');
           if(i>=0)h=h.slice(0,i)+b+h.slice(i);
         }

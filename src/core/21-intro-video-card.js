@@ -48,13 +48,13 @@ function _ivFind(k){
 function _ivSfx(v){ return v.k === 'intro' ? '' : '_' + v.k; }
 
 function _ivFullCard(v){
-  return '<div id="iv-card-' + v.k + '" style="background:var(--surface-3);border:.5px solid var(--border-4);border-radius:14px;padding:12px;margin-bottom:14px;position:relative">'
+  return '<div id="iv-card-' + v.k + '" style="background:var(--surface-3);border:.5px solid var(--border-4);border-radius:16px;padding:12px;margin-bottom:14px;position:relative">'
     + '<button aria-label="Hide video" onclick="ivDismiss(\'' + v.k + '\')" style="position:absolute;top:6px;right:10px;border:none;background:transparent;color:var(--ink);opacity:.6;font-size:20px;cursor:pointer;line-height:1;z-index:2">×</button>'
-    + '<div style="font-size:11px;color:#666;margin-bottom:2px">' + v.label + '</div>'
+    + '<div style="font-size:12px;color:#666;margin-bottom:2px">' + v.label + '</div>'
     + '<div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px;padding-right:22px">' + v.title + '</div>'
     + '<div dir="rtl" lang="ar" style="font-size:12px;color:#666;margin-bottom:10px;line-height:1.6">' + v.ar + '</div>'
     + '<div class="vid-wrap">'
-      + '<div id="iv-box-' + v.k + '" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#0C447C,#185FA5)">'
+      + '<div id="iv-box-' + v.k + '" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#0C447C,#185FA5)">'
         + '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">'
         + '<button aria-label="Play video" onclick="ivPlay(\'' + v.k + '\')" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;background:rgba(0,0,0,.28);cursor:pointer;display:flex;align-items:center;justify-content:center">'
           + '<span style="width:58px;height:58px;border-radius:50%;background:#fff;color:#0C447C;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.3)">▶</span>'

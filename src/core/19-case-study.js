@@ -77,7 +77,7 @@ function _csBlock(b){
     case 'steps': return '<ol style="margin:8px 0 8px 20px;padding:0;font-size:14px;line-height:1.65;color:#444">'+(b.items||[]).map(function(x){return '<li style="margin-bottom:6px">'+HT(x)+'</li>';}).join('')+'</ol>';
     case 'tbl': {
       const rows = b.r || [];
-      return (b.cap?'<div style="font-size:12px;color:#888;margin:10px 0 -6px">'+esc(b.cap)+'</div>':'')+
+      return (b.cap?'<div style="font-size:12px;color:var(--text-soft);margin:10px 0 -6px">'+esc(b.cap)+'</div>':'')+
         '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+(b.h||[]).map(function(h){return '<th style="background:var(--brand-tint);color:var(--brand);font-size:13px">'+HT(h)+'</th>';}).join('')+'</tr></thead><tbody>'+
         rows.map(function(row,ri){
           const last = b.total && ri===rows.length-1;
@@ -119,18 +119,18 @@ function renderCaseList(head){
   const co = _cs.idx.company || {};
   const secs = (_cs.idx.sections||[]).map(function(sec){
     const m = _csSecMeta(sec.id);
-    return '<div style="margin-bottom:18px"><div style="font-size:13px;font-weight:600;color:'+(m.text||'var(--brand)')+';margin-bottom:8px">'+(m.emoji||'')+' '+esc(sec.title)+' <span style="font-weight:400;color:#999">· '+(sec.units||[]).length+' units</span></div>'+
+    return '<div style="margin-bottom:18px"><div style="font-size:13px;font-weight:600;color:'+(m.text||'var(--brand)')+';margin-bottom:8px">'+(m.emoji||'')+' '+esc(sec.title)+' <span style="font-weight:400;color:var(--text-soft)">· '+(sec.units||[]).length+' units</span></div>'+
       (sec.units||[]).map(function(u,i){
         return '<button onclick="caseOpen(\''+esc(u.id)+'\')" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit">'+
-          '<span style="font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-tint);border-radius:6px;padding:3px 7px;flex-shrink:0">'+esc(u.id)+'</span>'+
+          '<span style="font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-tint);border-radius:8px;padding:3px 7px;flex-shrink:0">'+esc(u.id)+'</span>'+
           '<span style="flex:1;font-size:14px;color:var(--ink)">'+esc(u.title)+'</span>'+
-          (done[u.id]?'<span style="color:var(--ok);font-size:14px">✓</span>':'<span style="color:#bbb">›</span>')+'</button>';
+          (done[u.id]?'<span style="color:var(--ok);font-size:14px">✓</span>':'<span style="color:var(--text-soft)">›</span>')+'</button>';
       }).join('')+'</div>';
   }).join('');
   return head(co.name||'Delta Oak Furniture Co.')+
     '<div class="scroll-area pad" style="padding-top:14px">'+
     '<div class="card" style="font-size:13px;line-height:1.6;color:#555">'+HT(co.blurb||'')+'</div>'+
-    '<div style="font-size:12px;color:#888;margin:0 2px 14px">Teaching order: Cost → Budget → Variance. Try each task first, then tap <b>Show solution</b>.</div>'+
+    '<div style="font-size:12px;color:var(--text-soft);margin:0 2px 14px">Teaching order: Cost → Budget → Variance. Try each task first, then tap <b>Show solution</b>.</div>'+
     secs+(isInstructor()?_csUploadPanel():'')+'<div style="height:24px"></div></div>';
 }
 
@@ -154,7 +154,7 @@ function renderCaseUnit(){
     : '<button onclick="caseToggle(\''+esc(id)+'\')" style="width:100%;margin-top:12px;padding:13px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Show solution</button>';
   const tk = u.takeaway || {};
   const navBtn = function(x,label,arrow){
-    return x?'<button onclick="caseOpen(\''+esc(x.id)+'\')" style="flex:1;padding:11px 8px;border-radius:10px;border:.5px solid var(--border-4);background:var(--surface-3);color:#555;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">'+arrow(label,x.id)+'</button>':'<span style="flex:1"></span>';
+    return x?'<button onclick="caseOpen(\''+esc(x.id)+'\')" style="flex:1;padding:11px 8px;border-radius:12px;border:.5px solid var(--border-4);background:var(--surface-3);color:#555;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">'+arrow(label,x.id)+'</button>':'<span style="flex:1"></span>';
   };
   return '<div class="sh">'+back+'<h2 style="margin-top:6px">'+esc(u.title||'')+'</h2><p>'+(m.emoji||'')+' '+esc(m.title||'')+' · Unit '+esc(u.id)+' · IMA '+esc(u.ref||'')+'</p></div>'+
     '<div class="scroll-area pad" style="padding-top:14px">'+
@@ -164,7 +164,7 @@ function renderCaseUnit(){
     sol+
     (shown?'<div class="card" style="background:var(--brand-tint);border-color:transparent;margin-top:12px"><div style="font-size:12px;font-weight:600;color:var(--brand);margin-bottom:6px">KEY TAKEAWAY</div><div style="font-size:14px;line-height:1.6;color:var(--ink)">'+HT(tk.en||'')+'</div><div dir="rtl" lang="ar" style="font-size:15px;line-height:1.9;color:var(--ink);margin-top:8px;text-align:right">'+esc(tk.ar||'')+'</div></div>':'')+
     '<div style="display:flex;gap:8px;margin:14px 0 8px">'+
-      '<button onclick="studyGo('+Number(u.sec)+',\''+esc(u.lesson||u.id)+'\')" style="flex:1;padding:11px 8px;border-radius:10px;border:.5px solid var(--brand);background:#fff;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">📚 Open lesson '+esc(u.lesson||u.id)+'</button></div>'+
+      '<button onclick="studyGo('+Number(u.sec)+',\''+esc(u.lesson||u.id)+'\')" style="flex:1;padding:11px 8px;border-radius:12px;border:.5px solid var(--brand);background:#fff;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">📚 Open lesson '+esc(u.lesson||u.id)+'</button></div>'+
     '<div style="display:flex;gap:8px;margin-bottom:24px">'+
       navBtn(prev,'',function(l,i){return '‹ '+i;})+navBtn(next,'',function(l,i){return i+' ›';})+'</div>'+
     '</div>';
@@ -185,9 +185,9 @@ function caseToggle(id){
 // ── Instructor: upload the content file into Firestore ─────────────────────────
 function _csUploadPanel(){
   return '<div class="card" style="margin-top:6px"><div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px">🛠️ Instructor: content upload</div>'+
-    '<div style="font-size:12px;color:#888;line-height:1.5;margin-bottom:10px">Choose <b>case-study-content.json</b> to publish or replace the case study for your groups. Students read it from Firestore; the file itself is never stored in the public repo.</div>'+
+    '<div style="font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:10px">Choose <b>case-study-content.json</b> to publish or replace the case study for your groups. Students read it from Firestore; the file itself is never stored in the public repo.</div>'+
     '<input id="cs-file" type="file" accept=".json,application/json" style="font-size:13px;margin-bottom:10px;max-width:100%">'+
-    '<button onclick="caseUpload()" '+(_cs.uploading?'disabled ':'')+'style="width:100%;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;'+(_cs.uploading?'opacity:.6':'')+'">'+(_cs.uploading?'Uploading…':'Upload content file')+'</button></div>';
+    '<button onclick="caseUpload()" '+(_cs.uploading?'disabled ':'')+'style="width:100%;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;'+(_cs.uploading?'opacity:.6':'')+'">'+(_cs.uploading?'Uploading…':'Upload content file')+'</button></div>';
 }
 
 async function caseUpload(){

@@ -287,7 +287,7 @@ function renderExamCbqCase(c,answers,review){
     const a=mine[q.id];
     let body='',title=q.text;
     if(q.type==='calc'){
-      body='<div class="calc-wrap"><span class="calc-prefix">'+(q.pre===undefined?'$':q.pre||'$')+'</span><input type="number" inputmode="decimal" step="any" placeholder="0" class="calc-input'+cls(examCbqGradeOne(q,a))+'" value="'+esc(a==null?'':String(a))+'" oninput="examCbqCalc('+qi+',this.value)"'+dis+'><span style="font-size:14px;color:#888">'+(q.suf||'')+'</span></div>'
+      body='<div class="calc-wrap"><span class="calc-prefix">'+(q.pre===undefined?'$':q.pre||'$')+'</span><input type="number" inputmode="decimal" step="any" placeholder="0" class="calc-input'+cls(examCbqGradeOne(q,a))+'" value="'+esc(a==null?'':String(a))+'" oninput="examCbqCalc('+qi+',this.value)"'+dis+'><span style="font-size:14px;color:var(--text-soft)">'+(q.suf||'')+'</span></div>'
         +(review?'<div style="font-size:12px;margin-top:6px">Correct answer: <b>'+esc(String(q.exact))+'</b></div>':'');
     }else if(q.type==='select'){
       body='<div class="select-opts">'+q.opts.map((o,i)=>{
@@ -316,7 +316,7 @@ function renderExamCbqCase(c,answers,review){
     const ok=review&&examCbqGradeOne(q,a);
     const fb=review?'<div class="q-fb show '+(ok?'ok':'no')+'">'+(ok?'✅ Correct! ':'❌ Incorrect. ')+(q.fb||'')+'</div>':'';
     return '<div class="q-block"><div class="q-header"><div class="q-num">'+(qi+1)+'</div><div style="flex:1"><div style="margin-bottom:5px"><span class="q-type-badge">'+types[q.type]+'</span></div><div class="q-text">'+title+'</div>'
-      +(q.hint&&review?'<div style="font-size:12px;color:#888;margin-top:4px;font-style:italic">\u{1F4A1} '+q.hint+'</div>':'')
+      +(q.hint&&review?'<div style="font-size:12px;color:var(--text-soft);margin-top:4px;font-style:italic">\u{1F4A1} '+q.hint+'</div>':'')
       +'</div></div><div class="q-body">'+body+fb+'</div></div>';
   }).join('');
   const exhibit=c.exhibit?'<div class="exhibit-wrap" style="overflow-x:auto"><table class="exhibit-tbl"><tr>'+c.exhibit.headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+c.exhibit.rows.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i>0?'num':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</table></div>':'';
@@ -324,7 +324,7 @@ function renderExamCbqCase(c,answers,review){
 }
 function renderExamCbqRunner(){
   const s=STATE.examSession,p=s.part2,c=p.cases[p.idx],review=p.review;
-  const tabs=p.cases.map((_,i)=>'<button onclick="examCbqGoCase('+i+')" style="padding:7px 14px;border-radius:14px;border:1px solid '+(i===p.idx?'var(--brand)':'var(--border-4)')+';background:'+(i===p.idx?'var(--brand)':'var(--surface)')+';color:'+(i===p.idx?'#fff':'var(--ink)')+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Case '+(i+1)+'</button>').join('');
+  const tabs=p.cases.map((_,i)=>'<button onclick="examCbqGoCase('+i+')" style="padding:7px 14px;border-radius:16px;border:1px solid '+(i===p.idx?'var(--brand)':'var(--border-4)')+';background:'+(i===p.idx?'var(--brand)':'var(--surface)')+';color:'+(i===p.idx?'#fff':'var(--ink)')+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Case '+(i+1)+'</button>').join('');
   const last=p.idx>=p.cases.length-1;
   const mainBtn=!last
     ?'<button class="btn" onclick="examCbqGoCase('+(p.idx+1)+')" style="flex:1;background:var(--brand);color:#fff">Next case ›</button>'
@@ -332,7 +332,7 @@ function renderExamCbqRunner(){
             :'<button class="btn" onclick="submitExamCbq(false)" style="flex:1;background:var(--ok-strong-2);color:#fff">Submit Part 2</button>');
   return '<div style="display:flex;flex-direction:column;height:100%">'
     +'<div style="background:var(--surface-3);border-bottom:.5px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0">'
-    +'<div style="flex:1;min-width:0"><div style="font-size:11px;color:#888;text-transform:uppercase">'+esc(s.exam.title)+'</div><div style="font-size:13px;font-weight:600;color:var(--ink)">'+(review?(s.reviewStudent?esc(s.reviewStudent.name||'Student')+' · ':'')+'Part 2 review':'Part 2 · Case Studies')+'</div></div>'
+    +'<div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--text-soft);text-transform:uppercase">'+esc(s.exam.title)+'</div><div style="font-size:13px;font-weight:600;color:var(--ink)">'+(review?(s.reviewStudent?esc(s.reviewStudent.name||'Student')+' · ':'')+'Part 2 review':'Part 2 · Case Studies')+'</div></div>'
     +(review?'<button onclick="exitExam()" style="padding:6px 12px;border-radius:8px;border:.5px solid var(--border-4);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Close</button>'
             :'<div id="exam-cbq-timer" style="background:var(--surface);border:.5px solid var(--border-4);border-radius:8px;padding:6px 10px;font-family:\'Courier New\',monospace;font-size:14px;font-weight:700">'+_examCbqClock(Date.parse(p.deadlineAt)-Date.now())+'</div>')
     +'</div>'
@@ -348,7 +348,7 @@ function renderExamCbqStatus(){
   const mcq=s.mcq||s.results;
   const cbq=s.part2&&s.part2.submitted?s.part2.result:null;
   const sum=examCbqSummary(s.exam,{score:mcq.score,total:mcq.total,cbq});
-  const row=(l,v)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:.5px solid var(--border)"><span style="color:#888">'+l+'</span><span style="font-weight:600;color:var(--ink);text-align:right">'+v+'</span></div>';
+  const row=(l,v)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--text-soft)">'+l+'</span><span style="font-weight:600;color:var(--ink);text-align:right">'+v+'</span></div>';
   const locked=examAnswersLocked(s.exam,{score:mcq.score,total:mcq.total,cbq});
   let head,note,buttons='<button class="btn btn-outline" onclick="exitExam()">Back to Home</button>';
   if(sum.state==='done'){
@@ -367,14 +367,14 @@ function renderExamCbqStatus(){
   if(!locked)buttons+='<button class="btn" onclick="openExamReview(\''+s.examId+'\')" style="background:var(--brand);color:#fff">Review MCQ answers</button>';
   if(cbq)buttons+='<button class="btn" onclick="openExamCbqReview(\''+s.examId+'\')" style="background:var(--brand);color:#fff">Review case studies</button>';
   return '<div class="scroll-area" style="padding:36px 16px 20px;text-align:center">'
-    +'<div style="font-size:12px;color:#888">'+esc(s.exam.title)+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft)">'+esc(s.exam.title)+'</div>'
     +'<div style="font-size:20px;font-weight:600;margin:8px 0 16px;color:var(--ink)">'+head+'</div>'
     +'<div class="card" style="text-align:left;margin-bottom:14px">'
     +row('Part 1 (MCQ)',mcq.score+'/'+mcq.total+' · '+mcq.percentage+'%')
     +(cbq?row('Part 2 (CBQ)',cbq.score+'/'+cbq.total+' · '+cbq.percentage+'%'):'')
     +(sum.points!=null?row('Estimated score',sum.points+' / 500'):'')
     +'</div>'
-    +'<div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:16px">'+note+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft);line-height:1.6;margin-bottom:16px">'+note+'</div>'
     +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+buttons+'</div>'
     +'</div>';
 }

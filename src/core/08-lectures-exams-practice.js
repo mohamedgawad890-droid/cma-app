@@ -28,14 +28,14 @@ function showFeedbackModal(p,groupCode){
     '<div style="background:#fff;border-radius:18px;width:100%;max-width:400px;padding:22px 20px;box-shadow:0 24px 64px rgba(0,0,0,.25)">'+
       '<div style="font-size:32px;text-align:center;margin-bottom:6px">\u2B50</div>'+
       '<div style="font-size:17px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;margin-bottom:4px">Rate this lecture</div>'+
-      '<div style="font-size:12px;color:#888;text-align:center;margin-bottom:14px">'+esc(p.title||'Lecture')+' \u00B7 '+esc(groupCode)+'</div>'+
+      '<div style="font-size:12px;color:var(--text-soft);text-align:center;margin-bottom:14px">'+esc(p.title||'Lecture')+' \u00B7 '+esc(groupCode)+'</div>'+
       '<div id="fb-stars" style="display:flex;justify-content:center;gap:8px;margin-bottom:16px">'+
         [1,2,3,4,5].map(i=>'<button type="button" data-star="'+i+'" style="background:none;border:none;cursor:pointer;padding:4px;font-size:34px;color:var(--border);line-height:1;font-family:inherit">\u2605</button>').join('')+
       '</div>'+
-      '<textarea id="fb-comment" placeholder="Optional comment (max 500 chars)\u2026" maxlength="500" style="width:100%;padding:10px 12px;border-radius:10px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box;resize:vertical;min-height:70px;margin-bottom:12px"></textarea>'+
+      '<textarea id="fb-comment" placeholder="Optional comment (max 500 chars)\u2026" maxlength="500" style="width:100%;padding:10px 12px;border-radius:12px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:var(--surface);color:var(--ink);box-sizing:border-box;resize:vertical;min-height:70px;margin-bottom:12px"></textarea>'+
       '<div style="display:flex;gap:8px">'+
-        '<button id="fb-cancel" style="flex:1;padding:11px;border-radius:10px;border:.5px solid var(--border-4);background:#fff;color:#555;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">Later</button>'+
-        '<button id="fb-submit" disabled style="flex:2;padding:11px;border-radius:10px;border:none;background:rgba(12,68,124,.35);color:#fff;font-size:14px;font-weight:600;cursor:not-allowed;font-family:inherit">Submit</button>'+
+        '<button id="fb-cancel" style="flex:1;padding:11px;border-radius:12px;border:.5px solid var(--border-4);background:#fff;color:#555;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">Later</button>'+
+        '<button id="fb-submit" disabled style="flex:2;padding:11px;border-radius:12px;border:none;background:rgba(12,68,124,.35);color:#fff;font-size:14px;font-weight:600;cursor:not-allowed;font-family:inherit">Submit</button>'+
       '</div>'+
     '</div>';
   document.body.appendChild(ov);
@@ -1169,12 +1169,12 @@ function renderExamsStrip(){
     }else if(st==='scheduled'){
       banner={bg:'linear-gradient(135deg,#7A5A00,#B57E00)',label:'\u23F3 SCHEDULED'};
       body='Opens '+fmtCountdown(ex.opensAt)+' \u00B7 '+fmtDT(ex.opensAt);
-      btn='<span style="font-size:11px;color:rgba(255,255,255,.75)">'+ex.count+' Qs \u00B7 '+ex.durationMinutes+' min</span>';
+      btn='<span style="font-size:12px;color:rgba(255,255,255,.75)">'+ex.count+' Qs \u00B7 '+ex.durationMinutes+' min</span>';
     }else{
       return '';
     }
     return '<div style="background:'+banner.bg+';border-radius:12px;padding:14px 16px;color:#fff;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.08)">'
-      +'<div style="font-size:10px;font-weight:700;letter-spacing:.6px;opacity:.9;margin-bottom:4px">'+banner.label+'</div>'
+      +'<div style="font-size:12px;font-weight:700;letter-spacing:.6px;opacity:.9;margin-bottom:4px">'+banner.label+'</div>'
       +'<div style="font-size:15px;font-weight:600;line-height:1.3;margin-bottom:4px">'+esc(ex.title)+'</div>'
       +'<div style="font-size:12px;opacity:.9;margin-bottom:10px">'+body+'</div>'
       +'<div>'+btn+'</div>'
@@ -1200,7 +1200,7 @@ function renderExam(){
 function renderExamRunner(){
   const sess=STATE.examSession;
   const q=sess.questions[sess.currentIdx];
-  if(!q)return '<div style="padding:30px;text-align:center;color:#888">No question.</div>';
+  if(!q)return '<div style="padding:30px;text-align:center;color:var(--text-soft)">No question.</div>';
   const total=sess.questions.length;
   const picked=sess.answers[sess.currentIdx];
   const isFlagged=!!(sess.flagged&&sess.flagged[sess.currentIdx]);   // Batch 11
@@ -1227,33 +1227,33 @@ function renderExamRunner(){
      +'<div onclick="event.stopPropagation()" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:16px;max-height:75vh;overflow-y:auto">'
      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
      +'<div style="font-size:14px;font-weight:600">Questions ('+answeredCount+'/'+total+')</div>'
-     +'<button onclick="examNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888">\u00D7</button>'
+     +'<button onclick="examNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-soft)">\u00D7</button>'
      +'</div>'
      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px">'
      +sess.questions.map((_,i)=>{
         const ans=sess.answers[i]!==undefined;
         const cur=i===sess.currentIdx;
         const flag=!!(sess.flagged&&sess.flagged[i]);   // Batch 11: mark-for-review overlay
-        return '<button onclick="examGoTo('+i+')" style="position:relative;padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':(flag?'1.5px solid #D2691E':'.5px solid var(--border-4)'))+';background:'+(ans?'var(--ok-tint)':'#fff')+';color:'+(ans?'var(--ok-strong)':'#666')+';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+(flag?'<span style="position:absolute;top:-5px;right:-4px;font-size:11px">\u{1F6A9}</span>':'')+(i+1)+'</button>';
+        return '<button onclick="examGoTo('+i+')" style="position:relative;padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':(flag?'1.5px solid #D2691E':'.5px solid var(--border-4)'))+';background:'+(ans?'var(--ok-tint)':'#fff')+';color:'+(ans?'var(--ok-strong)':'#666')+';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+(flag?'<span style="position:absolute;top:-5px;right:-4px;font-size:12px">\u{1F6A9}</span>':'')+(i+1)+'</button>';
       }).join('')
      +'</div>'
-     +'<button onclick="examNavToggle();submitExam(false)" style="margin-top:14px;width:100%;padding:12px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Submit Exam</button>'
+     +'<button onclick="examNavToggle();submitExam(false)" style="margin-top:14px;width:100%;padding:12px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Submit Exam</button>'
      +'</div></div>'
     :'';
 
   const prevBtn=sess.currentIdx>0
-    ?'<button onclick="examGoTo('+(sess.currentIdx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:10px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
+    ?'<button onclick="examGoTo('+(sess.currentIdx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:12px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
     :'<div style="flex:0 0 auto;width:1px"></div>';
   const isLast=sess.currentIdx>=total-1;
   const nextBtn=isLast
-    ?'<button onclick="submitExam(false)" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--ok-strong-2);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Submit Exam \u2B07</button>'
-    :'<button onclick="examGoTo('+(sess.currentIdx+1)+')" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
+    ?'<button onclick="submitExam(false)" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--ok-strong-2);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Submit Exam \u2B07</button>'
+    :'<button onclick="examGoTo('+(sess.currentIdx+1)+')" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
   const barW=Math.round((sess.currentIdx+1)/total*100);
 
   return '<div id="exam-runner" style="display:flex;flex-direction:column;height:100%">'
     +'<div style="background:#fff;border-bottom:.5px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0">'
     +'<div style="flex:1;min-width:0">'
-    +'<div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.4px">'+esc(sess.exam.title)+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.4px">'+esc(sess.exam.title)+'</div>'
     +'<div style="font-size:13px;font-weight:600;color:var(--ink)">Question '+(sess.currentIdx+1)+' of '+total+' \u00B7 <span style="color:var(--ok-strong-2)">'+answeredCount+' answered</span></div>'
     +'</div>'
     +'<button onclick="examToggleFlag('+sess.currentIdx+')" title="Mark for review" style="padding:6px 10px;border-radius:8px;border:.5px solid '+(isFlagged?'#D2691E':'var(--border-4)')+';background:'+(isFlagged?'#FDF0E6':'var(--surface)')+';font-size:14px;cursor:pointer;font-family:inherit">'+(isFlagged?'\u{1F6A9}':'\u{1F3F3}\uFE0F')+'</button>'
@@ -1291,9 +1291,9 @@ function renderExamResult(){
   const label=r.percentage>=80?'Excellent!':r.percentage>=60?'Good work!':'Keep studying!';
   // Batch 11: explicit pass/fail line, independent of the tiered emoji/label above.
   const passed=r.passed!=null?r.passed:(r.percentage>=EXAM_PASS_THRESHOLD);
-  const passBadge='<div style="display:inline-block;margin-top:6px;padding:5px 14px;border-radius:14px;font-size:12px;font-weight:700;background:'+(passed?'var(--ok-tint-2)':'var(--err-tint)')+';color:'+(passed?'var(--ok-2)':'var(--err-2)')+'">'+(passed?'\u2705 Passed':'\u274C Not Passed \u2014 need '+EXAM_PASS_THRESHOLD+'%')+'</div>';
+  const passBadge='<div style="display:inline-block;margin-top:6px;padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700;background:'+(passed?'var(--ok-tint-2)':'var(--err-tint)')+';color:'+(passed?'var(--ok-2)':'var(--err-2)')+'">'+(passed?'\u2705 Passed':'\u274C Not Passed \u2014 need '+EXAM_PASS_THRESHOLD+'%')+'</div>';
   // Batch 11: time / average / unanswered / section breakdown / weakest unit.
-  const statRow=(label,val)=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid var(--border)"><span style="color:#888">'+label+'</span><span style="font-weight:600;color:var(--ink)">'+val+'</span></div>';
+  const statRow=(label,val)=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--text-soft)">'+label+'</span><span style="font-weight:600;color:var(--ink)">'+val+'</span></div>';
   let statsHTML=''
     +statRow('Time taken',_fmtDuration(r.timeMs))
     +statRow('Avg. per question',_fmtDuration(r.avgMsPerQ))
@@ -1317,7 +1317,7 @@ function renderExamResult(){
   return '<div class="scroll-area" style="padding:36px 16px 20px;text-align:center">'
     +'<div style="font-size:56px">'+emoji+'</div>'
     +'<div style="font-size:20px;font-weight:500;margin-top:8px">'+label+'</div>'
-    +'<div style="font-size:12px;color:#aaa;margin:4px 0 4px">'+esc(sess.exam.title)+(r.autoSubmitted?' \u00B7 auto-submitted at deadline':'')+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft);margin:4px 0 4px">'+esc(sess.exam.title)+(r.autoSubmitted?' \u00B7 auto-submitted at deadline':'')+'</div>'
     +passBadge
     +'<div style="font-size:52px;font-weight:500;color:'+(r.percentage>=60?'var(--ok-strong-2)':'var(--err)')+';margin:10px 0 2px">'+r.percentage+'%</div>'
     +'<div style="font-size:15px;color:#666;margin-bottom:20px">'+r.score+' out of '+r.total+' correct</div>'
@@ -1490,14 +1490,14 @@ function renderExamReview(){
     explanationText=q.e||'';
   }
   const explanation=explanationText
-    ?'<div style="margin-top:14px;padding:13px 14px;border-radius:10px;background:var(--surface);border:.5px solid var(--border)">'
-     +'<div style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Explanation</div>'
+    ?'<div style="margin-top:14px;padding:13px 14px;border-radius:12px;background:var(--surface);border:.5px solid var(--border)">'
+     +'<div style="font-size:12px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Explanation</div>'
      +'<div style="font-size:13px;color:#333;line-height:1.6">'+expInner(q,(!correct&&!skipped)?picked:q.a)+'</div>'
      +'</div>'
     :'';
 
   const attribution=q._ltitle
-    ?'<div style="font-size:11px;color:#888;margin-top:10px;font-style:italic">From: '+esc(q._ltitle)+'</div>'
+    ?'<div style="font-size:12px;color:var(--text-soft);margin-top:10px;font-style:italic">From: '+esc(q._ltitle)+'</div>'
     :'';
 
   const navGrid=sess.navOpen
@@ -1505,7 +1505,7 @@ function renderExamReview(){
      +'<div onclick="event.stopPropagation()" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:16px;max-height:75vh;overflow-y:auto">'
      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
      +'<div style="font-size:14px;font-weight:600">Review Questions</div>'
-     +'<button onclick="examReviewNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#888">\u00D7</button>'
+     +'<button onclick="examReviewNavToggle()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-soft)">\u00D7</button>'
      +'</div>'
      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px">'
      +sess.questions.map((q2,i)=>{
@@ -1518,7 +1518,7 @@ function renderExamReview(){
         return '<button onclick="examReviewGoTo('+i+')" style="padding:9px 0;border-radius:8px;border:'+(cur?'2px solid var(--brand)':'.5px solid var(--border-4)')+';background:'+bg+';color:'+col+';font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+(i+1)+'</button>';
       }).join('')
      +'</div>'
-     +'<div style="display:flex;gap:10px;margin-top:14px;font-size:11px;color:#888">'
+     +'<div style="display:flex;gap:10px;margin-top:14px;font-size:12px;color:var(--text-soft)">'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--ok-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Correct</div>'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--err-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Wrong</div>'
      +'<div><span style="display:inline-block;width:10px;height:10px;background:var(--accent-purple-tint);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Skipped</div>'
@@ -1527,24 +1527,24 @@ function renderExamReview(){
     :'';
 
   const prevBtn=idx>0
-    ?'<button onclick="examReviewGoTo('+(idx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:10px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
+    ?'<button onclick="examReviewGoTo('+(idx-1)+')" style="flex:0 0 auto;padding:11px 16px;border-radius:12px;border:.5px solid var(--border-4);background:#fff;color:#333;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit">\u2039 Prev</button>'
     :'<div style="flex:0 0 auto;width:1px"></div>';
   const isLast=idx>=total-1;
   const nextBtn=isLast
-    ?'<button onclick="exitExam()" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Done \u2713</button>'
-    :'<button onclick="examReviewGoTo('+(idx+1)+')" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
+    ?'<button onclick="exitExam()" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Done \u2713</button>'
+    :'<button onclick="examReviewGoTo('+(idx+1)+')" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Next \u203A</button>';
   const barW=Math.round((idx+1)/total*100);
 
   const r=sess.results||{};
   const scoreBadge=r.score!=null
-    ?'<div style="background:'+((r.percentage||0)>=60?'var(--ok-tint)':'var(--err-tint)')+';color:'+((r.percentage||0)>=60?'var(--ok-strong)':'var(--err-2)')+';border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;font-family:\'Courier New\',monospace">'+r.score+'/'+r.total+' \u00B7 '+(r.percentage||0)+'%</div>'
+    ?'<div style="background:'+((r.percentage||0)>=60?'var(--ok-tint)':'var(--err-tint)')+';color:'+((r.percentage||0)>=60?'var(--ok-strong)':'var(--err-2)')+';border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;font-family:\'Courier New\',monospace">'+r.score+'/'+r.total+' \u00B7 '+(r.percentage||0)+'%</div>'
     :'';
 
   return '<div style="display:flex;flex-direction:column;height:100%">'
     +'<div style="background:#fff;border-bottom:.5px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0">'
     +'<button onclick="exitExam()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--brand);padding:0 6px" title="Back">\u2039</button>'
     +'<div style="flex:1;min-width:0">'
-    +'<div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.4px">'+(sess.reviewStudent?'\u{1F464} '+esc(sess.reviewStudent.name||'Student')+' \u00B7 ':'Review \u00B7 ')+esc(sess.exam.title)+'</div>'
+    +'<div style="font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.4px">'+(sess.reviewStudent?'\u{1F464} '+esc(sess.reviewStudent.name||'Student')+' \u00B7 ':'Review \u00B7 ')+esc(sess.exam.title)+'</div>'
     +'<div style="font-size:13px;font-weight:600;color:var(--ink)">Q'+(idx+1)+' of '+total+' \u00B7 <span style="color:var(--ok-strong-2)">'+correctCount+' correct</span></div>'
     +'</div>'
     +scoreBadge
@@ -1651,18 +1651,18 @@ function renderPracticeUnitPicker(d,sectionId){
   const chips=sec.lessons.map((l,idx)=>{
     const on=selected.has(String(l.id));
     const badge=l.outOfScope==='part2'?' \u26A0\uFE0F Part 2':(l.outOfScope?' \u26A0\uFE0F \u2192 Sec.3':'');
-    return `<button type="button" onclick="togglePracticeUnit(${secId},'${l.id}')" style="padding:6px 10px;border-radius:14px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':(l.outOfScope?'#fff7ed':'#fff')};color:${on?'#fff':(l.outOfScope?'#b45309':'#555')};font-size:11px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">U${idx+1}: ${esc(l.title.length>28?l.title.slice(0,26)+'\u2026':l.title)}${badge}</button>`;
+    return `<button type="button" onclick="togglePracticeUnit(${secId},'${l.id}')" style="padding:6px 10px;border-radius:16px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':(l.outOfScope?'#fff7ed':'#fff')};color:${on?'#fff':(l.outOfScope?'#b45309':'#555')};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">U${idx+1}: ${esc(l.title.length>28?l.title.slice(0,26)+'\u2026':l.title)}${badge}</button>`;
   }).join('');
   const allCount=sec.lessons.length;
   const sel=selected.size;
   const label=sel===0?`All units (${allCount})`:`${sel} of ${allCount} units`;
   return `<div style="margin-bottom:10px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-      <label style="font-size:11px;color:#888">Sec ${secId} \u2014 ${esc(sec.title)} units <span style="font-weight:600;color:var(--brand)">${label}</span></label>
-      <button type="button" onclick="clearPracticeUnits(${secId})" style="background:none;border:none;color:var(--brand);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Clear \u2192 all</button>
+      <label style="font-size:12px;color:var(--text-soft)">Sec ${secId} \u2014 ${esc(sec.title)} units <span style="font-weight:600;color:var(--brand)">${label}</span></label>
+      <button type="button" onclick="clearPracticeUnits(${secId})" style="background:none;border:none;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Clear \u2192 all</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--surface);border:.5px solid var(--border);border-radius:8px;max-height:150px;overflow-y:auto">${chips}</div>
-    <div style="font-size:11px;color:#888;margin-top:4px">Leave empty to include the whole section.</div>
+    <div style="font-size:12px;color:var(--text-soft);margin-top:4px">Leave empty to include the whole section.</div>
   </div>`;
 }
 
@@ -1671,7 +1671,7 @@ function renderCustomPractice(){
   const selectedSections=new Set((d.sectionIds||[]).map(String));
   const sectionChips=S.map(s=>{
     const on=selectedSections.has(String(s.id));
-    return `<button type="button" onclick="togglePracticeSection('${s.id}')" style="padding:7px 12px;border-radius:14px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':'#fff'};color:${on?'#fff':'#555'};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">Sec ${s.id} \u2014 ${esc(s.title)}</button>`;
+    return `<button type="button" onclick="togglePracticeSection('${s.id}')" style="padding:7px 12px;border-radius:16px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':'#fff'};color:${on?'#fff':'#555'};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">Sec ${s.id} \u2014 ${esc(s.title)}</button>`;
   }).join('');
   const unitPickers=(d.sectionIds||[]).map(sid=>renderPracticeUnitPicker(d,sid)).join('');
 
@@ -1685,16 +1685,16 @@ function renderCustomPractice(){
     }
     let avail='';
     if(d.hardOnly){
-      if(need.length)avail='<div style="font-size:11px;color:#888;margin-top:6px">Counting hard questions\u2026</div>';
+      if(need.length)avail='<div style="font-size:12px;color:var(--text-soft);margin-top:6px">Counting hard questions\u2026</div>';
       else{
         const hc=countHardPractice(d.sectionIds,d.unitsBySection);
-        avail='<div style="font-size:11px;color:#555;margin-top:6px">Available: <b>'+hc.total+'</b> hard questions'
+        avail='<div style="font-size:12px;color:#555;margin-top:6px">Available: <b>'+hc.total+'</b> hard questions'
           +(d.sectionIds.length>1?' ('+d.sectionIds.map(sid=>'Sec '+sid+': '+hc.bySection[sid]).join(' \u00B7 ')+')':'')+'</div>';
       }
     }
     hardBlock='<label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;cursor:pointer;font-size:13px;color:var(--ink)">'
       +'<input type="checkbox" '+(d.hardOnly?'checked ':'')+'onchange="togglePracticeHard(this.checked)" style="margin-top:3px">'
-      +'<span><b>\u{1F525} Hard questions only</b><br><span style="font-size:11px;color:#888">Only questions that most test-takers get wrong (\u2264'+HARD_MAX_PCT+'% correct). Scores run lower in this mode.</span>'+avail+'</span></label>';
+      +'<span><b>\u{1F525} Hard questions only</b><br><span style="font-size:12px;color:var(--text-soft)">Only questions that most test-takers get wrong (\u2264'+HARD_MAX_PCT+'% correct). Scores run lower in this mode.</span>'+avail+'</span></label>';
   }
 
   if(!STATE.practiceHistoryLoaded)loadPracticeHistory();
@@ -1710,9 +1710,9 @@ function renderCustomPractice(){
           <div style="background:${bg};color:${col};border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-width:44px;text-align:center">${pct}%</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:12px;font-weight:500;color:var(--ink)">${esc(r.title||'Custom Practice Test')}</div>
-            <div style="font-size:11px;color:#888;margin-top:1px">${r.score||0}/${r.total||0} \u00B7 ${dt}</div>
+            <div style="font-size:12px;color:var(--text-soft);margin-top:1px">${r.score||0}/${r.total||0} \u00B7 ${dt}</div>
           </div>
-          <div style="font-size:11px;font-weight:600;color:var(--brand)">Review \u203A</div>
+          <div style="font-size:12px;font-weight:600;color:var(--brand)">Review \u203A</div>
         </div>`;
       }).join('')}
     </div>`:'';
@@ -1721,27 +1721,27 @@ function renderCustomPractice(){
   <div class="scroll-area pad" style="padding-top:14px">
     <div style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px">
       <div style="margin-bottom:10px">
-        <label style="font-size:11px;color:#888;display:block;margin-bottom:4px">Section(s) * \u2014 pick one or more; questions split evenly across your picks</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:4px">Section(s) * \u2014 pick one or more; questions split evenly across your picks</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--surface);border:.5px solid var(--border);border-radius:8px">${sectionChips}</div>
       </div>
       ${unitPickers}
       ${hardBlock}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
         <div>
-          <label style="font-size:11px;color:#888;display:block;margin-bottom:4px">Questions (3\u201350) *</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:4px">Questions (3\u201350) *</label>
           <input type="number" min="3" max="50" value="${esc(String(d.count||20))}"
                  oninput="STATE.practiceDraft.count=this.value"
                  style="width:100%;padding:9px;border-radius:8px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:#fff;color:var(--ink);box-sizing:border-box">
         </div>
         <div>
-          <label style="font-size:11px;color:#888;display:block;margin-bottom:4px">Duration (min) *</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:4px">Duration (min) *</label>
           <input type="number" min="3" max="240" value="${esc(String(d.durationMinutes||30))}"
                  oninput="STATE.practiceDraft.durationMinutes=this.value"
                  style="width:100%;padding:9px;border-radius:8px;border:.5px solid var(--border-4);font-size:13px;font-family:inherit;outline:none;background:#fff;color:var(--ink);box-sizing:border-box">
         </div>
       </div>
       <button onclick="startCustomPractice()"
-              style="width:100%;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">
+              style="width:100%;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">
         \u{1F680} Generate Practice Test
       </button>
     </div>

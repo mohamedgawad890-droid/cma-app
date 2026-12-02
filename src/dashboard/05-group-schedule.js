@@ -152,7 +152,7 @@ async function gschImportOld(){
 
 function gschChips(field,sectionId,selected){
   const sec=sect(Number(sectionId));
-  if(!sec)return '<div style="font-size:11px;color:var(--muted-2)">Pick a section above to choose its units.</div>';
+  if(!sec)return '<div style="font-size:12px;color:var(--muted-2)">Pick a section above to choose its units.</div>';
   return '<div class="gsch-units">'+sec.lessons.map((l,i)=>`<button type="button" class="gsch-chip${selected.includes(l.id)?' on':''}" onclick="gschToggleUnit('${field}','${l.id}')">${i+1}. ${esc(l.title)}</button>`).join('')+'</div>';
 }
 function gschSelectedText(ids){

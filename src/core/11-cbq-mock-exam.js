@@ -33,8 +33,8 @@ function renderCBQ(){
   return `<div style="display:flex;flex-direction:column;height:100%;overflow:hidden">
     <div style="padding:14px 16px 12px;border-bottom:.5px solid var(--border);flex-shrink:0;background:#fff">
       <div style="display:flex;align-items:center;gap:10px">
-        <button style="background:none;border:none;cursor:pointer;font-size:26px;color:#888;padding:0;line-height:1;font-family:inherit;flex-shrink:0" onclick="cbqGoBack()">‹</button>
-        <div style="flex:1"><div id="hTitle" style="font-size:17px;font-weight:600;color:var(--ink)">🧩 CBQ Practice</div><div id="hSub" style="font-size:13px;color:#888;margin-top:3px">Case-Based Questions — New 2026 Format</div></div>
+        <button style="background:none;border:none;cursor:pointer;font-size:26px;color:var(--text-soft);padding:0;line-height:1;font-family:inherit;flex-shrink:0" onclick="cbqGoBack()">‹</button>
+        <div style="flex:1"><div id="hTitle" style="font-size:17px;font-weight:600;color:var(--ink)">🧩 CBQ Practice</div><div id="hSub" style="font-size:13px;color:var(--text-soft);margin-top:3px">Case-Based Questions — New 2026 Format</div></div>
       </div>
     </div>
     <div class="cbq-sec-tabs" id="secTabs">
@@ -61,10 +61,10 @@ function cbqInit(){
   // Batch 24 (B24-12): CBQ data is loaded on first use instead of at app start.
   if(typeof CBQ_DATA==='undefined'){
     const lv=document.getElementById('listView');
-    if(lv)lv.innerHTML='<div style="text-align:center;padding:40px 20px;color:#888;font-size:14px">Loading cases\u2026</div>';
+    if(lv)lv.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--text-soft);font-size:14px">Loading cases\u2026</div>';
     ensureCBQData().then(()=>{if(STATE.tab==='cbq')cbqInit();}).catch(()=>{
       const l=document.getElementById('listView');
-      if(l)l.innerHTML='<div style="text-align:center;padding:40px 20px;color:#888;font-size:14px">Couldn\u2019t load the cases. Check your connection.<br><button class="cbq-btn cbq-btn-primary" style="margin-top:14px" onclick="cbqInit()">Try again</button></div>';
+      if(l)l.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--text-soft);font-size:14px">Couldn\u2019t load the cases. Check your connection.<br><button class="cbq-btn cbq-btn-primary" style="margin-top:14px" onclick="cbqInit()">Try again</button></div>';
     });
     return;
   }
@@ -100,14 +100,14 @@ function cbqRenderList(){
   const cbqs=CBQ_DATA[key];
 
   if(!cbqs||!cbqs.length){
-    document.getElementById('listView').innerHTML=`<div style="text-align:center;padding:50px 20px"><div style="font-size:40px;margin-bottom:12px">🚧</div><div style="font-size:17px;font-weight:600;margin-bottom:8px">Coming Soon</div><div style="font-size:14px;color:#888">CBQs for Section ${key} are being prepared.</div></div>`;
+    document.getElementById('listView').innerHTML=`<div style="text-align:center;padding:50px 20px"><div style="font-size:40px;margin-bottom:12px">🚧</div><div style="font-size:17px;font-weight:600;margin-bottom:8px">Coming Soon</div><div style="font-size:14px;color:var(--text-soft)">CBQs for Section ${key} are being prepared.</div></div>`;
     return;
   }
   const totalQs=cbqs.reduce((a,c)=>a+c.questions.length,0);
   document.getElementById('listView').innerHTML=`<div class="cbq-list">
-    <div style="margin-bottom:12px"><div style="font-size:13px;font-weight:600;color:${meta.color}">Section ${key} — ${meta.title}</div><div style="font-size:13px;color:#888;margin-top:3px">${cbqs.length} Case-Based Questions · ${totalQs} sub-questions</div></div>
+    <div style="margin-bottom:12px"><div style="font-size:13px;font-weight:600;color:${meta.color}">Section ${key} — ${meta.title}</div><div style="font-size:13px;color:var(--text-soft);margin-top:3px">${cbqs.length} Case-Based Questions · ${totalQs} sub-questions</div></div>
     ${cbqs.map((c,i)=>{const sc=CBQ_S.scores[c.id];const pct=sc?Math.round(sc.s/sc.t*100):null;const badge=sc?(pct>=70?`<span class="cbq-badge" style="background:var(--ok-tint);color:var(--ok-strong)">✓ ${sc.s}/${sc.t} (${pct}%)</span>`:`<span class="cbq-badge" style="background:var(--warn-tint);color:var(--warn-strong)">⚑ ${sc.s}/${sc.t} (${pct}%)</span>`):`<span class="cbq-badge" style="background:var(--brand-tint);color:var(--brand-2)">Not attempted</span>`;
-    return`<div class="cbq-card" onclick="cbqOpen(${i})"><div class="cbq-card-top"><div class="cbq-num">${c.num}</div><div style="flex:1"><div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px">${c.title}</div><div style="font-size:13px;color:#888">${c.topics}</div></div><span style="font-size:22px;color:#ccc">›</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${badge}<span class="cbq-badge" style="background:var(--bg);color:#555">${c.questions.length} questions</span></div></div>`;
+    return`<div class="cbq-card" onclick="cbqOpen(${i})"><div class="cbq-card-top"><div class="cbq-num">${c.num}</div><div style="flex:1"><div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px">${c.title}</div><div style="font-size:13px;color:var(--text-soft)">${c.topics}</div></div><span style="font-size:22px;color:#ccc">›</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${badge}<span class="cbq-badge" style="background:var(--bg);color:#555">${c.questions.length} questions</span></div></div>`;
     }).join('')}
   </div>`;
 }
@@ -127,18 +127,18 @@ function cbqRenderDetail(){
 }
 
 function cbqRenderCase(cbq){
-  const ex=cbq.exhibit?`<div class="exhibit-wrap"><div style="font-size:11px;font-weight:700;color:var(--brand-2);letter-spacing:.6px;padding:6px 12px;background:var(--brand-tint);border-bottom:.5px solid #c0d4ea">📊 EXHIBIT</div><table class="exhibit-tbl"><tr>${cbq.exhibit.headers.map(h=>`<th>${h}</th>`).join('')}</tr>${cbq.exhibit.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0?'num':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
+  const ex=cbq.exhibit?`<div class="exhibit-wrap"><div style="font-size:12px;font-weight:700;color:var(--brand-2);letter-spacing:.6px;padding:6px 12px;background:var(--brand-tint);border-bottom:.5px solid #c0d4ea">📊 EXHIBIT</div><table class="exhibit-tbl"><tr>${cbq.exhibit.headers.map(h=>`<th>${h}</th>`).join('')}</tr>${cbq.exhibit.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0?'num':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
   return`<div class="case-box"><div class="case-label">📄 CASE STUDY</div><div class="case-text">${cbq.case.replace(/\n/g,'<br>')}</div>${ex}</div>`;
 }
 
 function cbqRenderQ(q,idx){
   const types={calc:'CALCULATION',select:'SELECT FROM LIST',drag:'DRAG & DROP',blank:'FILL IN BLANK'};
   let body='';
-  if(q.type==='calc') body=`<div class="calc-wrap"><span class="calc-prefix">${q.pre||'$'}</span><input type="number" class="calc-input" id="inp_${q.id}" placeholder="0" step="any" oninput="CBQ_S.answers['${q.id}']=this.value"><span style="font-size:14px;color:#888">${q.suf||''}</span></div>`;
+  if(q.type==='calc') body=`<div class="calc-wrap"><span class="calc-prefix">${q.pre||'$'}</span><input type="number" class="calc-input" id="inp_${q.id}" placeholder="0" step="any" oninput="CBQ_S.answers['${q.id}']=this.value"><span style="font-size:14px;color:var(--text-soft)">${q.suf||''}</span></div>`;
   else if(q.type==='select') body=`<div class="select-opts">${q.opts.map((o,i)=>`<div class="select-opt" id="so_${q.id}_${i}" onclick="cbqPickOpt('${q.id}',${i})">${o}</div>`).join('')}</div>`;
   else if(q.type==='drag') body=cbqRenderDragQ(q);
   else if(q.type==='blank') body=cbqRenderBlankQ(q);
-  return`<div class="q-block" id="qb_${q.id}"><div class="q-header"><div class="q-num">${idx+1}</div><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:5px"><span class="q-type-badge">${types[q.type]}</span></div><div class="q-text">${q.text}</div>${q.hint?`<div style="font-size:12px;color:#888;margin-top:4px;font-style:italic">💡 ${q.hint}</div>`:''}</div></div><div class="q-body">${body}<div class="q-fb" id="fb_${q.id}"></div></div></div>`;
+  return`<div class="q-block" id="qb_${q.id}"><div class="q-header"><div class="q-num">${idx+1}</div><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:5px"><span class="q-type-badge">${types[q.type]}</span></div><div class="q-text">${q.text}</div>${q.hint?`<div style="font-size:12px;color:var(--text-soft);margin-top:4px;font-style:italic">💡 ${q.hint}</div>`:''}</div></div><div class="q-body">${body}<div class="q-fb" id="fb_${q.id}"></div></div></div>`;
 }
 
 function cbqRenderDragQ(q){
@@ -269,7 +269,7 @@ function cbqRenderResults(){
   document.getElementById('resultsView').innerHTML=`<div style="padding:20px 16px;text-align:center">
     <div style="font-size:52px;margin-bottom:10px">${icon}</div>
     <div style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px">${msg}</div>
-    <div style="font-size:14px;color:#888;margin-bottom:18px">Section ${key} — ${CBQ_SEC_META[key].title}</div>
+    <div style="font-size:14px;color:var(--text-soft);margin-bottom:18px">Section ${key} — ${CBQ_SEC_META[key].title}</div>
     <div class="res-grid">
       <div class="res-stat"><div class="res-stat-l">Score</div><div class="res-stat-v" style="color:var(--brand-2)">${pct}%</div></div>
       <div class="res-stat"><div class="res-stat-l">Correct</div><div class="res-stat-v" style="color:var(--ok)">${ts}</div></div>
@@ -442,7 +442,7 @@ function mockUpdateNav(){
     const ans=mcqA[i]!==undefined,flag=mcqFlagged.includes(i),cur=i===mcqCurr;
     const bg=cur?'var(--brand)':flag?'var(--warn)':ans?'var(--brand-2)':'var(--bg)';
     const col=cur||ans?'#fff':flag?'#fff':'#555';
-    return`<button onclick="mockGoToQ(${i})" style="width:32px;height:32px;border-radius:6px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:${bg};color:${col};font-family:inherit">${i+1}</button>`;
+    return`<button onclick="mockGoToQ(${i})" style="width:32px;height:32px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:${bg};color:${col};font-family:inherit">${i+1}</button>`;
   }).join('');
   const answered=Object.keys(mcqA).length;
   const prog=document.getElementById('mock-prog');
@@ -463,15 +463,15 @@ function renderMockMCQContent(){
   <div style="flex:1;overflow-y:auto;padding:16px">
     ${navOpen?`<div style="background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
       <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
-        <span>Question Navigator</span><span id="mock-prog" style="font-size:11px;color:#888"></span>
+        <span>Question Navigator</span><span id="mock-prog" style="font-size:12px;color:var(--text-soft)"></span>
       </div>
       <div id="mock-nav-grid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px"></div>
-      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#888">
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-soft)">
         <span>🟦 Answered</span><span>🟧 Flagged</span><span>⬜ Unanswered</span><span style="background:var(--brand);color:#fff;padding:1px 6px;border-radius:3px">Current</span>
       </div>
     </div>`:''}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <span style="font-size:12px;font-weight:600;color:${q.sbar};background:${q.sbar}18;padding:3px 10px;border-radius:10px">${q.stitle}</span>
+      <span style="font-size:12px;font-weight:600;color:${q.sbar};background:${q.sbar}18;padding:3px 10px;border-radius:12px">${q.stitle}</span>
       <button id="mock-flag-btn" onclick="mockFlagQ(${mcqCurr})" style="border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:${flagged?'var(--warn)':'#888'};font-family:inherit;padding:4px 8px;border-radius:8px;border:.5px solid ${flagged?'var(--warn)':'var(--border-3)'}">${flagged?'🚩 Flagged':'⚑ Flag'}</button>
     </div>
     <div style="font-size:15px;font-weight:500;color:var(--ink);line-height:1.6;margin-bottom:18px">${stemHTML(q.q)}</div>
@@ -480,7 +480,7 @@ function renderMockMCQContent(){
     <div style="display:flex;flex-direction:column;gap:9px" id="mock-opts">
       ${q.o.map((opt,i)=>{
         const sel=answered===i;
-        return`<div class="mock-opt" onclick="mockAnswerQ(${mcqCurr},${i})" style="padding:12px 14px;border-radius:10px;border:.5px solid ${sel?'var(--brand-2)':'var(--border-3)'};background:${sel?'var(--brand-tint)':'var(--surface)'};cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:all .15s">
+        return`<div class="mock-opt" onclick="mockAnswerQ(${mcqCurr},${i})" style="padding:12px 14px;border-radius:12px;border:.5px solid ${sel?'var(--brand-2)':'var(--border-3)'};background:${sel?'var(--brand-tint)':'var(--surface)'};cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:all .15s">
           <span style="width:22px;height:22px;border-radius:50%;background:${sel?'var(--brand-2)':'var(--border)'};color:${sel?'#fff':'#555'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${labels[i]}</span>
           <span style="font-size:14px;color:${sel?'var(--brand)':'#333'};font-weight:${sel?'500':'400'};line-height:1.45">${opt}</span>
         </div>`;
@@ -488,10 +488,10 @@ function renderMockMCQContent(){
     </div>
   </div>
   <div style="padding:12px 16px;border-top:.5px solid var(--border);background:#fff;flex-shrink:0;display:flex;gap:10px;align-items:center">
-    <button onclick="mockGoToQ(${Math.max(0,mcqCurr-1)})" ${mcqCurr===0?'disabled':''} style="padding:10px 16px;border-radius:10px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-family:inherit;opacity:${mcqCurr===0?'.4':'1'}">← Prev</button>
-    <button onclick="mockNavToggle()" style="flex:1;padding:10px;border-radius:10px;border:.5px solid var(--border-3);background:var(--surface-3);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit"># ${mcqCurr+1}/${mcqQ.length}</button>
-    ${mcqCurr<mcqQ.length-1?`<button onclick="mockGoToQ(${mcqCurr+1})" style="padding:10px 16px;border-radius:10px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">Next →</button>`
-    :`<button onclick="mockConfirmSubmitMCQ()" style="padding:10px 16px;border-radius:10px;border:none;background:var(--ok);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600">Submit ✓</button>`}
+    <button onclick="mockGoToQ(${Math.max(0,mcqCurr-1)})" ${mcqCurr===0?'disabled':''} style="padding:10px 16px;border-radius:12px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-family:inherit;opacity:${mcqCurr===0?'.4':'1'}">← Prev</button>
+    <button onclick="mockNavToggle()" style="flex:1;padding:10px;border-radius:12px;border:.5px solid var(--border-3);background:var(--surface-3);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit"># ${mcqCurr+1}/${mcqQ.length}</button>
+    ${mcqCurr<mcqQ.length-1?`<button onclick="mockGoToQ(${mcqCurr+1})" style="padding:10px 16px;border-radius:12px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">Next →</button>`
+    :`<button onclick="mockConfirmSubmitMCQ()" style="padding:10px 16px;border-radius:12px;border:none;background:var(--ok);color:#fff;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600">Submit ✓</button>`}
   </div>`;
   mockUpdateNav();
 }
@@ -560,11 +560,11 @@ function renderMockCBQCase(caseIdx){
   const cbq=STATE.mockExam.cbqCases[caseIdx];
   if(!cbq)return'';
   const types={calc:'CALCULATION',select:'SELECT FROM LIST',drag:'DRAG & DROP',blank:'FILL IN BLANK'};
-  const caseHTML=`<div class="case-box"><div class="case-label">📄 CASE STUDY ${caseIdx+1}</div><div class="case-text">${cbq.case.replace(/\n/g,'<br>')}</div>${cbq.exhibit?`<div class="exhibit-wrap"><div style="font-size:11px;font-weight:700;color:var(--brand-2);letter-spacing:.6px;padding:6px 12px;background:var(--brand-tint);border-bottom:.5px solid #c0d4ea">📊 EXHIBIT</div><table class="exhibit-tbl"><tr>${cbq.exhibit.headers.map(h=>`<th>${h}</th>`).join('')}</tr>${cbq.exhibit.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0?'num':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>`;
+  const caseHTML=`<div class="case-box"><div class="case-label">📄 CASE STUDY ${caseIdx+1}</div><div class="case-text">${cbq.case.replace(/\n/g,'<br>')}</div>${cbq.exhibit?`<div class="exhibit-wrap"><div style="font-size:12px;font-weight:700;color:var(--brand-2);letter-spacing:.6px;padding:6px 12px;background:var(--brand-tint);border-bottom:.5px solid #c0d4ea">📊 EXHIBIT</div><table class="exhibit-tbl"><tr>${cbq.exhibit.headers.map(h=>`<th>${h}</th>`).join('')}</tr>${cbq.exhibit.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0?'num':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>`;
 
   const qsHTML=cbq.questions.map((q,qi)=>{
     let body='';
-    if(q.type==='calc') body=`<div class="calc-wrap"><span class="calc-prefix">${q.pre||'$'}</span><input type="number" class="calc-input" id="minp_${caseIdx}_${q.id}" placeholder="0" step="any" oninput="if(!STATE.mockExam.cbqA[${caseIdx}])STATE.mockExam.cbqA[${caseIdx}]={};STATE.mockExam.cbqA[${caseIdx}]['${q.id}']=this.value"><span style="font-size:14px;color:#888">${q.suf||''}</span></div>`;
+    if(q.type==='calc') body=`<div class="calc-wrap"><span class="calc-prefix">${q.pre||'$'}</span><input type="number" class="calc-input" id="minp_${caseIdx}_${q.id}" placeholder="0" step="any" oninput="if(!STATE.mockExam.cbqA[${caseIdx}])STATE.mockExam.cbqA[${caseIdx}]={};STATE.mockExam.cbqA[${caseIdx}]['${q.id}']=this.value"><span style="font-size:14px;color:var(--text-soft)">${q.suf||''}</span></div>`;
     else if(q.type==='select') body=`<div class="select-opts">${q.opts.map((o,i)=>`<div class="select-opt" id="mso_${caseIdx}_${q.id}_${i}" onclick="mockCBQPickOpt(${caseIdx},'${q.id}',${i})">${o}</div>`).join('')}</div>`;
     else if(q.type==='blank'){let txt=q.text;q.blanks.forEach(b=>{const opts=b.opts.map(o=>`<option value="${o}">${o}</option>`).join('');txt=txt.replace(`[${b.id}]`,`<select class="blank-sel" id="mbl_${caseIdx}_${q.id}_${b.id}" onchange="mockCBQSetBlank(${caseIdx},'${q.id}','${b.id}',this.value)"><option value="">—select—</option>${opts}</select>`);});body=`<div class="blank-sentence">${txt}</div>`;}
     else if(q.type==='drag'){
@@ -578,7 +578,7 @@ function renderMockCBQCase(caseIdx){
   const sc=STATE.mockExam.cbqScores[caseIdx];
   return`<div style="margin-bottom:16px">${caseHTML}${qsHTML}<div style="padding:12px 16px;display:flex;gap:10px;align-items:center">
     <span id="mock-cbq-score-${caseIdx}" style="font-size:13px;font-weight:600;color:var(--brand-2)">${sc?`${sc.s}/${sc.t}`:''}</span>
-    <button id="mock-cbq-check-${caseIdx}" onclick="mockCBQCheck(${caseIdx})" ${sc?'disabled style="background:var(--ok)"':''} style="flex:1;padding:12px;border-radius:10px;border:none;background:${sc?'var(--ok)':'var(--brand-2)'};color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit">${sc?'✓ Checked':'Check Answers'}</button>
+    <button id="mock-cbq-check-${caseIdx}" onclick="mockCBQCheck(${caseIdx})" ${sc?'disabled style="background:var(--ok)"':''} style="flex:1;padding:12px;border-radius:12px;border:none;background:${sc?'var(--ok)':'var(--brand-2)'};color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit">${sc?'✓ Checked':'Check Answers'}</button>
   </div></div>`;
 }
 
@@ -674,19 +674,19 @@ function renderMockIntro(){
         const col=r.weighted>=70?'var(--ok)':r.weighted>=60?'var(--warn)':'var(--err)';
         const bg=r.weighted>=70?'var(--ok-tint)':r.weighted>=60?'var(--warn-tint)':'var(--err-tint)';
         return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:${i<history.length-1?'.5px solid var(--bg)':'none'}">
-          <div style="width:46px;height:46px;border-radius:10px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:${col};flex-shrink:0">${r.weighted}%</div>
+          <div style="width:46px;height:46px;border-radius:12px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:${col};flex-shrink:0">${r.weighted}%</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:500;color:var(--ink)">${r.pass?'✅ Pass estimate':'❌ Needs work'}${r.half?' · Half mock':''}</div>
-            <div style="font-size:11px;color:#888;margin-top:2px">MCQ ${r.mcqPct}%${r.cbqPct!=null?` · CBQ ${r.cbqPct}%`:''} · ${r.date}</div>
+            <div style="font-size:12px;color:var(--text-soft);margin-top:2px">MCQ ${r.mcqPct}%${r.cbqPct!=null?` · CBQ ${r.cbqPct}%`:''} · ${r.date}</div>
           </div>
-          ${i===0?`<span style="font-size:10px;background:var(--brand-tint);color:var(--brand);padding:2px 8px;border-radius:10px;font-weight:500">Latest</span>`:''}
+          ${i===0?`<span style="font-size:12px;background:var(--brand-tint);color:var(--brand);padding:2px 8px;border-radius:12px;font-weight:500">Latest</span>`:''}
         </div>`;
       }).join('')}
     </div>`;
   return`<div style="display:flex;flex-direction:column;height:100%;overflow:hidden">
   <div style="padding:16px 16px 12px;border-bottom:.5px solid var(--border);flex-shrink:0">
     <div style="font-size:18px;font-weight:600">🏆 Mock Exam</div>
-    <div style="font-size:12px;color:#888;margin-top:3px">CMA Part 1 — Full Simulation</div>
+    <div style="font-size:12px;color:var(--text-soft);margin-top:3px">CMA Part 1 — Full Simulation</div>
   </div>
   <div style="flex:1;overflow-y:auto;padding:16px">
     <div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:16px;padding:20px;color:#fff;margin-bottom:16px;text-align:center">
@@ -698,12 +698,12 @@ function renderMockIntro(){
       <div style="background:var(--brand-tint);border-radius:12px;padding:14px;text-align:center">
         <div style="font-size:24px;font-weight:700;color:var(--brand)">100</div>
         <div style="font-size:12px;color:#555;margin-top:3px">MCQ Questions</div>
-        <div style="font-size:11px;color:#888;margin-top:2px">3 hours</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-top:2px">3 hours</div>
       </div>
       <div style="background:var(--ok-tint);border-radius:12px;padding:14px;text-align:center">
         <div style="font-size:24px;font-weight:700;color:var(--ok-strong)">2</div>
         <div style="font-size:12px;color:#555;margin-top:3px">CBQ Cases</div>
-        <div style="font-size:11px;color:#888;margin-top:2px">1 hour</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-top:2px">1 hour</div>
       </div>
     </div>
     <div style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px">
@@ -734,7 +734,7 @@ function renderMockMCQ(){
   <div style="padding:10px 16px;border-bottom:.5px solid var(--border);flex-shrink:0;background:#fff;display:flex;align-items:center;justify-content:space-between">
     <div>
       <div style="font-size:12px;font-weight:700;color:#555;letter-spacing:.5px">MCQ PHASE</div>
-      <div style="font-size:11px;color:#888">Question ${STATE.mockExam.mcqCurr+1} of ${STATE.mockExam.mcqQ.length}</div>
+      <div style="font-size:12px;color:var(--text-soft)">Question ${STATE.mockExam.mcqCurr+1} of ${STATE.mockExam.mcqQ.length}</div>
     </div>
     <div id="mock-timer" style="font-size:22px;font-weight:700;font-family:'Courier New',monospace;color:var(--ink)">${mockFmtTime(STATE.mockExam.mcqTime)}</div>
     <button onclick="mockConfirmSubmitMCQ()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--ok);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Submit</button>
@@ -749,7 +749,7 @@ function renderMockCBQScreen(){
   <div style="padding:10px 16px;border-bottom:.5px solid var(--border);flex-shrink:0;background:#fff;display:flex;align-items:center;justify-content:space-between">
     <div>
       <div style="font-size:12px;font-weight:700;color:var(--ok);letter-spacing:.5px">CBQ PHASE</div>
-      <div style="font-size:11px;color:#888">2 Case-Based Questions</div>
+      <div style="font-size:12px;color:var(--text-soft)">2 Case-Based Questions</div>
     </div>
     <div id="mock-timer" style="font-size:22px;font-weight:700;font-family:'Courier New',monospace;color:var(--ink)">${mockFmtTime(STATE.mockExam.cbqTime)}</div>
     <button onclick="confirmSubmitCBQ()" style="padding:8px 14px;border-radius:8px;border:none;background:var(--brand-2);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Finish</button>
@@ -778,21 +778,21 @@ function renderMockResults(){
     <div style="font-size:18px;font-weight:600">📊 Exam Results</div>
   </div>
   <div style="flex:1;overflow-y:auto;padding:16px;padding-bottom:80px">
-    <div style="background:${passColor}15;border:1.5px solid ${passColor}40;border-radius:14px;padding:18px;text-align:center;margin-bottom:16px">
+    <div style="background:${passColor}15;border:1.5px solid ${passColor}40;border-radius:16px;padding:18px;text-align:center;margin-bottom:16px">
       <div style="font-size:42px;font-weight:800;color:${passColor}">${weighted}%</div>
       <div style="font-size:15px;font-weight:600;color:${passColor};margin-top:4px">${passMsg}</div>
-      <div style="font-size:12px;color:#888;margin-top:6px">Weighted estimate (MCQ 75% · CBQ 25%)</div>
+      <div style="font-size:12px;color:var(--text-soft);margin-top:6px">Weighted estimate (MCQ 75% · CBQ 25%)</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
       <div style="background:var(--surface-3);border-radius:12px;padding:14px;text-align:center">
-        <div style="font-size:11px;color:#888;margin-bottom:4px">MCQ Score</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:4px">MCQ Score</div>
         <div style="font-size:22px;font-weight:700;color:var(--brand-2)">${mcqCorrect}/${mcqTotal}</div>
-        <div style="font-size:12px;color:#888">${mcqPct}%</div>
+        <div style="font-size:12px;color:var(--text-soft)">${mcqPct}%</div>
       </div>
       <div style="background:var(--surface-3);border-radius:12px;padding:14px;text-align:center">
-        <div style="font-size:11px;color:#888;margin-bottom:4px">CBQ Score</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:4px">CBQ Score</div>
         <div style="font-size:22px;font-weight:700;color:var(--ok)">${cbqTotal?`${cbqCorrect}/${cbqTotal}`:'—'}</div>
-        <div style="font-size:12px;color:#888">${cbqTotal?cbqPct+'%':'Not attempted'}</div>
+        <div style="font-size:12px;color:var(--text-soft)">${cbqTotal?cbqPct+'%':'Not attempted'}</div>
       </div>
     </div>
     <div style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px">
@@ -812,8 +812,8 @@ function renderMockResults(){
       }).join('')}
     </div>
     <div style="display:flex;gap:10px">
-      <button onclick="mockResetState()" style="flex:1;padding:13px;border-radius:10px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit">Try Again</button>
-      <button onclick="navTo('study')" style="flex:1;padding:13px;border-radius:10px;border:none;background:var(--brand);color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit">Back to Study</button>
+      <button onclick="mockResetState()" style="flex:1;padding:13px;border-radius:12px;border:.5px solid var(--border-3);background:#fff;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit">Try Again</button>
+      <button onclick="navTo('study')" style="flex:1;padding:13px;border-radius:12px;border:none;background:var(--brand);color:#fff;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit">Back to Study</button>
     </div>
   </div>
   </div>`;

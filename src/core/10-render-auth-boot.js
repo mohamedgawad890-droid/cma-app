@@ -150,7 +150,7 @@ function render(){
     console.error('[render] Renderer threw for tab='+STATE.tab, err);
     const _safeTab=esc(String(STATE.tab||'unknown'));
     const _msg=esc(String((err&&err.message)||err||'Unknown error'));
-    html='<div class="scroll-area"><div class="pad" style="padding-top:40px"><div style="max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 20px;text-align:center"><div style="font-size:40px;margin-bottom:10px">\u26A0\uFE0F</div><div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px">Something went wrong</div><div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px">A screen failed to render. Your data is safe. Try reloading the app.</div><div style="background:var(--surface-3);border-radius:8px;padding:8px 10px;margin-bottom:14px;font-family:monospace;font-size:11px;color:var(--muted);text-align:left;word-break:break-word">Tab: '+_safeTab+'<br>'+_msg+'</div><div style="display:flex;gap:8px"><button onclick="location.reload()" style="flex:1;padding:11px;border-radius:10px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Reload</button><button onclick="STATE.tab=\'intro\';render();" style="flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Go Home</button></div></div></div></div>';
+    html='<div class="scroll-area"><div class="pad" style="padding-top:40px"><div style="max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 20px;text-align:center"><div style="font-size:40px;margin-bottom:10px">\u26A0\uFE0F</div><div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px">Something went wrong</div><div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px">A screen failed to render. Your data is safe. Try reloading the app.</div><div style="background:var(--surface-3);border-radius:8px;padding:8px 10px;margin-bottom:14px;font-family:monospace;font-size:12px;color:var(--muted);text-align:left;word-break:break-word">Tab: '+_safeTab+'<br>'+_msg+'</div><div style="display:flex;gap:8px"><button onclick="location.reload()" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Reload</button><button onclick="STATE.tab=\'intro\';render();" style="flex:1;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Go Home</button></div></div></div></div>';
   }
   content.innerHTML=html;
   window.__uiReady=true; // Batch 24 (B24-03): UI is up — errors now toast instead of the boot-failure screen
@@ -184,7 +184,7 @@ function render(){
     const v=STATE._engagementCard;
     const card=document.createElement('div');
     card.style.cssText='margin:10px 12px 0;background:linear-gradient(135deg,var(--brand),var(--brand-3));border-radius:12px;padding:12px 14px;color:#fff;display:flex;align-items:center;gap:11px;box-shadow:0 3px 12px rgba(12,68,124,.25);cursor:pointer;flex-shrink:0';
-    card.innerHTML='<span style="font-size:20px;flex-shrink:0">\u{1F514}</span><span style="flex:1;font-size:13px;line-height:1.4">'+esc(v.body)+'</span><span data-x="1" style="flex-shrink:0;font-size:18px;opacity:.7;padding:0 4px">\u00D7</span>';
+    card.innerHTML='<span style="font-size:20px;flex-shrink:0">\u{1F514}</span><span class="fa-skip" style="flex:1;font-size:13px;line-height:1.4">'+esc(v.body)+'</span><span data-x="1" style="flex-shrink:0;font-size:18px;opacity:.7;padding:0 4px">\u00D7</span>';
     card.onclick=(e)=>{ if(e.target&&e.target.getAttribute('data-x')){dismissEngagementCard();} else {tapEngagementCard();} };
     content.insertBefore(card,content.firstChild);
   }
@@ -233,7 +233,7 @@ function render(){
     if(active!==render._lastNavActive||_caseOn!==render._lastCaseOn){
       render._lastNavActive=active;render._lastCaseOn=_caseOn;
       const mOrder=mobileTabOrder();
-      const brandHeader=`<div class="desktop-brand"><div style="display:flex;align-items:center;gap:10px;min-width:0"><img src="./gawad-avatar.webp" alt="Mohamed Abdelgawad" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--brand-tint)"><div style="min-width:0"><div style="font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.5px">CMA Part One Prep</div><div style="font-size:10px;color:#888;margin-top:1px">With Gawad</div></div></div>${!window.matchMedia("(display-mode: standalone)").matches?'<button onclick="installApp()" title="Install App" style="display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;border:1px solid #d0d8e8;background:var(--brand-tint);color:var(--brand);cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;flex-shrink:0"><span style="font-size:14px">⬇</span><span>Install App</span></button>':''}</div>`;
+      const brandHeader=`<div class="desktop-brand"><div style="display:flex;align-items:center;gap:10px;min-width:0"><img src="./gawad-avatar.webp" alt="Mohamed Abdelgawad" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--brand-tint)"><div style="min-width:0"><div style="font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.5px">CMA Part One Prep</div><div style="font-size:12px;color:var(--text-soft);margin-top:1px">With Gawad</div></div></div>${!window.matchMedia("(display-mode: standalone)").matches?'<button onclick="installApp()" title="Install App" style="display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;border:1px solid #d0d8e8;background:var(--brand-tint);color:var(--brand);cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;flex-shrink:0"><span style="font-size:14px">⬇</span><span>Install App</span></button>':''}</div>`;
       nav.innerHTML=brandHeader+getNavTabs().map(t=>`<button class="nav-btn${t.id===active?' active':''}${mOrder[t.id]?' m-main m-'+mOrder[t.id]:''}" onclick="navTo('${t.id}')" title="${t.label}"><span class="nav-icon">${t.icon}</span><span class="nav-label">${t.label}</span></button>`).join('')
         +`<button class="nav-btn nav-more m-main m-5${mOrder[active]?'':' active'}" onclick="openMoreSheet()" aria-haspopup="dialog" title="More"><span class="nav-icon">☰</span><span class="nav-label">More</span></button>`
         +'<button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">&laquo;</button>'; // Batch 19
@@ -295,12 +295,12 @@ function renderNotifOptInCard(){
   const emailOn=!!prefs.emailDigestOptedIn;
   const granted=prefs.permissionGranted;
   return `
-  <div class="info-title" style="font-size:14px;margin-bottom:10px">\u{1F514} Study Reminders <span style="font-size:11px;color:#888;font-weight:400">\u00B7 optional</span></div>
+  <div class="info-title" style="font-size:14px;margin-bottom:10px">\u{1F514} Study Reminders <span style="font-size:12px;color:var(--text-soft);font-weight:400">\u00B7 optional</span></div>
   <div class="card" style="margin-bottom:14px">
     <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px">
       <div style="flex:1">
         <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px">Daily study nudge</div>
-        <div style="font-size:12px;color:#888;line-height:1.5">A friendly reminder to keep your streak alive.${granted?' <span style=\"color:var(--ok)\">\u2713 enabled</span>':''}</div>
+        <div style="font-size:12px;color:var(--text-soft);line-height:1.5">A friendly reminder to keep your streak alive.${granted?' <span style=\"color:var(--ok)\">\u2713 enabled</span>':''}</div>
       </div>
       <button onclick="requestNotifPermission()" style="padding:8px 14px;border-radius:8px;border:.5px solid var(--brand-2);background:${on?'var(--brand-tint)':'#fff'};color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0">${on?'On':'Enable'}</button>
     </div>
@@ -332,7 +332,7 @@ function renderRegister(){
       <div style="min-width:0">
         <div style="font-size:16px;font-weight:500">${esc(st.name||'')}</div>
         <div style="font-size:12px;opacity:.85;margin-top:2px">${esc(st.title||'')}${st.company?` · ${esc(st.company)}`:''}</div>
-        <div style="font-size:11px;opacity:.7;margin-top:2px">${esc(st.country||'')}${st.university?` · ${esc(st.university)}`:''}</div>
+        <div style="font-size:12px;opacity:.7;margin-top:2px">${esc(st.country||'')}${st.university?` · ${esc(st.university)}`:''}</div>
       </div>
     </div>` : `
     <div style="background:var(--brand-tint);border-radius:12px;padding:14px 16px;margin-bottom:16px;text-align:center">
@@ -349,7 +349,7 @@ function renderRegister(){
   const _progFilled=_progFields.filter(k=>st&&String(st[k]||'').trim()).length;
   const _progPct=Math.round((_progFilled/_progFields.length)*100);
   const _progColor=_progPct>=80?'var(--ok-2)':(_progPct>=50?'var(--brand)':'var(--warn)');
-  const progressBar=`<div class="profile-progress" style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:13px;font-weight:600;color:var(--ink)">Profile completeness</div><div style="font-size:13px;font-weight:700;color:${_progColor}">${_progPct}%</div></div><div style="height:8px;background:var(--surface-4);border-radius:4px;overflow:hidden"><div style="height:100%;width:${_progPct}%;background:${_progColor};border-radius:4px;transition:width .4s ease"></div></div><div style="font-size:11px;color:#888;margin-top:6px">${_progFilled} of ${_progFields.length} fields filled${_progPct<100?' · the more we know, the better we can personalize your prep':' · nicely done!'}</div></div>`;
+  const progressBar=`<div class="profile-progress" style="background:#fff;border:.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:13px;font-weight:600;color:var(--ink)">Profile completeness</div><div style="font-size:13px;font-weight:700;color:${_progColor}">${_progPct}%</div></div><div style="height:8px;background:var(--surface-4);border-radius:4px;overflow:hidden"><div style="height:100%;width:${_progPct}%;background:${_progColor};border-radius:4px;transition:width .4s ease"></div></div><div style="font-size:12px;color:var(--text-soft);margin-top:6px">${_progFilled} of ${_progFields.length} fields filled${_progPct<100?' · the more we know, the better we can personalize your prep':' · nicely done!'}</div></div>`;
 
   return`${renderSubNav(SUB_ME,'register')}<div class="sh"><h2>Student Profile</h2><p>${isComplete?'Your profile is complete — welcome! Tap any field to update.':'Complete your profile to get started'}</p></div>
   <div class="scroll-area pad" style="padding-top:14px">
@@ -359,17 +359,17 @@ function renderRegister(){
 
     ${renderNotifOptInCard()}
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">👤 Personal Information <span style="font-size:11px;color:var(--err-2);font-weight:400">· name &amp; mobile required</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">👤 Personal Information <span style="font-size:12px;color:var(--err-2);font-weight:400">· name &amp; mobile required</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="margin-bottom:16px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:8px">Profile Photo <span style="color:#aaa">(optional)</span></label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:8px">Profile Photo <span style="color:var(--text-soft)">(optional)</span></label>
         <div style="display:flex;align-items:center;gap:14px">
           <div id="photo-preview" onclick="document.getElementById('f-photo').click()" style="width:80px;height:80px;border-radius:50%;border:2px dashed var(--border-4);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;overflow:hidden;background:var(--surface-3)">
-            ${st&&safePhotoURL(st.photo)?`<img src="${safePhotoURL(st.photo)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<span style="font-size:24px">📷</span><span style="font-size:10px;color:#aaa;margin-top:3px">Tap to add</span>`}
+            ${st&&safePhotoURL(st.photo)?`<img src="${safePhotoURL(st.photo)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<span style="font-size:24px">📷</span><span style="font-size:12px;color:var(--text-soft);margin-top:3px">Tap to add</span>`}
           </div>
           <div style="flex:1">
             <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px">Upload your photo</div>
-            <div style="font-size:12px;color:#888;line-height:1.5;margin-bottom:8px">A clear face photo helps personalize your profile. Optional — JPG or PNG, max 2MB.</div>
+            <div style="font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:8px">A clear face photo helps personalize your profile. Optional — JPG or PNG, max 2MB.</div>
             <button onclick="document.getElementById('f-photo').click()" style="padding:7px 14px;border-radius:8px;border:.5px solid var(--brand-2);background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">
               ${st&&st.photo?'Change Photo':'Choose Photo'}
             </button>
@@ -378,16 +378,16 @@ function renderRegister(){
         <input type="file" id="f-photo" accept="image/*" style="display:none" onchange="handlePhoto(this)">
       </div>
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Full Name *</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Full Name *</label>
         <input id="f-name" type="text" value="${fval('name')}" placeholder="Your full name" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Mobile (WhatsApp) *</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Mobile (WhatsApp) *</label>
           <input id="f-mobile" type="tel" value="${fval('mobile')}" placeholder="+20..." style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Country</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Country</label>
           <select id="f-country" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
             <option value="">Select...</option>
             ${COUNTRIES.map(c=>`<option value="${c}" ${fsel('country',c)}>${c}</option>`).join('')}
@@ -395,29 +395,29 @@ function renderRegister(){
         </div>
       </div>
       <div>
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Email</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Email</label>
         <input id="f-email" type="email" value="${(st&&st.email)?esc(st.email):(STATE.user&&STATE.user.email?esc(STATE.user.email):'')}" placeholder="your@email.com" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">🎓 Education & Career <span style="font-size:11px;color:#888;font-weight:400">· optional</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">🎓 Education & Career <span style="font-size:12px;color:var(--text-soft);font-weight:400">· optional</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">University / Institution</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">University / Institution</label>
         <input id="f-university" type="text" value="${fval('university')}" placeholder="e.g. Cairo University" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Faculty / Major</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Faculty / Major</label>
           <input id="f-faculty" type="text" value="${fval('faculty')}" placeholder="e.g. Commerce" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Graduation Year</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Graduation Year</label>
           <input id="f-gradyear" type="number" value="${fval('gradyear')}" placeholder="e.g. 2020" min="1990" max="2030" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
       </div>
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Current Job Title</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Current Job Title</label>
         <select id="f-title" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
           <option value="">Select your title...</option>
           ${TITLES.map(t=>`<option value="${t}" ${fsel('title',t)}>${t}</option>`).join('')}
@@ -425,50 +425,50 @@ function renderRegister(){
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Company / Organization</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Company / Organization</label>
           <input id="f-company" type="text" value="${fval('company')}" placeholder="Company name" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Years of Experience</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Years of Experience</label>
           <input id="f-experience" type="number" value="${fval('experience')}" placeholder="e.g. 5" min="0" max="40" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">👥 Group Code <span style="font-size:11px;color:#aaa;font-weight:400">· if you're in a class</span></div><div class="card" style="margin-bottom:14px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your instructor's group code</label><input id="f-groupcode" type="text" value="${fval('groupCode')}" data-shown="${fval('groupCode')}" placeholder="" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\x2D]/g,'')" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:'Courier New',monospace;letter-spacing:.5px;outline:none;color:var(--ink);background:var(--surface);text-transform:uppercase">${(st&&st.pendingGroupCode&&st.pendingGroupCode!==(st.groupCode||''))?`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn-strong);font-size:12px;font-weight:600">⏳ Pending instructor approval for ${esc(st.pendingGroupCode)}</div>`:''}<div style="font-size:11px;color:#888;margin-top:6px;line-height:1.5">Enter the code your instructor gave you to unlock your group's <b>Question of the Day</b>. Leave blank if you're studying on your own.</div></div><div class="info-title" style="font-size:14px;margin-bottom:10px">📊 CMA Study Profile <span style="font-size:11px;color:#aaa;font-weight:400">· optional</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">👥 Group Code <span style="font-size:12px;color:var(--text-soft);font-weight:400">· if you're in a class</span></div><div class="card" style="margin-bottom:14px"><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Your instructor's group code</label><input id="f-groupcode" type="text" value="${fval('groupCode')}" data-shown="${fval('groupCode')}" placeholder="" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\x2D]/g,'')" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:'Courier New',monospace;letter-spacing:.5px;outline:none;color:var(--ink);background:var(--surface);text-transform:uppercase">${(st&&st.pendingGroupCode&&st.pendingGroupCode!==(st.groupCode||''))?`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warn-tint);color:var(--warn-strong);font-size:12px;font-weight:600">⏳ Pending instructor approval for ${esc(st.pendingGroupCode)}</div>`:''}<div style="font-size:12px;color:var(--text-soft);margin-top:6px;line-height:1.5">Enter the code your instructor gave you to unlock your group's <b>Question of the Day</b>. Leave blank if you're studying on your own.</div></div><div class="info-title" style="font-size:14px;margin-bottom:10px">📊 CMA Study Profile <span style="font-size:12px;color:var(--text-soft);font-weight:400">· optional</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your current accounting/finance level</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Your current accounting/finance level</label>
         <select id="f-level" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
           <option value="">Select level...</option>
           ${LEVELS.map(l=>`<option value="${l}" ${fsel('level',l)}>${l}</option>`).join('')}
         </select>
       </div>
       <div style="margin-bottom:12px">
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Your CMA goal</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Your CMA goal</label>
         <select id="f-goal" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
           <option value="">Select goal...</option>
           ${GOALS.map(g=>`<option value="${g}" ${fsel('goal',g)}>${g}</option>`).join('')}
         </select>
       </div>
       <div>
-        <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Target exam window</label>
+        <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Target exam window</label>
         <select id="f-examdate" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
           ${(()=>{const current=fval('examdate');const normalized=_normalizeExamWindow(current);const windows=_getExamWindows();return '<option value="">— Select target window —</option>'+windows.map(w=>`<option value="${w.value}" ${normalized===w.value?'selected':''}>${w.label}</option>`).join('');})()}
         </select>
-        <div style="font-size:11px;color:#888;margin-top:6px;line-height:1.5">CMA testing windows: <b>Jan/Feb</b>, <b>May/Jun</b>, <b>Sep/Oct</b>. Pick the window that matches your planned test date.</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-top:6px;line-height:1.5">CMA testing windows: <b>Jan/Feb</b>, <b>May/Jun</b>, <b>Sep/Oct</b>. Pick the window that matches your planned test date.</div>
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">🌍 Location & Preferences <span style="font-size:11px;color:#aaa;font-weight:400">· optional</span></div>
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">🌍 Location & Preferences <span style="font-size:12px;color:var(--text-soft);font-weight:400">· optional</span></div>
     <div class="card" style="margin-bottom:14px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">City</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">City</label>
           <input id="f-city" type="text" value="${fval('city')}" placeholder="e.g. Cairo, Dubai" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
         </div>
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Timezone</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Timezone</label>
           <select id="f-timezone" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
             <option value="">Auto-detect</option>
             <option value="Africa/Cairo" ${fsel('timezone','Africa/Cairo')}>Cairo (GMT+2)</option>
@@ -486,7 +486,7 @@ function renderRegister(){
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Preferred Language</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Preferred Language</label>
           <select id="f-preferredLang" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
             <option value="">Auto (browser)</option>
             <option value="ar" ${fsel('preferredLang','ar')}>العربية · Arabic</option>
@@ -495,7 +495,7 @@ function renderRegister(){
           </select>
         </div>
         <div>
-          <label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Exam Attempt</label>
+          <label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Exam Attempt</label>
           <select id="f-attemptType" style="width:100%;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)">
             <option value="">Select...</option>
             <option value="first" ${fsel('attemptType','first')}>First attempt</option>
@@ -506,7 +506,7 @@ function renderRegister(){
       </div>
     </div>
 
-    <div class="info-title" style="font-size:14px;margin-bottom:10px">⚙️ App Preferences</div><div class="card" style="margin-bottom:14px">${typeof themePickerHTML==='function'?themePickerHTML():''}<div style="margin-bottom:12px"><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Font size</label><div style="display:flex;gap:6px">${['sm','md','lg'].map(v=>{const on=STATE.fontSize===v;const lbl={sm:'Small',md:'Medium',lg:'Large'}[v];return `<button onclick="saveFontSize('${v}');render()" style="flex:1;padding:10px;border-radius:8px;border:.5px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand-tint)':'var(--surface)'};color:${on?'var(--brand)':'#555'};font-size:${v==='sm'?'12px':v==='md'?'13px':'15px'};font-weight:${on?'600':'400'};cursor:pointer;font-family:inherit">${lbl}</button>`;}).join('')}</div><div style="font-size:11px;color:#888;margin-top:4px">Applied instantly across the app.</div></div><div><label style="font-size:12px;color:#888;display:block;margin-bottom:5px">Daily study goal (minutes)</label><div style="display:flex;gap:8px;align-items:center"><input id="f-dailygoal" type="number" min="5" max="240" step="5" value="${STATE.dailyGoalMinutes||30}" style="flex:1;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)"><button onclick="saveDailyGoal(document.getElementById('f-dailygoal').value);showToast('Goal saved ✓','success',1500)" style="padding:10px 16px;border-radius:8px;border:none;background:var(--brand);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Save</button></div><div style="font-size:11px;color:#888;margin-top:4px">Tracked on the Home screen goal ring.</div></div></div><div style="background:var(--surface-3);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#888;text-align:center;line-height:1.5">
+    <div class="info-title" style="font-size:14px;margin-bottom:10px">⚙️ App Preferences</div><div class="card" style="margin-bottom:14px">${typeof themePickerHTML==='function'?themePickerHTML():''}<div style="margin-bottom:12px"><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Font size</label><div style="display:flex;gap:6px">${['sm','md','lg'].map(v=>{const on=STATE.fontSize===v;const lbl={sm:'Small',md:'Medium',lg:'Large'}[v];return `<button onclick="saveFontSize('${v}');render()" style="flex:1;padding:10px;border-radius:8px;border:.5px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand-tint)':'var(--surface)'};color:${on?'var(--brand)':'#555'};font-size:${v==='sm'?'12px':v==='md'?'13px':'15px'};font-weight:${on?'600':'400'};cursor:pointer;font-family:inherit">${lbl}</button>`;}).join('')}</div><div style="font-size:12px;color:var(--text-soft);margin-top:4px">Applied instantly across the app.</div></div><div><label style="font-size:12px;color:var(--text-soft);display:block;margin-bottom:5px">Daily study goal (minutes)</label><div style="display:flex;gap:8px;align-items:center"><input id="f-dailygoal" type="number" min="5" max="240" step="5" value="${STATE.dailyGoalMinutes||30}" style="flex:1;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:inherit;outline:none;color:var(--ink);background:var(--surface)"><button onclick="saveDailyGoal(document.getElementById('f-dailygoal').value);showToast('Goal saved ✓','success',1500)" style="padding:10px 16px;border-radius:8px;border:none;background:var(--brand);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Save</button></div><div style="font-size:12px;color:var(--text-soft);margin-top:4px">Tracked on the Home screen goal ring.</div></div></div><div style="background:var(--surface-3);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:var(--text-soft);text-align:center;line-height:1.5">
       Only <b>Name</b> and <b>Mobile</b> are required. All other fields are optional — but the more you fill in, the more we can personalize your experience.
     </div>
     <button onclick="submitProfile()" class="btn submit-profile-btn" style="background:var(--brand);color:#fff;font-size:15px;margin-bottom:8px">

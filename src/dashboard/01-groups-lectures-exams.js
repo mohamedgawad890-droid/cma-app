@@ -190,16 +190,16 @@ function renderDashGroups(){
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:.5px solid var(--bg)">`+
       `<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">`+
       `<span style="font-size:14px;font-weight:600;color:var(--brand);font-family:'Courier New',monospace;letter-spacing:.5px">${esc(g.code)}</span>`+
-      `<span style="font-size:11px;background:var(--brand-tint);color:var(--brand);padding:2px 8px;border-radius:10px">${count} student${count!==1?'s':''}</span>`+
-      `${created?`<span style="font-size:11px;color:var(--muted-2)">${created}</span>`:''}`+
+      `<span style="font-size:12px;background:var(--brand-tint);color:var(--brand);padding:2px 8px;border-radius:12px">${count} student${count!==1?'s':''}</span>`+
+      `${created?`<span style="font-size:12px;color:var(--muted-2)">${created}</span>`:''}`+
       `</div>`+
-      `<button onclick="deleteGroup('${g.id}','${esc(g.code)}')" style="padding:5px 10px;border-radius:6px;border:.5px solid var(--err)40;background:var(--err-tint);color:var(--err-2);font-size:11px;cursor:pointer;font-family:inherit;flex-shrink:0">\u{1F5D1}\uFE0F</button>`+
+      `<button onclick="deleteGroup('${g.id}','${esc(g.code)}')" style="padding:5px 10px;border-radius:8px;border:.5px solid var(--err)40;background:var(--err-tint);color:var(--err-2);font-size:12px;cursor:pointer;font-family:inherit;flex-shrink:0">\u{1F5D1}\uFE0F</button>`+
       `</div>`;
   }).join('');
   return `<div class="dx-01">`+
     `<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:14px">Only codes listed here will be accepted when students enter a group code on their profile.</div>`+
     `<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;margin-bottom:16px;overflow:hidden">`+
-    `<div style="padding:10px 14px;background:var(--surface-3);border-bottom:.5px solid var(--border);font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:.5px">ACTIVE GROUPS (${groups.length})</div>`+
+    `<div style="padding:10px 14px;background:var(--surface-3);border-bottom:.5px solid var(--border);font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.5px">ACTIVE GROUPS (${groups.length})</div>`+
     (groups.length?rows:`<div style="padding:20px;text-align:center;font-size:13px;color:var(--muted-2)">No groups yet — add one below.</div>`)+
     `</div>`+
     `<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:14px">`+
@@ -208,7 +208,7 @@ function renderDashGroups(){
     `<input id="new-group-input" type="text" placeholder="e.g. FC-JUN26" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9\x2D]/g,'')" maxlength="20" style="flex:1;padding:10px 12px;border-radius:8px;border:.5px solid var(--border-4);font-size:14px;font-family:'Courier New',monospace;outline:none;color:var(--ink);background:var(--surface);text-transform:uppercase" onkeydown="if(event.key==='Enter')saveGroup()">`+
     `<button onclick="saveGroup()" style="padding:10px 18px;border-radius:8px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0">+ Add</button>`+
     `</div>`+
-    `<div style="font-size:11px;color:var(--muted);margin-top:6px">Letters, numbers and hyphens only. Max 20 characters.</div>`+
+    `<div style="font-size:12px;color:var(--muted);margin-top:6px">Letters, numbers and hyphens only. Max 20 characters.</div>`+
     `</div></div>`;
 }
 
@@ -474,12 +474,12 @@ function renderDashLectures(){
     const autoEnded=!live&&_ptr&&_ptr.lectureId===l.id;  // pointed here but window passed
     if(autoEnded)_maybeBackfillCheckinClosedAt(l,_ptr);   // Batch 11: lazy-detect auto-close
     const badge=live
-      ?`<span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--err-tint);color:var(--err)">\u{1F534} LIVE</span>`
+      ?`<span style="font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;background:var(--err-tint);color:var(--err)">\u{1F534} LIVE</span>`
       :(autoEnded
-        ?`<span style="font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--surface-4);color:var(--muted)">Ended (auto)</span>`
+        ?`<span style="font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;background:var(--surface-4);color:var(--muted)">Ended (auto)</span>`
         :(l.status==='ended'
-          ?`<span style="font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--surface-4);color:var(--muted)">Ended</span>`
-          :`<span style="font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--warn-tint-2);color:var(--warn-strong)">Scheduled</span>`));
+          ?`<span style="font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;background:var(--surface-4);color:var(--muted)">Ended</span>`
+          :`<span style="font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;background:var(--warn-tint-2);color:var(--warn-strong)">Scheduled</span>`));
     // Batch 2: attendance count comes from lazy cache. If not yet fetched,
     // show a neutral "View check-ins" prompt instead of a stale zero.
     const cached=STATE.dashAttendanceByLecture[l.id];
@@ -581,26 +581,26 @@ function renderDashExamPreview(){
     const optsHTML=opts.map((o,j)=>{
       const isCorrect=j===correctIdx;
       return `<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin-bottom:5px;border-radius:8px;background:${isCorrect?'var(--ok-tint-2)':'var(--surface)'};border:1px solid ${isCorrect?'var(--ok-2)':'var(--border)'}">
-        <div style="width:22px;height:22px;border-radius:50%;background:${isCorrect?'var(--ok-2)':'var(--card)'};color:${isCorrect?'#fff':'var(--muted)'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;border:1px solid ${isCorrect?'var(--ok-2)':'var(--border-4)'}">${letters[j]||(j+1)}</div>
-        <div style="font-size:13px;color:var(--ink);line-height:1.5;flex:1">${esc(o||'')}${isCorrect?' <span style="color:var(--ok-2);font-weight:600;font-size:11px">✓ correct</span>':''}</div>
+        <div style="width:22px;height:22px;border-radius:50%;background:${isCorrect?'var(--ok-2)':'var(--card)'};color:${isCorrect?'#fff':'var(--muted)'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:1px solid ${isCorrect?'var(--ok-2)':'var(--border-4)'}">${letters[j]||(j+1)}</div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.5;flex:1">${esc(o||'')}${isCorrect?' <span style="color:var(--ok-2);font-weight:600;font-size:12px">✓ correct</span>':''}</div>
       </div>`;
     }).join('');
     const expl=q.e||q.explanation||q.exp||'';
-    const explHTML=expl?`<div style="background:var(--brand-tint-2);border-left:3px solid var(--brand-2);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--brand);line-height:1.5"><b>Explanation:</b> ${esc(expl)}</div>`:'';
+    const explHTML=expl?`<div style="background:var(--brand-tint-2);border-left:3px solid var(--brand-2);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--brand);line-height:1.5"><b>Explanation:</b> ${esc(expl)}</div>`:'';
     // Batch 8: wrongWhy is a per-option array in the canonical quiz shape. Render
     // one line per wrong option; fall back to a single string for legacy data.
     let wrongHTML='';
     if(Array.isArray(wrongWhy)){
       const _wl=wrongWhy.map((w,j)=>(w&&j!==correctIdx)?`<div style="margin-top:3px"><b>${letters[j]||(j+1)}.</b> ${esc(w)}</div>`:'').filter(Boolean).join('');
-      if(_wl)wrongHTML=`<div style="background:var(--err-tint);border-left:3px solid var(--err);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--err-strong);line-height:1.5"><b>Why wrong options fail:</b>${_wl}</div>`;
+      if(_wl)wrongHTML=`<div style="background:var(--err-tint);border-left:3px solid var(--err);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--err-strong);line-height:1.5"><b>Why wrong options fail:</b>${_wl}</div>`;
     }else if(wrongWhy){
-      wrongHTML=`<div style="background:var(--err-tint);border-left:3px solid var(--err);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--err-strong);line-height:1.5"><b>Why wrong options fail:</b> ${esc(wrongWhy)}</div>`;
+      wrongHTML=`<div style="background:var(--err-tint);border-left:3px solid var(--err);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--err-strong);line-height:1.5"><b>Why wrong options fail:</b> ${esc(wrongWhy)}</div>`;
     }
     const meta=[unit?'Unit '+esc(unit):'',src?'Source: '+esc(src):''].filter(Boolean).join(' · ');
     return `<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;page-break-inside:avoid">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
         <div style="font-size:12px;font-weight:600;color:var(--brand);letter-spacing:.5px">Q ${i+1} of ${qs.length}</div>
-        ${meta?`<div style="font-size:10px;color:var(--muted)">${meta}</div>`:''}
+        ${meta?`<div style="font-size:12px;color:var(--muted)">${meta}</div>`:''}
       </div>
       <div style="font-size:14px;color:var(--ink);line-height:1.55;margin-bottom:12px;font-weight:500">${esc(q.text||q.q||q.question||'(no text)')}</div>
       ${optsHTML}
@@ -615,15 +615,15 @@ function renderDashExamPreview(){
 
   return `<div class="dx-01" id="exam-preview-root">
     <button onclick="closeExamPreview()" class="dx-22">‹ Back to exams</button>
-    <div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:14px;padding:18px;color:#fff;margin-bottom:14px">
-      <div style="font-size:10px;font-weight:700;letter-spacing:1px;opacity:.85;margin-bottom:4px">EXAM PREVIEW · INSTRUCTOR VIEW</div>
+    <div style="background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:16px;padding:18px;color:#fff;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;opacity:.85;margin-bottom:4px">EXAM PREVIEW · INSTRUCTOR VIEW</div>
       <div style="font-size:17px;font-weight:600;line-height:1.35;margin-bottom:8px">${esc(ex.title||'Untitled exam')}</div>
       <div style="font-size:12px;opacity:.85;line-height:1.6">${sectionsSummary}<br><b>${(ex.questionIds&&ex.questionIds.length)||qs.length||ex.count||0}</b> question${((ex.questionIds&&ex.questionIds.length)||qs.length||ex.count||0)===1?'':'s'} · <b>${ex.durationMinutes||0}</b> min · Group <b>${esc(ex.groupCode||'—')}</b></div>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:14px">
-      <button onclick="window.print()" style="flex:1;padding:10px;border-radius:10px;border:.5px solid var(--border-4);background:var(--surface-3);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">🖨️ Print / Save as PDF</button>
+      <button onclick="window.print()" style="flex:1;padding:10px;border-radius:12px;border:.5px solid var(--border-4);background:var(--surface-3);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">🖨️ Print / Save as PDF</button>
     </div>
-    <div style="background:var(--warn-tint-2);border:1px solid #F5CBA7;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--warn-strong);line-height:1.5">
+    <div style="background:var(--warn-tint-2);border:1px solid #F5CBA7;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--warn-strong);line-height:1.5">
       ⚠️ This is the <b>frozen snapshot</b> shown to students. Correct answers are highlighted for your review — do not share this view with students.
     </div>
     ${questionsHTML}
@@ -649,7 +649,7 @@ function renderDashExams(){
   const selectedSections=new Set((d.sectionIds||[]).map(String));
   const sectionChips=S.map(s=>{
     const on=selectedSections.has(String(s.id));
-    return `<button type="button" onclick="toggleExamSection('${s.id}')" style="padding:7px 12px;border-radius:14px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':'var(--card)'};color:${on?'#fff':'var(--ink-2)'};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">Sec ${s.id} \u2014 ${esc(s.title)}</button>`;
+    return `<button type="button" onclick="toggleExamSection('${s.id}')" style="padding:7px 12px;border-radius:16px;border:1px solid ${on?'var(--brand)':'var(--border-4)'};background:${on?'var(--brand)':'var(--card)'};color:${on?'#fff':'var(--ink-2)'};font-size:12px;font-weight:${on?'600':'500'};cursor:pointer;font-family:inherit;white-space:nowrap">Sec ${s.id} \u2014 ${esc(s.title)}</button>`;
   }).join('');
   const unitPickers=(d.sectionIds||[]).map(sid=>renderExamUnitPicker(d,sid)).join('');
 
@@ -740,10 +740,10 @@ function renderDashExams(){
     const canClose=status!=='closed';
     return `<div style="background:var(--card);border:.5px solid ${status==='active'?'#1E844940':'var(--border)'};border-radius:12px;padding:13px 14px;margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;letter-spacing:.4px;${badgeStyle[status]}">${badgeLabel[status]}</span>
+        <span style="font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;letter-spacing:.4px;${badgeStyle[status]}">${badgeLabel[status]}</span>
       </div>
       <div style="font-size:14px;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:6px">${esc(x.title)}</div>
-      <div style="font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:10px">
+      <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:10px">
         ${sectionsLine}<br>
         <b>${x.count}</b> questions · <b>${x.durationMinutes}</b> min<br>
         ${examOptionsLine(x)}
@@ -888,11 +888,11 @@ function renderDashErrors(){
     const when=r.at?new Date(r.at).toLocaleString():'';
     return '<div class="card" style="margin:0 12px 10px">'
       +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">'
-      +'<div style="font-size:13px;font-weight:600;color:var(--ink);word-break:break-word">'+esc(g.msg||'(no message)')+'</div>'
+      +'<div class="fa-skip" style="font-size:13px;font-weight:600;color:var(--ink);word-break:break-word">'+esc(g.msg||'(no message)')+'</div>'
       +'<div style="flex-shrink:0;font-size:12px;font-weight:600;color:var(--err)">\u00D7'+g.count+'</div></div>'
       +'<div class="dx-26">'+esc(g.kind||'')+' \u00B7 '+Object.keys(g.users).length+' student(s) \u00B7 build '+esc(Object.keys(g.builds).join(', '))+' \u00B7 last: '+esc(when)+(r.tab?' \u00B7 screen: '+esc(r.tab):'')+'</div>'
-      +(r.src?'<div style="font-size:11px;color:var(--muted);margin-top:2px;word-break:break-all">'+esc(r.src)+'</div>':'')
-      +(r.stack?'<details style="margin-top:6px"><summary style="font-size:11px;cursor:pointer;color:var(--brand)">Stack</summary><pre style="font-size:10px;white-space:pre-wrap;word-break:break-word;margin:6px 0 0;color:var(--muted)">'+esc(r.stack)+'</pre></details>':'')
+      +(r.src?'<div style="font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all">'+esc(r.src)+'</div>':'')
+      +(r.stack?'<details style="margin-top:6px"><summary style="font-size:12px;cursor:pointer;color:var(--brand)">Stack</summary><pre style="font-size:12px;white-space:pre-wrap;word-break:break-word;margin:6px 0 0;color:var(--muted)">'+esc(r.stack)+'</pre></details>':'')
       +'</div>';
   }).join('');
 }
@@ -959,14 +959,14 @@ function renderDashAtRisk(){
     const waLinks=atRiskWaLinks(r);
     const initial=(r.displayName||'?').charAt(0).toUpperCase();
     const noPhone=!(r.phoneNumber||'').replace(/[^0-9]/g,'');
-    return `<div style="background:var(--card);border:.5px solid var(--border);border-left:3px solid ${sevColor[reason.sev]||'var(--warn)'};border-radius:10px;padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+    return `<div style="background:var(--card);border:.5px solid var(--border);border-left:3px solid ${sevColor[reason.sev]||'var(--warn)'};border-radius:12px;padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
       <div style="width:40px;height:40px;border-radius:50%;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--brand);flex-shrink:0">${initial}</div>
       <div class="dx-16">
         <div style="font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.displayName||'Unknown')}</div>
         <div style="font-size:12px;color:${sevColor[reason.sev]||'var(--muted)'};margin-top:2px">${esc(reason.tag)}</div>
-        ${noPhone?'<div style="font-size:11px;color:var(--err);margin-top:2px">\u26A0\uFE0F no phone on file</div>':(!waLinks.length?'<div style="font-size:11px;color:var(--err);margin-top:2px" dir="ltr">'+esc(r.phoneNumber)+' \u2014 add country code</div>':'')}
+        ${noPhone?'<div style="font-size:12px;color:var(--err);margin-top:2px">\u26A0\uFE0F no phone on file</div>':(!waLinks.length?'<div style="font-size:12px;color:var(--err);margin-top:2px" dir="ltr">'+esc(r.phoneNumber)+' \u2014 add country code</div>':'')}
       </div>
-      ${waLinks.map(w=>`<a href="${w.url}" target="_blank" rel="noopener" style="flex-shrink:0;min-width:40px;height:40px;padding:0 8px;border-radius:10px;background:#25D366;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none" title="Message on WhatsApp">\u{1F4AC}${w.label?' '+w.label:''}</a>`).join('')}
+      ${waLinks.map(w=>`<a href="${w.url}" target="_blank" rel="noopener" style="flex-shrink:0;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:#25D366;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none" title="Message on WhatsApp">\u{1F4AC}${w.label?' '+w.label:''}</a>`).join('')}
     </div>`;
   }).join('');
   return `<div style="padding-top:4px">
