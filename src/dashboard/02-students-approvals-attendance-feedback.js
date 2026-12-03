@@ -99,7 +99,7 @@ function renderDashStudentRows(){
   const from=page*DASH_STU_PAGE;
   const rows=list.slice(from,from+DASH_STU_PAGE).map(s=>{
     const initials=(s.name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-    const avatar=s.photo?`<img class="dt-avatar" src="${esc(s.photo)}" alt="" loading="lazy">`:`<span class="dt-avatar">${esc(initials)}</span>`;
+    const avatar=safePhotoURL(s.photo)?`<img class="dt-avatar" src="${safePhotoURL(s.photo)}" alt="" loading="lazy">`:`<span class="dt-avatar">${esc(initials)}</span>`;
     return `<tr class="dt-click" onclick="STATE.dashStudentDetailUid='${esc(s.uid)}';render()">`
       +`<td class="dt-main"><div class="dt-who">${avatar}<span dir="auto">${esc(s.name||'Unnamed')}</span></div></td>`
       +`<td data-label="Group">${dashGroupBadge(s.uid)}</td>`
@@ -147,7 +147,7 @@ async function loadDashApprovals(){
   STATE.dashApprovals={loading:true,loaded:false,rows:STATE.dashApprovals.rows||[]};
   try{
     const snap=await db.collection('group-requests').where('status','==','pending').get();
-    const rows=snap.docs.map(d=>({_docId:d.id,...d.data()}))
+    const rows=safeDocRows(snap,'_docId')
       .sort((a,b)=>(a.requestedAt||'').localeCompare(b.requestedAt||''));
     STATE.dashApprovals={loading:false,loaded:true,rows};
     if(STATE.tab==='dashboard')render();
@@ -171,7 +171,7 @@ function renderDashApprovals(){
   const cards=rows.map(r=>`<div style="background:var(--card);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px">
     <div class="dx-31">${esc(r.studentName||'Unnamed')}</div>
     <div class="dx-07">${esc(r.studentEmail||r.studentMobile||'')}</div>
-    <div style="font-size:12px;color:var(--ink-2);margin-top:6px">Requesting group <b style="font-family:'Courier New',monospace">${esc(r.groupCode)}</b> \u00B7 ${fmtDT(r.requestedAt)}</div>
+    <div style="font-size:12px;color:var(--ink-2);margin-top:6px">Requesting group <b style="font-family:'Courier New',monospace">${esc(r.groupCode)}</b> \u00B7 ${esc(fmtDT(r.requestedAt))}</div>
     <div style="display:flex;gap:8px;margin-top:10px">
       <button onclick="approveGroupRequest('${esc(r._docId)}')" style="flex:1;padding:9px;border-radius:8px;border:none;background:var(--ok-strong-2);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">\u2705 Approve</button>
       <button onclick="rejectGroupRequest('${esc(r._docId)}')" style="flex:1;padding:9px;border-radius:8px;border:.5px solid var(--err);background:var(--err-tint);color:var(--err-2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">\u2716 Reject</button>
@@ -291,7 +291,7 @@ function renderDashStudentDetail(){
     setTimeout(()=>loadStudentDetailFresh(uid),0);
   }
   const initials=(s.name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-  const avatar=s.photo?`<img src="${esc(s.photo)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--brand-tint)">`:`<div style="width:96px;height:96px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:3px solid var(--brand-tint)">${esc(initials)}</div>`;
+  const avatar=safePhotoURL(s.photo)?`<img src="${safePhotoURL(s.photo)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--brand-tint)">`:`<div style="width:96px;height:96px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:3px solid var(--brand-tint)">${esc(initials)}</div>`;
   const field=(l,v)=>{if(v===undefined||v===null||v==='')return '';return `<div style="font-size:12px;color:var(--muted-2);margin-bottom:2px">${esc(l)}</div><div style="font-size:14px;color:var(--ink);font-weight:500;margin-bottom:12px;word-break:break-word">${esc(v)}</div>`;};
   const examdate=s.examdate?(function(){try{const d=new Date(s.examdate+'-01');return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});}catch{return s.examdate;}})():'';
   const registered=s.registeredAt?(function(){try{return new Date(s.registeredAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch{return '';}})():'';
@@ -380,7 +380,7 @@ function closeStudentAttendanceHistory(){
 
 async function loadStudentAttendanceHistory(uid){
   const snap=await db.collection('attendance').where('userId','==',uid).get();
-  return snap.docs.map(d=>({id:d.id,...d.data()}));
+  return safeDocRows(snap,'id');
 }
 
 function renderDashStudentAttendanceHistory(){
@@ -618,7 +618,7 @@ async function loadGroupFeedback(groupCode){
   STATE.dashFeedbackByGroup[groupCode]={loading:true,loaded:false,rows:[]};
   try{
     const snap=await db.collection('lecture-feedback').where('groupCode','==',groupCode).get();
-    STATE.dashFeedbackByGroup[groupCode]={loading:false,loaded:true,rows:snap.docs.map(d=>d.data())};
+    STATE.dashFeedbackByGroup[groupCode]={loading:false,loaded:true,rows:snap.docs.map(d=>{const x=d.data();return {...x,rating:safeRating(x.rating)};})};
     if(STATE.tab==='dashboard'&&STATE.dashTab==='attendance')render();
   }catch(e){
     console.warn('[loadGroupFeedback] failed:',e);
@@ -885,7 +885,7 @@ async function openLectureFeedback(lectureId){
   const lec=(STATE.dashLectures||[]).find(l=>l.id===lectureId);
   try{
     const snap=await db.collection('lecture-feedback').where('lectureId','==',lectureId).get();
-    const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.submittedAt||'').localeCompare(a.submittedAt||''));
+    const rows=snap.docs.map(d=>{const x=d.data();return {...x,rating:safeRating(x.rating)};}).sort((a,b)=>String(b.submittedAt||'').localeCompare(String(a.submittedAt||'')));
     if(!rows.length){showModal({icon:'\u2B50',title:(lec?lec.title:'Lecture')+' \u2014 Feedback',body:'No feedback submitted yet.',type:'info',confirmText:'Close'});return;}
     const avg=Math.round((rows.reduce((s,r)=>s+(r.rating||0),0)/rows.length)*10)/10;
     const list=rows.map(r=>{

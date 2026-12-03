@@ -169,7 +169,7 @@ async function loadQuestions(append=false){
     STATE.communityHasMore=docs.length>COMMUNITY_PAGE;
     const pageDocs=docs.slice(0,COMMUNITY_PAGE);          // drop the +1 lookahead
     if(pageDocs.length) STATE.communityLastDoc=pageDocs[pageDocs.length-1]; // cursor = real DocumentSnapshot
-    const mapped=pageDocs.map(d=>({id:d.id,...d.data()}));
+    const mapped=safeDocRows({docs:pageDocs},'id');
     STATE.communityQuestions = append ? STATE.communityQuestions.concat(mapped) : mapped;
   }catch(e){
     console.error('Community load error:',e);
@@ -187,7 +187,7 @@ async function loadMoreQuestions(){
 async function loadReplies(qId){
   try{
     const snap=await db.collection('questions').doc(qId).collection('replies').orderBy('createdAt','asc').get();
-    STATE.questionReplies=snap.docs.map(d=>({id:d.id,...d.data()}));
+    STATE.questionReplies=safeDocRows(snap,'id');
     render();
   }catch(e){console.log('Load replies error:',e);}
 }
@@ -201,7 +201,7 @@ async function postQuestion(){
   const btn=document.getElementById('post-q-btn');
   if(btn){btn.disabled=true;btn.textContent='Posting...';}
   try{
-    const photoUrl=st?.photo&&st.photo.startsWith('http')?st.photo:'';
+    const photoUrl=st?.photo&&st.photo.startsWith('https://')&&st.photo.length<=500?safePhotoURL(st.photo):'';
     await db.collection('questions').add({
       title,body,section,
       authorId:STATE.user.uid,
@@ -223,7 +223,7 @@ async function postReply(qId){
   const btn=document.getElementById('post-reply-btn');
   if(btn){btn.disabled=true;btn.textContent='Posting...';}
   try{
-    const rPhotoUrl=st?.photo&&st.photo.startsWith('http')?st.photo:'';
+    const rPhotoUrl=st?.photo&&st.photo.startsWith('https://')&&st.photo.length<=500?safePhotoURL(st.photo):'';
     await db.collection('questions').doc(qId).collection('replies').add({
       body,
       authorId:STATE.user.uid,

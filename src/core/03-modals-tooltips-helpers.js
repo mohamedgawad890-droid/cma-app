@@ -1635,7 +1635,36 @@ function stemHTML(text){
 }
 function safePhotoURL(u){
   if(typeof u!=='string') return '';
-  return (/^https:\/\/res\.cloudinary\.com\//.test(u) || /^data:image\//.test(u)) ? u : '';
+  // The whole string must match: a prefix check let quotes through into src="...".
+  return (_SAFE_CLOUD_URL.test(u) || _SAFE_DATA_IMG.test(u)) ? u : '';
+}
+var _SAFE_CLOUD_URL=/^https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_.\/,:%~+@=-]+$/;
+var _SAFE_DATA_IMG=/^data:image\/(?:png|jpe?g|gif|webp|bmp|heic|heif|avif);base64,[A-Za-z0-9+\/]+={0,2}$/;
+
+// ── Records written by students are untrusted ──────────────────────────────
+// Document ids are chosen by whoever creates the record and are placed inside
+// onclick="...('id')", so anything outside this character set is ignored.
+function isSafeDocId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(id);}
+// Maps a query snapshot to rows. The real document id is applied last, so a
+// field with the same name inside the record cannot replace it.
+function safeDocRows(snap,idKey){
+  return snap.docs.filter(d=>isSafeDocId(d.id)).map(d=>Object.assign({},d.data(),{[idKey]:d.id}));
+}
+function safeNum(v){return typeof v==='number'&&isFinite(v)?v:0;}
+function safeRating(v){return Math.min(5,Math.max(0,Math.round(safeNum(v))));}
+// Exam attempt as the dashboard may display it: submitted is a real boolean and
+// every figure is a real number.
+function cleanExamAttempt(data){
+  const a=Object.assign({},data);
+  const clean=o=>{
+    o.submitted=o.submitted===true;
+    ['score','total','percentage'].forEach(k=>{if(k in o)o[k]=safeNum(o[k]);});
+  };
+  clean(a);
+  if('attemptNumber' in a)a.attemptNumber=safeNum(a.attemptNumber)||1;
+  if(a.cbq&&typeof a.cbq==='object'){a.cbq=Object.assign({},a.cbq);clean(a.cbq);}
+  else delete a.cbq;
+  return a;
 }
 function normalizeCase(t){const K=new Set(['GAAP','IFRS','LIFO','FIFO','WACC','ROI','NPV','IRR','CMA','US','USA','FASB','IASB','SEC','PCAOB','EPS','DM','DL','OH','SHA','AH','AP','SP','VOH','ABC','JIT','CVP','COGS','PPE','FCF','EVA','BSC','KPI','ERP','MRP','CRM','AI','ML','BI','SQL','ETL','API','AFS','HTM','OCI','FV','NOL','DTA','DTL','GDP','CPI','IPO','ETF','LBO','DCF','CAPM','IT','HR','ASC','ASU','COD','FICA','RD','EBIT','EBITDA','COSO','SOX','IRS','CEO','CFO','COO','CPA','CIA','ICFR']);return String(t).replace(/([A-Z][A-Z]+)/g,(m)=>K.has(m)?m:m.charAt(0)+m.slice(1).toLowerCase());}
 function getStudyStreak(){return loadStreak().count||0;}

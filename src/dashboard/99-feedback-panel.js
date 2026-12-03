@@ -11,7 +11,7 @@ async function loadDashInbox(){
   STATE.dashInbox={loading:true,loaded:false,rows:[],filter:(STATE.dashInbox&&STATE.dashInbox.filter)||'all'};
   try{
     const snap=await db.collection('app-feedback').orderBy('createdAt','desc').limit(100).get();
-    const rows=[];snap.forEach(d=>rows.push(Object.assign({_id:d.id},d.data())));
+    const rows=safeDocRows(snap,'_id');
     STATE.dashInbox={loading:false,loaded:true,rows,filter:STATE.dashInbox.filter};
     STATE.dashInboxNew=rows.filter(r=>r.status==='new').length;
   }catch(e){

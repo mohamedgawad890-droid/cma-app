@@ -59,7 +59,7 @@ async function loadDashInterest(){
   STATE.dashInterest={loading:true,loaded:false,rows:[]};
   try{
     const snap=await db.collection('group-interest').orderBy('createdAt','desc').limit(1000).get();
-    const rows=[];snap.forEach(d=>rows.push(Object.assign({_id:d.id},d.data())));
+    const rows=safeDocRows(snap,'_id');
     const follow={};let followError='';
     try{const fs=await db.collection('interest-followup').get();fs.forEach(d=>{follow[d.id]=d.data();});}
     catch(e){followError=e.message||'unavailable';}

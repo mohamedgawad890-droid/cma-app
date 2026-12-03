@@ -319,7 +319,7 @@ async function loadLectureAttendance(lectureId){
   if(cache)return cache;
   try{
     const snap=await db.collection('attendance').where('lectureId','==',lectureId).get();
-    const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const list=safeDocRows(snap,'id');
     // LRU-style bounded cache (30 lectures max in memory)
     const keys=Object.keys(STATE.dashAttendanceByLecture);
     if(keys.length>=30)delete STATE.dashAttendanceByLecture[keys[0]];
@@ -844,7 +844,7 @@ async function loadDashErrors(){
   STATE.dashErrors={loading:true,loaded:false,rows:[]};
   try{
     const snap=await db.collection('client-errors').orderBy('createdAt','desc').limit(100).get();
-    const rows=[];snap.forEach(d=>rows.push(Object.assign({_id:d.id},d.data())));
+    const rows=safeDocRows(snap,'_id');
     STATE.dashErrors={loading:false,loaded:true,rows};
   }catch(e){
     STATE.dashErrors={loading:false,loaded:true,rows:[],error:e.message};
@@ -996,9 +996,9 @@ async function loadExamResults(examId){
     // works retroactively for old results with no Firestore migration needed.
     const rosterByUid={};
     (STATE.dashStudents||[]).forEach(s=>{rosterByUid[s.uid]=s.name||'';});
-    const results=snap.docs.map(d=>{
-      const data=d.data();
-      return {_docId:d.id,...data,studentName:data.studentName||rosterByUid[data.userId]||'Student'};
+    const results=safeDocRows(snap,'_docId').map(row=>{
+      const data=cleanExamAttempt(row);
+      return {...data,studentName:data.studentName||rosterByUid[data.userId]||'Student'};
     });
     // Batch 20: multiple attempt docs can now exist per student. Aggregate
     // stats (avg/median/pass rate/submitted count) use ONE representative

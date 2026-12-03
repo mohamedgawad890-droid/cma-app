@@ -8,6 +8,12 @@ service cloud.firestore {
     // CMA instructor (Mohamed Abdelgawad) — corrected UID for this project
     function isInstructor()  { return signedIn() && request.auth.uid == 'NI1nS2qCYehDnlwFHA5A01bxV8V2'; }
 
+    // Ids chosen by a student are shown inside the app's buttons: plain characters only.
+    function safeId(id)      { return id.matches('^[A-Za-z0-9_-]{1,128}$'); }
+    // Community author photo: empty, or a plain Cloudinary link.
+    function safePhoto(u)    { return u is string && u.size() <= 500
+      && (u == '' || u.matches('^https://res[.]cloudinary[.]com/[A-Za-z0-9_./,:%~+@=-]+$')); }
+
     // Batch 6 helper — the set of fields a student is allowed to touch on their
     // own doc after creation. Used by attendance and lecture-feedback below.
     function onlyStudentEditableKeys(allowed) {
@@ -162,7 +168,11 @@ service cloud.firestore {
       // Batch 23 (B23-06): new questions must start with no votes and 0 replies.
       // Batch 33: size limits (title 200, body 5000, names 100, photo URL 500).
       allow create: if signedIn() && request.resource.data.authorId == request.auth.uid
+        && safeId(questionId)
+        && safePhoto(request.resource.data.get('authorPhoto', ''))
+        && request.resource.data.get('upvotes', []) is list
         && request.resource.data.get('upvotes', []).size() == 0
+        && request.resource.data.get('replyCount', 0) is int
         && request.resource.data.get('replyCount', 0) == 0
         && request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() <= 200
         && request.resource.data.get('body', '') is string && request.resource.data.get('body', '').size() <= 5000
@@ -184,6 +194,9 @@ service cloud.firestore {
         allow read:   if signedIn();
         // Batch 23 (B23-06): replies start with no votes and not marked best.
         allow create: if signedIn() && request.resource.data.authorId == request.auth.uid
+          && safeId(replyId)
+          && safePhoto(request.resource.data.get('authorPhoto', ''))
+          && request.resource.data.get('upvotes', []) is list
           && request.resource.data.get('upvotes', []).size() == 0
           && request.resource.data.get('isBestAnswer', false) == false
           && request.resource.data.get('body', '') is string && request.resource.data.get('body', '').size() <= 5000
@@ -305,6 +318,9 @@ service cloud.firestore {
         || (signedIn() && resource.data.userId == request.auth.uid);
       // Batch 33: size limits (comment 500 = the app's own cap).
       allow create: if signedIn() && request.resource.data.userId == request.auth.uid
+        && safeId(docId)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
         && request.resource.data.get('comment', '') is string && request.resource.data.get('comment', '').size() <= 500
         && request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() <= 200
         && request.resource.data.get('studentName', '') is string && request.resource.data.get('studentName', '').size() <= 100;
@@ -312,6 +328,8 @@ service cloud.firestore {
         || (signedIn()
             && resource.data.userId == request.auth.uid
             && onlyStudentEditableKeys(['rating','comment','tags'])
+            && request.resource.data.rating is int
+            && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
             && request.resource.data.get('comment', '') is string && request.resource.data.get('comment', '').size() <= 500);
       allow delete: if isInstructor();
     }
@@ -360,6 +378,8 @@ service cloud.firestore {
         // the saved draft), so it is rejected here, even from an old app version.
         && !request.resource.data.diff(resource.data).affectedKeys()
               .hasAny(['startedAt','deadlineAt','attemptNumber','examId'])
+        // Only a real true/false: any other value skipped the score checks below.
+        && request.resource.data.submitted is bool
         && (
              request.resource.data.submitted != true
              || (
@@ -385,6 +405,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/exams/$(resource.data.examId)).data.get('includeCbq', false) == true
         && resource.data.get('cbq', {}).get('submitted', false) != true
         && request.resource.data.cbq is map
+        && request.resource.data.cbq.get('submitted', false) is bool
         && request.resource.data.cbq.startedAt is string
         && request.resource.data.cbq.deadlineAt is string
         && request.resource.data.cbq.aj is string
@@ -502,6 +523,7 @@ service cloud.firestore {
     // with ONE update that touches only `message`.
     match /app-feedback/{docId} {
       allow create: if signedIn()
+        && safeId(docId)
         && request.resource.data.keys().hasOnly(['userId','name','type','message','status','tab','build','createdAt','rating'])
         && request.resource.data.keys().hasAll(['userId','type','message','status','createdAt'])
         && request.resource.data.userId == request.auth.uid
@@ -576,6 +598,7 @@ service cloud.firestore {
     match /group-requests/{requestId} {
       allow read, update, delete: if isInstructor();
       allow create: if signedIn()
+        && safeId(requestId)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.get('studentName', '') is string && request.resource.data.get('studentName', '').size() <= 100
